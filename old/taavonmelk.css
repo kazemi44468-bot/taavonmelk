@@ -1,0 +1,142 @@
+@font-face
+{
+   font-family: "A Soraya";
+   font-display: swap;
+   src: url('a_soraya.woff') format('woff'),
+        url('a_soraya.ttf') format('truetype'),
+        url('a_soraya.svg#') format('svg'),
+        url('a_soraya.eot') format('embedded-opentype');
+}
+@font-face
+{
+   font-family: "IRAN-sans";
+   font-display: swap;
+   src: url('iransans.woff') format('woff'),
+        url('iransans.ttf') format('truetype'),
+        url('iransans.svg#') format('svg'),
+        url('iransans.eot') format('embedded-opentype');
+}
+@font-face
+{
+   font-family: "Shekasteh_Beta";
+   font-display: swap;
+   src: url('shekasteh v2.001.woff') format('woff'),
+        url('shekasteh v2.001.ttf') format('truetype'),
+        url('shekasteh v2.001.svg#') format('svg'),
+        url('shekasteh v2.001.eot') format('embedded-opentype');
+}
+@font-face
+{
+   font-family: "B Yekan";
+   font-display: swap;
+   src: url('WebYekan.woff') format('woff'),
+        url('WebYekan.ttf') format('truetype'),
+        url('WebYekan.svg#YekanWeb-Regular') format('svg'),
+        url('WebYekan.eot') format('embedded-opentype');
+}
+@keyframes transform-spring
+{
+   0% { transform: rotate(0deg) ;  }
+   30% { transform: rotate(0deg) scale(1.0,0.5) ;  }
+   40% { transform: rotate(0deg) scale(1.0,1.5) ;  }
+   50% { transform: rotate(0deg) scale(1.0,0.7) ;  }
+   61% { transform: rotate(0deg) scale(1.0,1.4) ;  }
+   72% { transform: rotate(0deg) scale(1.0,0.8) ;  }
+   83% { transform: rotate(0deg) scale(1.0,1.2) ;  }
+   100% { transform: rotate(0deg) scale(1.0,1.0) ;  }
+}
+@keyframes turbine
+{
+   0% { transform: rotate(360deg) scale(1,1) ;  }
+   50% { transform: rotate(3600deg) scale(1,1) ;  }
+   100% { transform: rotate(36000deg) scale(1,1) ;  }
+}
+h1, .h1
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 32px;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+h2, .h2
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 27px;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+h3, .h3
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 24px;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+h4, .h4
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 21px;
+   font-style: italic;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+h5, .h5
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 19px;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+h6, .h6
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 16px;
+   text-decoration: none;
+   color: #000000;
+   --color: #000000;
+   background-color: transparent;
+   margin: 0 0 0 0;
+   padding: 0 0 0 0;
+   display: inline;
+}
+.CustomStyle
+{
+   font-family: "Courier New";
+   font-weight: bold;
+   font-size: 16px;
+   text-decoration: none;
+   color: #2E74B5;
+   --color: #2E74B5;
+   background-color: transparent;
+}

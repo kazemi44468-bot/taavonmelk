@@ -1,0 +1,2634 @@
+html, body
+{
+   height: 100%;
+}
+div#space
+{
+   width: 1px;
+   height: 50%;
+   margin-bottom: -926px;
+   float:left
+}
+div#container
+{
+   width: 974px;
+   height: 1852px;
+   margin: 0 auto;
+   position: relative;
+   clear: left;
+}
+body:before
+{
+   content: "";
+   position: fixed;
+   left: 0;
+   top: 0;
+   right: 0;
+   bottom: 0;
+   z-index: -1;
+   background-image: linear-gradient(to bottom, #E7E8EA 0%, #FFFFFF 100%);
+}
+body
+{
+   background-color: #E7E8EA;
+   color: #000000;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-size: 13px;
+   line-height: 1.4;
+   margin: 0;
+   padding: 0;
+}
+#PageHeader1
+{
+   background-color: transparent;
+   background-image: url('images/foot0024.png');
+   background-repeat: repeat;
+   background-position: center top;
+   border-radius: 0px;
+   box-sizing: border-box;
+}
+#wb_indexCard1
+{
+   margin: 0;
+   background-color: transparent;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+   text-align: center;
+}
+#indexCard1-card-body
+{
+   padding: 0;
+   font-size: 0;
+}
+#indexCard1-card-header
+{
+   box-sizing: border-box;
+   border-bottom: 1px solid #008B8B;
+   border-radius: 7px 7px 0 0 !important;
+   margin: 0;
+   padding: 12px 20px 12px 20px;
+   background-color: #F7F7F7;
+   background-image: none;
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+}
+#indexCard1-card-footer
+{
+   box-sizing: border-box;
+   position: absolute;
+   left: 0;
+   bottom: 0;
+   right: 0;
+   border-top: 1px solid #008B8B;
+   border-radius: 0 0 7px 7px !important;
+   margin: 0;
+   padding: 12px 20px 12px 20px;
+   background-color: #F7F7F7;
+   background-image: none;
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+}
+#indexCard1-card-footer a
+{
+   color: inherit;
+   text-decoration: none;
+}
+#indexTabs2.ui-widget
+{
+   font-size: 1em !important;
+}
+#indexTabs2
+{
+   background-color: #FFFFFF;
+   background-image: none;
+   border: 1px solid #DDDDDD;
+   padding: 4px 4px 4px 4px;
+   margin: 0;
+}
+#indexTabs2 .ui-tabs-nav
+{
+   font-family: IRAN-sans;
+   font-weight: normal;
+   line-height: 1.0;
+   padding: 4px 4px 0 4px;
+   margin: 0;
+   font-size: 0;
+   text-align: justify;
+   box-sizing: border-box;
+   display: table;
+   width: 100%;
+}
+#indexTabs2 .ui-tabs-nav li
+{
+   display: table-cell;
+   float: none;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   margin: 0;
+   text-align: center;
+}
+#indexTabs2 .ui-tabs-nav li a
+{
+   display: block;
+   float: none;
+   font-size: 13px;
+   padding: 8px 0 8px 0;
+}
+#indexTabs2, #indexTabs2 .ui-corner-all, #indexTabs2 .ui-corner-top
+{
+   border-top-left-radius: 8px;
+   border-top-right-radius: 8px;
+}
+#indexTabs2, #indexTabs2 .ui-corner-all, #indexTabs2 .ui-corner-bottom
+{
+   border-bottom-right-radius: 8px;
+   border-bottom-left-radius: 8px;
+}
+#indexTabs2 .ui-widget-header
+{
+   border: 0px solid #DDDDDD;
+   background-color: #008080;
+   background-image: none;
+}
+#indexTabs2 .ui-state-default, #indexTabs2 .ui-widget-content .ui-state-default
+{
+   border-color: #7F7F7F;
+   background-color: #F6F6F6;
+   background-image: none;
+}
+#indexTabs2 .ui-state-hover, #indexTabs2 .ui-widget-content .ui-state-hover
+{
+   border-color: #CCCCCC;
+   background-color: #EDEDED;
+   background-image: none;
+}
+#indexTabs2 .ui-state-active, #indexTabs2 .ui-widget-content .ui-state-active
+{
+   border-color: #2E6DA4;
+   background-color: #60B3BB;
+   background-image: none;
+}
+#indexTabs2 .ui-state-default a, #indexTabs2 .ui-widget-content .ui-state-default a
+{
+   color: #454545;
+}
+#indexTabs2 .ui-state-hover a, #indexTabs2 .ui-widget-content .ui-state-hover a
+{
+   color: #2B2B2B;
+}
+#indexTabs2 .ui-state-active a, #indexTabs2 .ui-widget-content .ui-state-active a
+{
+   color: #FFFFFF;
+}
+#indexTabs2 .ui-tabs-panel
+{
+   position: relative;
+   left: 0;
+   top: 0;
+   padding: 0;
+}
+#indexTabs2 .description
+{
+   font-weight: normal;
+   font-style: normal;
+   font-size: 13px;
+}
+#wb_Carousel1
+{
+   background-color: transparent;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+}
+#Carousel1 .frame
+{
+   width: 290px;
+   display: inline-block;
+   float: left;
+   height: 420px;
+}
+#wb_Carousel1 .pagination
+{
+   bottom: 0;
+   left: 0;
+   position: absolute;
+   text-align: center;
+   vertical-align: middle;
+   width: 100%;
+   z-index: 998;
+}
+#wb_Carousel1 .pagination a
+{
+   cursor: pointer;
+}
+#wb_Carousel1 .pagination img
+{
+   border-style: none;
+   padding: 12px 12px 12px 12px;
+}
+#wb_Image5
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#Image5
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#indexLayer1
+{
+   background-color: transparent;
+   background-image: none;
+   border-radius: 0px;
+   padding: 0;
+}
+#indexLayer1:hover
+{
+   background-color: #008000;
+   transition: background-color 500ms linear 0ms;
+}
+#indexLayer1-divider-bottom
+{
+   overflow: hidden;
+   position: absolute;
+   line-height: 0;
+   bottom: 0%;
+   left: 0;
+   width: 100%;
+   height: 40px;
+   transform: scaleY(-1.0);
+   z-index: 7777;
+}
+#indexLayer1-divider-bottom svg
+{
+   display: block;
+   width: 100%;
+   height: 100%;
+   position: relative;
+   left: 50%;
+   transform: translateX(-50%);
+}
+#indexLayer1-divider-bottom .divider-fill
+{
+   fill: #008080;
+   transform-origin: bottom;
+   transform: rotateY(0deg);
+}
+#indexBlog1
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid transparent;
+   border-radius: 0px;
+   font-family: Arial;
+   font-weight: normal;
+   font-size: 13px;
+   margin: 0;
+   text-align: left;
+   line-height: 1.2;
+}
+#indexBlog1 .blogitem
+{
+   background-color: #EEEEEE;
+   margin-bottom: 6px;
+   padding: 0px;
+   text-align: left;
+}
+#indexBlog1 .blogdate
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 13px;
+   color: #000000;
+   font-style: normal;
+   text-decoration: none;
+}
+#indexBlog1 .blogsubject
+{
+   font-family: Arial;
+   font-weight: bold;
+   font-size: 13px;
+   color: #666666;
+   font-style: normal;
+   text-decoration: none;
+}
+#indexBlog1 .blogcomments
+{
+   font-family: Arial;
+   font-weight: normal;
+   font-size: 13px;
+   color: #000000;
+   font-style: normal;
+   text-decoration: underline;
+}
+#indexBlog1 .blogsubject a:link, #indexBlog1 .blogsubject a:visited, #indexBlog1 .blogsubject a:hover
+{
+   color: inherit;
+   text-decoration: inherit;
+}
+#indexBlog1 .blogcomments a:link, #indexBlog1 .blogcomments a:visited, #indexBlog1 .blogcomments a:hover
+{
+   color: inherit;
+   text-decoration: inherit;
+}
+#indexBlog1 .blogcomments
+{
+   text-decoration: none;
+}
+#indexBlog1 .no-thumb
+{
+   display: none;
+}
+#indexBlog1 .blogsubject
+{
+   display: block;
+   margin: 0;
+   padding: 0;
+}
+#indexBlog1 .blogthumb
+{
+   margin: 0 0 5px 0;
+   float: right;
+   padding: 0 5px 0 0;
+}
+#indexBlog1 .blogthumb img
+{
+   border-width: 0px;
+   width: 120px;
+   height: auto;
+   margin: 0px 0px 0px 0px;
+}
+#wb_indexText2 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #DEEBF6;
+   border-radius: 3px;
+   overflow-y: auto;
+   padding: 4px 9px 3px 5px;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText2
+{
+   color: #00AF54;
+   font-family: IRAN-sans;
+   font-weight: bold;
+   font-size: 32px;
+   line-height: 61.5px;
+}
+#wb_indexText2 p, #wb_indexText2 ul
+{
+   margin: 0;
+   padding: 0;
+}
+#wb_Image2
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#Image2
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   transform: rotate(180deg);
+   transform-origin: 50% 50%;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#indexPageHeader1
+{
+   background-color: transparent;
+   background-image: none;
+   border-radius: 0px;
+   box-sizing: border-box;
+}
+#wb_indexImage4
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage4
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_Text1 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+   animation: transform-spring 1000ms cubic-bezier(0.55, 0.085, 0.68, 0.53) 2ms 1 normal both;
+}
+#wb_Text1 div
+{
+   text-align: center;
+}
+#wb_indexImage9
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage9
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexImage6
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage6
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexImage13
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage13
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   transform: rotate(179deg);
+   transform-origin: 50% 50%;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#Button1
+{
+   border: 1px solid #2E6DA4;
+   border-radius: 4px;
+   background-color: #008080;
+   background-image: none;
+   color: #FFFFFF;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 13px;
+   padding: 1px 6px 1px 6px;
+   text-align: center;
+   -webkit-appearance: none;
+   margin: 0;
+}
+#Button1:focus
+{
+   outline: 0;
+}
+#Editbox1
+{
+   line-height: 24px;
+   margin: 0;
+   border: 1px solid #A5A5A5;
+   border-radius: 3px;
+   background-color: #FFFFFF;
+   background-image: none;
+   color: #737373;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+   text-align: center;
+   padding: 4px 4px 4px 4px;
+}
+#Editbox1:focus
+{
+   border-color: #66AFE9;
+   box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(102,175,233,0.60);
+   outline: 0;
+}
+#Editbox2
+{
+   line-height: 24px;
+   margin: 0;
+   border: 1px solid #A5A5A5;
+   border-radius: 3px;
+   background-color: #FFFFFF;
+   background-image: none;
+   color: #737373;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+   text-align: center;
+   padding: 4px 4px 4px 4px;
+}
+#Editbox2:focus
+{
+   border-color: #66AFE9;
+   box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(102,175,233,0.60);
+   outline: 0;
+}
+#indexShape1
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape2
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape3
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape4
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape5
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape6
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape7
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape8
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape9
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#wb_indexCarousel1
+{
+   background-color: #F8F9FA;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+}
+#indexCarousel1 .frame
+{
+   width: 843px;
+   display: inline-block;
+   float: left;
+   height: 280px;
+}
+#wb_indexCarousel1 .pagination
+{
+   bottom: 0;
+   left: 0;
+   position: absolute;
+   text-align: center;
+   vertical-align: middle;
+   width: 100%;
+   z-index: 998;
+}
+#wb_indexCarousel1 .pagination a
+{
+   cursor: pointer;
+}
+#wb_indexCarousel1 .pagination img
+{
+   border-style: none;
+   padding: 12px 12px 12px 12px;
+}
+#wb_indexText1 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+   animation: transform-spring 1000ms cubic-bezier(0.55, 0.085, 0.68, 0.53) 2ms 1 normal both;
+}
+#wb_indexText1 div
+{
+   text-align: center;
+}
+#wb_Text2 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_Text2 div
+{
+   text-align: center;
+}
+#wb_indexImage1
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage1
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexImage5
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage5
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexText8 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText8 div
+{
+   text-align: center;
+}
+#wb_indexText5 
+{
+   background-clip: padding-box;
+   background-color: transparent;
+   background-image: none;
+   border-top-width: 0px;
+   border-right-width: 0px;
+   border-bottom-width: 0px;
+   border-left-width: 0px;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+   border-top-color: #000000;
+   border-right-color: #000000;
+   border-bottom-color: #000000;
+   border-left-color: #000000;
+   border-radius: 0px;
+   overflow-y: auto;
+   padding: 4px 4px 4px 4px;
+   margin: 0;
+   text-align: justify;
+}
+#wb_indexText5 div
+{
+   text-align: justify;
+}
+#wb_indexText6 
+{
+   background-clip: padding-box;
+   background-color: transparent;
+   background-image: none;
+   border-top-width: 0px;
+   border-right-width: 0px;
+   border-bottom-width: 0px;
+   border-left-width: 0px;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+   border-top-color: #000000;
+   border-right-color: #000000;
+   border-bottom-color: #000000;
+   border-left-color: #000000;
+   border-radius: 0px;
+   overflow-y: auto;
+   padding: 4px 4px 4px 4px;
+   margin: 0;
+   text-align: right;
+}
+#wb_indexText6 div
+{
+   text-align: right;
+}
+#wb_indexText7 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+   animation: transform-spring 1000ms cubic-bezier(0.55, 0.085, 0.68, 0.53) 2ms 1 normal both;
+}
+#wb_indexText7 div
+{
+   text-align: center;
+}
+#wb_indexText9 
+{
+   background-clip: padding-box;
+   background-color: transparent;
+   background-image: none;
+   border-top-width: 0px;
+   border-right-width: 0px;
+   border-bottom-width: 0px;
+   border-left-width: 0px;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+   border-top-color: #000000;
+   border-right-color: #000000;
+   border-bottom-color: #000000;
+   border-left-color: #000000;
+   border-radius: 0px;
+   overflow-y: auto;
+   padding: 4px 4px 4px 4px;
+   margin: 0;
+   text-align: right;
+}
+#wb_indexText9 div
+{
+   text-align: right;
+}
+#wb_indexText10 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+   animation: transform-spring 1000ms cubic-bezier(0.55, 0.085, 0.68, 0.53) 2ms 1 normal both;
+}
+#wb_indexText10 div
+{
+   text-align: center;
+}
+#wb_indexText11 
+{
+   background-clip: padding-box;
+   background-color: transparent;
+   background-image: none;
+   border-top-width: 0px;
+   border-right-width: 0px;
+   border-bottom-width: 0px;
+   border-left-width: 0px;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+   border-top-color: #000000;
+   border-right-color: #000000;
+   border-bottom-color: #000000;
+   border-left-color: #000000;
+   border-radius: 0px;
+   overflow-y: auto;
+   padding: 4px 4px 4px 4px;
+   margin: 0;
+   text-align: right;
+}
+#wb_indexText11 div
+{
+   text-align: right;
+}
+#wb_indexText4 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText4 div
+{
+   text-align: center;
+}
+#wb_indexText3 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText3 div
+{
+   text-align: center;
+}
+#wb_indexCarousel2
+{
+   background-color: transparent;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+}
+#indexCarousel2 .frame
+{
+   width: 290px;
+   display: inline-block;
+   float: left;
+   height: 420px;
+}
+#wb_indexCarousel2 .pagination
+{
+   bottom: 0;
+   left: 0;
+   position: absolute;
+   text-align: center;
+   vertical-align: middle;
+   width: 100%;
+   z-index: 998;
+}
+#wb_indexCarousel2 .pagination a
+{
+   cursor: pointer;
+}
+#wb_indexCarousel2 .pagination img
+{
+   border-style: none;
+   padding: 12px 12px 12px 12px;
+}
+#indexShape10
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape11
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape12
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape13
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape14
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape15
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape16
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape17
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape18
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape19
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape20
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape21
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape22
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#indexShape23
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#wb_indexCarousel3
+{
+   background-color: transparent;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+}
+#indexCarousel3 .frame
+{
+   width: 290px;
+   display: inline-block;
+   float: left;
+   height: 420px;
+}
+#wb_indexCarousel3 .pagination
+{
+   bottom: 0;
+   left: 0;
+   position: absolute;
+   text-align: center;
+   vertical-align: middle;
+   width: 100%;
+   z-index: 998;
+}
+#wb_indexCarousel3 .pagination a
+{
+   cursor: pointer;
+}
+#wb_indexCarousel3 .pagination img
+{
+   border-style: none;
+   padding: 12px 12px 12px 12px;
+}
+#wb_indexCard2
+{
+   margin: 0;
+   background-color: transparent;
+   background-image: none;
+   border: 1px solid #008B8B;
+   border-radius: 7px;
+   text-align: center;
+}
+#indexCard2-card-body
+{
+   padding: 0;
+   font-size: 0;
+}
+#indexCard2-card-header
+{
+   box-sizing: border-box;
+   border-bottom: 1px solid #008B8B;
+   border-radius: 7px 7px 0 0 !important;
+   margin: 0;
+   padding: 12px 20px 12px 20px;
+   background-color: #F7F7F7;
+   background-image: none;
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+}
+#indexCard2-card-footer
+{
+   box-sizing: border-box;
+   position: absolute;
+   left: 0;
+   bottom: 0;
+   right: 0;
+   border-top: 1px solid #008B8B;
+   border-radius: 0 0 7px 7px !important;
+   margin: 0;
+   padding: 12px 20px 12px 20px;
+   background-color: #F7F7F7;
+   background-image: none;
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+}
+#indexCard2-card-footer a
+{
+   color: inherit;
+   text-decoration: none;
+}
+#indexButton1
+{
+   border: 1px solid #2E6DA4;
+   border-radius: 4px;
+   background-color: #008080;
+   background-image: none;
+   color: #FFFFFF;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 13px;
+   padding: 1px 6px 1px 6px;
+   text-align: center;
+   -webkit-appearance: none;
+   margin: 0;
+}
+#indexButton1:focus
+{
+   outline: 0;
+}
+#indexEditbox1
+{
+   line-height: 24px;
+   margin: 0;
+   border: 1px solid #A5A5A5;
+   border-radius: 3px;
+   background-color: #FFFFFF;
+   background-image: none;
+   color: #737373;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+   text-align: center;
+   padding: 4px 4px 4px 4px;
+}
+#indexEditbox1:focus
+{
+   border-color: #66AFE9;
+   box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(102,175,233,0.60);
+   outline: 0;
+}
+#indexEditbox2
+{
+   line-height: 24px;
+   margin: 0;
+   border: 1px solid #A5A5A5;
+   border-radius: 3px;
+   background-color: #FFFFFF;
+   background-image: none;
+   color: #737373;
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 12px;
+   text-align: center;
+   padding: 4px 4px 4px 4px;
+}
+#indexEditbox2:focus
+{
+   border-color: #66AFE9;
+   box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(102,175,233,0.60);
+   outline: 0;
+}
+#wb_indexText12 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+   animation: transform-spring 1000ms cubic-bezier(0.55, 0.085, 0.68, 0.53) 2ms 1 normal both;
+}
+#wb_indexText12 div
+{
+   text-align: center;
+}
+#indexTabs1.ui-widget
+{
+   font-size: 1em !important;
+}
+#indexTabs1
+{
+   background-color: #FFFFFF;
+   background-image: none;
+   border: 1px solid #DDDDDD;
+   padding: 4px 186px 4px 4px;
+   margin: 0;
+}
+#indexTabs1 .ui-tabs-nav
+{
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-size: 13px;
+   line-height: 1.0;
+   padding: 4px 4px 0 4px;
+   margin: 0;
+}
+#indexTabs1 .ui-tabs-nav li
+{
+   font-family: IRAN-sans;
+   font-weight: normal;
+   font-style: normal;
+   font-size: 13px;
+   margin: 0;
+   text-align: center;
+}
+#indexTabs1 .ui-tabs-nav li a
+{
+   padding: 8px 0 8px 0;
+}
+#indexTabs1 .ui-tabs-nav
+{
+   position: absolute;
+   right: 4px;
+   top: 4px;
+   width: 174px;
+   height: 505px;
+   padding: 4px 4px 0 0;
+}
+#indexTabs1 .ui-tabs-nav li
+{
+   right: 1px; 
+   width: 100%;
+   border-bottom-width: 1px !important;
+   border-radius: 0 8px 8px 0;
+   overflow: hidden;
+}
+#indexTabs1 .ui-tabs-nav li.ui-tabs-selected, #indexTabs1 .ui-tabs-nav li.ui-state-active
+{
+   left: -1px;
+   border-left: 1px solid transparent;
+}
+#indexTabs1 .ui-tabs-nav li a
+{
+   width: 100%;
+}
+#indexTabs1, #indexTabs1 .ui-corner-all, #indexTabs1 .ui-corner-top
+{
+   border-top-left-radius: 8px;
+   border-top-right-radius: 8px;
+}
+#indexTabs1, #indexTabs1 .ui-corner-all, #indexTabs1 .ui-corner-bottom
+{
+   border-bottom-right-radius: 8px;
+   border-bottom-left-radius: 8px;
+}
+#indexTabs1 .ui-helper-reset
+{
+   line-height: 26px;
+}
+#indexTabs1 .ui-widget-header
+{
+   border: 0px solid #DDDDDD;
+   background-color: #008080;
+   background-image: none;
+}
+#indexTabs1 .ui-state-default, #indexTabs1 .ui-widget-content .ui-state-default
+{
+   border-color: #7F7F7F;
+   background-color: #F6F6F6;
+   background-image: none;
+}
+#indexTabs1 .ui-state-hover, #indexTabs1 .ui-widget-content .ui-state-hover
+{
+   border-color: #CCCCCC;
+   background-color: #EDEDED;
+   background-image: none;
+}
+#indexTabs1 .ui-state-active, #indexTabs1 .ui-widget-content .ui-state-active
+{
+   border-color: #2E6DA4;
+   background-color: #60B3BB;
+   background-image: none;
+}
+#indexTabs1 .ui-state-default a, #indexTabs1 .ui-widget-content .ui-state-default a
+{
+   color: #454545;
+}
+#indexTabs1 .ui-state-hover a, #indexTabs1 .ui-widget-content .ui-state-hover a
+{
+   color: #2B2B2B;
+}
+#indexTabs1 .ui-state-active a, #indexTabs1 .ui-widget-content .ui-state-active a
+{
+   color: #FFFFFF;
+}
+#indexTabs1 .ui-tabs-panel
+{
+   position: relative;
+   left: 0;
+   top: 0;
+   padding: 0;
+}
+#indexTabs1 .description
+{
+   font-weight: normal;
+   font-style: normal;
+   font-size: 13px;
+}
+#wb_indexImage3
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage3
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   animation: turbine 111111ms linear 0ms infinite normal both;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#indexShape24
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#wb_indexText13 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText13 div
+{
+   text-align: center;
+}
+#wb_indexText14 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText14 div
+{
+   text-align: center;
+}
+#wb_indexText15 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText15 div
+{
+   text-align: center;
+}
+#wb_indexImage10
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage10
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#indexShape35
+{
+   border-width: 0;
+   vertical-align: top;
+}
+#wb_indexImage2
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage2
+{
+   border: 0px solid #000000;
+   border-radius: 8px;
+   padding: 0;
+   transform: rotate(180deg);
+   transform-origin: 50% 50%;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexImage7
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage7
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexText16 
+{
+   background-color: transparent;
+   background-image: none;
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   text-align: center;
+}
+#wb_indexText16 div
+{
+   text-align: center;
+}
+#PageFooter1
+{
+   background-color: transparent;
+   background-image: url('images/b07.png');
+   background-repeat: repeat-x;
+   background-position: center bottom;
+   border-radius: 0px;
+   box-sizing: border-box;
+}
+#wb_indexImage8
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage8
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#wb_indexImage11
+{
+   direction: ltr;
+   vertical-align: top;
+}
+#indexImage11
+{
+   border: 0px solid #000000;
+   border-radius: 0px;
+   padding: 0;
+   margin: 0;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+}
+#indexPageFooter1
+{
+   background-color: #006069;
+   background-image: none;
+   border-radius: 0px;
+   box-sizing: border-box;
+}
+#PageHeader1_Container
+{
+   width: 974px;
+   position: relative;
+   margin-left: auto;
+   margin-right: auto;
+   text-align: left;
+}
+#wb_indexShape35
+{
+   position: absolute;
+   left: 322px;
+   top: 90px;
+   width: 380px;
+   height: 400px;
+   opacity: 0.70;
+   z-index: 45;
+}
+#indexShape24
+{
+   width: 407px;
+   height: 202px;
+}
+#indexShape23
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape22
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape21
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape20
+{
+   width: 202px;
+   height: 37px;
+}
+#wb_indexShape15
+{
+   position: absolute;
+   left: 42px;
+   top: 169px;
+   width: 202px;
+   height: 37px;
+   z-index: 20;
+}
+#wb_uid24
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_uid12
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_uid5
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 380px;
+   height: 23px;
+}
+#indexShape2
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape35
+{
+   width: 380px;
+   height: 400px;
+}
+#wb_indexShape24
+{
+   position: absolute;
+   left: 157px;
+   top: 148px;
+   width: 407px;
+   height: 202px;
+   z-index: 41;
+}
+#wb_indexCarousel3
+{
+   position: absolute;
+   left: 40px;
+   top: 700px;
+   width: 288px;
+   height: 418px;
+   text-align: center;
+   z-index: 63;
+   overflow: hidden;
+}
+#wb_indexShape14
+{
+   position: absolute;
+   left: 42px;
+   top: 119px;
+   width: 202px;
+   height: 37px;
+   z-index: 19;
+}
+#wb_uid23
+{
+   position: absolute;
+   left: 0px;
+   top: 23px;
+   width: 342px;
+   height: 23px;
+}
+#wb_uid13
+{
+   position: absolute;
+   left: 0px;
+   top: 23px;
+   width: 380px;
+   height: 23px;
+}
+#wb_uid4
+{
+   color: #000000;
+   font-family: "IRAN-sans";
+   font-size: 13px;
+}
+#indexShape3
+{
+   width: 202px;
+   height: 37px;
+}
+#PageHeader1
+{
+   position: fixed;
+   text-align: center;
+   left: 0;
+   top: 0;
+   right: 0;
+   height: 50px;
+   z-index: 7777;
+}
+#wb_uid34
+{
+   color: #008B8B;
+   font-family: "Shekasteh_Beta";
+   font-size: 17px;
+}
+#wb_indexCarousel2
+{
+   position: absolute;
+   left: 640px;
+   top: 700px;
+   width: 288px;
+   height: 418px;
+   text-align: center;
+   z-index: 62;
+   overflow: hidden;
+}
+#wb_uid22
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_uid10
+{
+   color: #000000;
+   font-family: "IRAN-sans";
+   font-size: 13px;
+}
+#wb_uid3
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_Image2
+{
+   position: absolute;
+   left: 710px;
+   top: 20px;
+   width: 259px;
+   height: 37px;
+   z-index: 9;
+}
+#wb_uid35
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 260px;
+   height: 46px;
+}
+#Button1
+{
+   position: absolute;
+   left: 49px;
+   top: 259px;
+   width: 180px;
+   height: 38px;
+   z-index: 36;
+}
+#indexEditbox2
+{
+   position: absolute;
+   left: 45px;
+   top: 199px;
+   width: 170px;
+   height: 24px;
+   z-index: 33;
+}
+#indexShape17
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape16
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape12
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape11
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape10
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape19
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape18
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape15
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape14
+{
+   width: 202px;
+   height: 37px;
+}
+#indexShape13
+{
+   width: 202px;
+   height: 37px;
+}
+#wb_uid21
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 342px;
+   height: 23px;
+}
+#wb_uid11
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 380px;
+   height: 23px;
+}
+#wb_indexCarousel1
+{
+   position: absolute;
+   left: 66px;
+   top: 370px;
+   width: 841px;
+   height: 278px;
+   z-index: 57;
+   overflow: hidden;
+}
+#wb_uid2
+{
+   position: absolute;
+   left: 0px;
+   top: 23px;
+   width: 224px;
+   height: 23px;
+}
+#indexShape1
+{
+   width: 202px;
+   height: 37px;
+}
+#indexLayer1
+{
+   position: absolute;
+   text-align: left;
+   visibility: hidden;
+   left: 3px;
+   top: 985px;
+   width: 40px;
+   height: 40px;
+   z-index: 68;
+}
+#wb_uid36
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 24px;
+}
+#wb_indexCard1
+{
+   position: absolute;
+   left: 29px;
+   top: 89px;
+   width: 237px;
+   height: 268px;
+   z-index: 39;
+}
+#Editbox1
+{
+   position: absolute;
+   left: 49px;
+   top: 159px;
+   width: 170px;
+   height: 24px;
+   z-index: 37;
+}
+#indexButton1
+{
+   position: absolute;
+   left: 45px;
+   top: 259px;
+   width: 180px;
+   height: 38px;
+   z-index: 34;
+}
+#indexEditbox1
+{
+   position: absolute;
+   left: 45px;
+   top: 159px;
+   width: 170px;
+   height: 24px;
+   z-index: 32;
+}
+#wb_indexShape19
+{
+   position: absolute;
+   left: 42px;
+   top: 269px;
+   width: 202px;
+   height: 37px;
+   z-index: 22;
+}
+#wb_uid20
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 21px;
+}
+#wb_uid16
+{
+   color: #737373;
+   font-family: "A Soraya";
+   font-size: 21px;
+}
+#wb_uid1
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_uid37
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 140px;
+   height: 25px;
+}
+#indextabs1-page-3
+{
+   height: 509px;
+}
+#indexTabs1
+{
+   position: absolute;
+   left: 31px;
+   top: 1170px;
+   width: 707px;
+   height: 509px;
+   z-index: 65;
+}
+#Editbox2
+{
+   position: absolute;
+   left: 49px;
+   top: 199px;
+   width: 170px;
+   height: 24px;
+   z-index: 38;
+}
+#wb_indexShape18
+{
+   position: absolute;
+   left: 42px;
+   top: 219px;
+   width: 202px;
+   height: 37px;
+   z-index: 21;
+}
+#wb_uid17
+{
+   position: absolute;
+   left: 0px;
+   top: 41px;
+   width: 503px;
+   height: 40px;
+}
+#wb_uid0
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 224px;
+   height: 23px;
+}
+#indexTabs2
+{
+   position: absolute;
+   left: 38px;
+   top: 490px;
+   visibility: hidden;
+   width: 889px;
+   height: 509px;
+   z-index: 52;
+}
+#wb_indexText16
+{
+   position: absolute;
+   left: 75px;
+   top: 160px;
+   width: 140px;
+   height: 25px;
+   text-align: center;
+   z-index: 47;
+}
+#indextabs1-page-2
+{
+   height: 509px;
+}
+#wb_indexText15
+{
+   position: absolute;
+   left: 229px;
+   top: 170px;
+   width: 260px;
+   height: 46px;
+   text-align: center;
+   z-index: 44;
+}
+#wb_indexText14
+{
+   position: absolute;
+   left: 199px;
+   top: 300px;
+   width: 330px;
+   height: 49px;
+   text-align: center;
+   z-index: 43;
+}
+#wb_indexText13
+{
+   position: absolute;
+   left: 199px;
+   top: 220px;
+   width: 330px;
+   height: 83px;
+   text-align: center;
+   z-index: 42;
+}
+#wb_uid30
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_indexText12
+{
+   position: absolute;
+   left: 20px;
+   top: 680px;
+   width: 342px;
+   height: 68px;
+   text-align: center;
+   z-index: 64;
+}
+#wb_indexText1
+{
+   position: absolute;
+   left: 610px;
+   top: 680px;
+   width: 342px;
+   height: 68px;
+   text-align: center;
+   z-index: 58;
+}
+#wb_uid14
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_indexText11
+{
+   position: absolute;
+   left: 113px;
+   top: 59px;
+   width: 294px;
+   height: 156px;
+   text-align: right;
+   z-index: 13;
+}
+#wb_indexText10
+{
+   position: absolute;
+   left: 244px;
+   top: 13px;
+   width: 380px;
+   height: 46px;
+   text-align: center;
+   z-index: 12;
+}
+#Carousel1
+{
+   position: absolute;
+}
+#indextabs2-page-2
+{
+   height: 475px;
+}
+#indexPageFooter1_Container
+{
+   width: 974px;
+   position: relative;
+   margin-left: auto;
+   margin-right: auto;
+   text-align: left;
+}
+#wb_uid31
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 330px;
+   height: 82px;
+}
+#indextabs1-page-1
+{
+   height: 509px;
+}
+#wb_indexCard2
+{
+   position: absolute;
+   left: 25px;
+   top: 89px;
+   width: 237px;
+   height: 268px;
+   z-index: 35;
+}
+#wb_uid15
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 503px;
+   height: 40px;
+}
+#wb_Carousel1
+{
+   position: absolute;
+   left: 340px;
+   top: 700px;
+   width: 288px;
+   height: 418px;
+   text-align: center;
+   z-index: 53;
+   overflow: hidden;
+}
+#indextabs2-page-1
+{
+   height: 475px;
+}
+#wb_uid40
+{
+   color: #000000;
+   font-family: "A Soraya";
+   font-size: 13px;
+}
+#PageFooter1
+{
+   position: fixed;
+   text-align: center;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   height: 86px;
+   z-index: 69;
+}
+#wb_uid32
+{
+   color: #008B8B;
+   font-family: "Shekasteh_Beta";
+   font-size: 29px;
+}
+#wb_indexText3
+{
+   position: absolute;
+   left: 164px;
+   top: 28px;
+   width: 503px;
+   height: 41px;
+   text-align: center;
+   z-index: 17;
+}
+#wb_Text1
+{
+   position: absolute;
+   left: 390px;
+   top: 680px;
+   width: 224px;
+   height: 68px;
+   text-align: center;
+   z-index: 54;
+}
+#wb_Text2
+{
+   position: absolute;
+   left: 60px;
+   top: 50px;
+   width: 238px;
+   height: 25px;
+   text-align: center;
+   z-index: 51;
+}
+#wb_indexImage4
+{
+   position: absolute;
+   left: 60px;
+   top: 40px;
+   width: 235px;
+   height: 40px;
+   z-index: 50;
+}
+#wb_indexImage6
+{
+   position: absolute;
+   left: 811px;
+   top: 25px;
+   width: 75px;
+   height: 26px;
+   z-index: 10;
+}
+#wb_indexImage2
+{
+   position: absolute;
+   left: 750px;
+   top: 1380px;
+   width: 172px;
+   height: 301px;
+   z-index: 67;
+}
+#wb_indexImage8
+{
+   position: absolute;
+   left: 249px;
+   top: 70px;
+   width: 174px;
+   height: 126px;
+   z-index: 48;
+}
+#wb_indexImage7
+{
+   position: absolute;
+   left: 55px;
+   top: 70px;
+   width: 174px;
+   height: 126px;
+   z-index: 46;
+}
+#wb_uid33
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 330px;
+   height: 48px;
+}
+#wb_indexImage3
+{
+   position: absolute;
+   left: 242px;
+   top: 66px;
+   width: 250px;
+   height: 214px;
+   z-index: 40;
+}
+#wb_indexImage5
+{
+   position: absolute;
+   left: 450px;
+   top: 180px;
+   width: 305px;
+   height: 262px;
+   visibility: hidden;
+   z-index: 60;
+}
+#wb_indexImage1
+{
+   position: absolute;
+   left: 377px;
+   top: 110px;
+   width: 220px;
+   height: 158px;
+   z-index: 59;
+}
+#wb_indexText4
+{
+   position: absolute;
+   left: 163px;
+   top: 89px;
+   width: 503px;
+   height: 81px;
+   text-align: center;
+   z-index: 16;
+}
+#wb_indexImage9
+{
+   position: absolute;
+   left: 591px;
+   top: 190px;
+   width: 196px;
+   height: 100px;
+   opacity: 0.14;
+   visibility: hidden;
+   z-index: 55;
+}
+#indexPageHeader1
+{
+   position: fixed;
+   text-align: center;
+   left: 0;
+   top: 0;
+   right: 0;
+   height: 90px;
+   z-index: 7777;
+}
+#wb_indexImage11
+{
+   position: absolute;
+   left: 449px;
+   top: 70px;
+   width: 174px;
+   height: 126px;
+   z-index: 49;
+}
+#indexShape8
+{
+   width: 202px;
+   height: 37px;
+}
+#indexPageFooter1
+{
+   position: fixed;
+   overflow: hidden;
+   text-align: center;
+   visibility: hidden;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   height: 57px;
+   z-index: 70;
+}
+#wb_indexImage10
+{
+   position: absolute;
+   left: 180px;
+   top: 1600px;
+   width: 407px;
+   height: 93px;
+   opacity: 0.90;
+   z-index: 66;
+}
+#wb_uid29
+{
+   position: absolute;
+   left: 0px;
+   top: 23px;
+   width: 342px;
+   height: 23px;
+}
+#indexCarousel3
+{
+   position: absolute;
+}
+#wb_indexShape23
+{
+   position: absolute;
+   left: 32px;
+   top: 232px;
+   width: 202px;
+   height: 37px;
+   z-index: 31;
+}
+#wb_indexShape13
+{
+   position: absolute;
+   left: 42px;
+   top: 69px;
+   width: 202px;
+   height: 37px;
+   z-index: 18;
+}
+#indexCarousel2
+{
+   position: absolute;
+}
+#wb_uid18
+{
+   color: #737373;
+   font-family: "A Soraya";
+   font-size: 21px;
+}
+#wb_indexText6
+{
+   position: absolute;
+   left: 44px;
+   top: 65px;
+   width: 754px;
+   height: 156px;
+   text-align: right;
+   z-index: 14;
+}
+#indexCarousel1
+{
+   position: absolute;
+}
+#indexShape9
+{
+   width: 202px;
+   height: 37px;
+}
+#indextabs1-page-4
+{
+   height: 509px;
+}
+#wb_uid28
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_indexShape22
+{
+   position: absolute;
+   left: 32px;
+   top: 182px;
+   width: 202px;
+   height: 37px;
+   z-index: 30;
+}
+#wb_indexShape12
+{
+   position: absolute;
+   left: 42px;
+   top: 179px;
+   width: 202px;
+   height: 37px;
+   z-index: 25;
+}
+#wb_uid19
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 503px;
+   height: 40px;
+}
+#wb_indexText7
+{
+   position: absolute;
+   left: 238px;
+   top: 19px;
+   width: 380px;
+   height: 46px;
+   text-align: center;
+   z-index: 15;
+}
+#wb_indexImage13
+{
+   position: absolute;
+   left: 380px;
+   top: 250px;
+   width: 221px;
+   height: 81px;
+   opacity: 0.70;
+   z-index: 56;
+}
+#wb_indexShape21
+{
+   position: absolute;
+   left: 32px;
+   top: 132px;
+   width: 202px;
+   height: 37px;
+   z-index: 29;
+}
+#wb_indexShape11
+{
+   position: absolute;
+   left: 42px;
+   top: 129px;
+   width: 202px;
+   height: 37px;
+   z-index: 24;
+}
+#wb_indexText8
+{
+   position: absolute;
+   left: 380px;
+   top: 210px;
+   width: 200px;
+   height: 41px;
+   text-align: center;
+   z-index: 61;
+}
+#wb_uid9
+{
+   color: #000000;
+   font-family: "IRAN-sans";
+   font-size: 13px;
+}
+#indexShape6
+{
+   width: 202px;
+   height: 37px;
+}
+#wb_uid38
+{
+   color: #737373;
+   font-family: "A Soraya";
+   font-size: 13px;
+}
+#wb_uid27
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 342px;
+   height: 23px;
+}
+#wb_indexShape20
+{
+   position: absolute;
+   left: 32px;
+   top: 82px;
+   width: 202px;
+   height: 37px;
+   z-index: 28;
+}
+#wb_indexShape10
+{
+   position: absolute;
+   left: 42px;
+   top: 79px;
+   width: 202px;
+   height: 37px;
+   z-index: 23;
+}
+#wb_uid8
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#wb_indexText9
+{
+   position: absolute;
+   left: 513px;
+   top: 59px;
+   width: 294px;
+   height: 156px;
+   text-align: right;
+   z-index: 11;
+}
+#indexShape7
+{
+   width: 202px;
+   height: 37px;
+}
+#wb_uid39
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 238px;
+   height: 25px;
+}
+#indexPageHeader1_Container
+{
+   width: 974px;
+   position: relative;
+   margin-left: auto;
+   margin-right: auto;
+   text-align: left;
+}
+#wb_indexShape17
+{
+   position: absolute;
+   left: 42px;
+   top: 279px;
+   width: 202px;
+   height: 37px;
+   z-index: 27;
+}
+#wb_uid26
+{
+   color: #737373;
+   font-family: "A Soraya";
+   font-size: 21px;
+}
+#wb_uid7
+{
+   position: absolute;
+   left: 0px;
+   top: 23px;
+   width: 380px;
+   height: 23px;
+}
+#wb_indexShape3
+{
+   position: absolute;
+   left: 49px;
+   top: 199px;
+   width: 202px;
+   height: 37px;
+   z-index: 8;
+}
+#wb_indexShape2
+{
+   position: absolute;
+   left: 49px;
+   top: 149px;
+   width: 202px;
+   height: 37px;
+   z-index: 7;
+}
+#wb_indexShape1
+{
+   position: absolute;
+   left: 49px;
+   top: 99px;
+   width: 202px;
+   height: 37px;
+   z-index: 6;
+}
+#indexShape4
+{
+   width: 202px;
+   height: 37px;
+}
+#wb_indexShape4
+{
+   position: absolute;
+   left: 40px;
+   top: 210px;
+   width: 202px;
+   height: 37px;
+   z-index: 5;
+}
+#wb_indexShape5
+{
+   position: absolute;
+   left: 40px;
+   top: 160px;
+   width: 202px;
+   height: 37px;
+   z-index: 4;
+}
+#wb_indexShape6
+{
+   position: absolute;
+   left: 40px;
+   top: 110px;
+   width: 202px;
+   height: 37px;
+   z-index: 3;
+}
+#wb_indexShape9
+{
+   position: absolute;
+   left: 51px;
+   top: 210px;
+   width: 202px;
+   height: 37px;
+   z-index: 2;
+}
+#wb_indexShape8
+{
+   position: absolute;
+   left: 51px;
+   top: 160px;
+   width: 202px;
+   height: 37px;
+   z-index: 1;
+}
+#wb_indexShape7
+{
+   position: absolute;
+   left: 51px;
+   top: 110px;
+   width: 202px;
+   height: 37px;
+   z-index: 0;
+}
+#PageFooter1_Container
+{
+   width: 974px;
+   position: relative;
+   margin-left: auto;
+   margin-right: auto;
+   text-align: left;
+}
+#wb_indexShape16
+{
+   position: absolute;
+   left: 42px;
+   top: 229px;
+   width: 202px;
+   height: 37px;
+   z-index: 26;
+}
+#wb_uid25
+{
+   position: absolute;
+   left: 0px;
+   top: 0px;
+   width: 200px;
+   height: 40px;
+}
+#wb_uid6
+{
+   color: #008B8B;
+   font-family: "A Soraya";
+   font-size: 12px;
+}
+#indexShape5
+{
+   width: 202px;
+   height: 37px;
+}
