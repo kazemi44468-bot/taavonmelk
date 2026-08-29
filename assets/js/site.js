@@ -3,43 +3,40 @@ const isHome=!location.pathname.includes('/pages/');
 const root=isHome?'./':'../';
 const page=x=>root+'pages/'+x;
 const groups=[
- ['بازار','fa-store',[['market.html','مرکز بازار','fa-grid-2'],['buy.html','خرید ملک','fa-home'],['properties.html','املاک','fa-building'],['requests.html','ثبت عرضه / تقاضا','fa-right-left']]],
- ['پروژه‌ها','fa-project-diagram',[['projects.html','پروژه‌های تعاونی','fa-construction'],['cooperatives.html','تعاونی‌ها','fa-handshake']]],
- ['سرمایه‌گذاری','fa-coins',[['investment.html','فرصت‌های سرمایه‌گذاری','fa-chart-pie'],['investment.html#meter','خرید متری','fa-ruler-combined'],['investment.html#share','سهام و سهم ملکی','fa-chart-pie'],['investment.html#token','توکن ملکی','fa-circle-nodes'],['investment.html#participation','مشارکت','fa-people-arrows']]],
- ['قراردادها','fa-file-contract',[['contracts.html','مرکز قراردادها','fa-file-signature'],['verification.html','اعتبارسنجی','fa-magnifying-glass'],['guarantee.html','تضمین معامله','fa-shield-halved']]],
- ['استعلام','fa-magnifying-glass',[['inquiry.html','مرکز استعلام','fa-magnifying-glass'],['inquiry.html#contract','استعلام قرارداد','fa-file-contract'],['inquiry.html#property','استعلام ملک','fa-house'],['inquiry.html#project','استعلام پروژه','fa-building'],['inquiry.html#cooperative','استعلام تعاونی','fa-handshake']]],
- ['تعاونی‌ها','fa-handshake',[['cooperatives.html','خدمات اختصاصی تعاونی‌ها','fa-handshake'],['projects.html','پروژه‌ها','fa-building'],['network.html','همکاری و شبکه','fa-network-wired']]],
- ['حقوقی','fa-gavel',[['legal.html','خدمات حقوقی','fa-scale-balanced']]],
- ['شبکه تخصصی','fa-network-wired',[['network.html','شبکه تخصصی','fa-network-wired']]],
- ['دانش','fa-book-open',[['knowledge.html','مرکز دانش','fa-book-open']]]
+ ['بازار',[['market.html','مرکز بازار'],['buy.html','خرید ملک'],['properties.html','املاک'],['requests.html','ثبت عرضه / تقاضا']]],
+ ['پروژه‌ها',[['projects.html','پروژه‌های تعاونی'],['cooperatives.html','تعاونی‌ها']]],
+ ['سرمایه‌گذاری',[['investment.html','فرصت‌های سرمایه‌گذاری'],['investment.html#meter','خرید متری'],['investment.html#share','سهام و سهم ملکی'],['investment.html#token','توکن ملکی'],['investment.html#participation','مشارکت']]],
+ ['قراردادها',[['contracts.html','مرکز قراردادها'],['verification.html','اعتبارسنجی'],['guarantee.html','تضمین معامله']]],
+ ['استعلام',[['inquiry.html','مرکز استعلام'],['inquiry.html#contract','استعلام قرارداد'],['inquiry.html#property','استعلام ملک'],['inquiry.html#project','استعلام پروژه'],['inquiry.html#cooperative','استعلام تعاونی']]],
+ ['تعاونی‌ها',[['cooperatives.html','خدمات اختصاصی تعاونی‌ها'],['projects.html','پروژه‌ها'],['network.html','همکاری و شبکه']]],
+ ['حقوقی',[['legal.html','خدمات حقوقی']]],
+ ['شبکه تخصصی',[['network.html','شبکه تخصصی']]],
+ ['دانش',[['knowledge.html','مرکز دانش']]]
 ];
 const nav=document.querySelector('.header .main-menu,.header .menu,.header .nav-menu');
 if(nav){
  nav.className='main-menu';
- nav.innerHTML='<a class="home-link" href="'+root+'index.html"><i class="fas fa-house"></i> خانه</a><a href="'+page('about.html')+'"><i class="fas fa-circle-info"></i> درباره ما</a>'+groups.map(([label,icon,items])=>'<div class="menu-item has-sub"><a href="'+page(items[0][0])+'"><i class="fas '+icon+'"></i> '+label+' <span class="nav-submenu-icon"><i class="fas fa-layer-group"></i></span></a><div class="submenu">'+items.map(([href,text,subicon])=>'<a href="'+page(href)+'"><i class="fas '+subicon+'"></i> '+text+'</a>').join('')+'</div></div>').join('')+'<a class="contact-link" href="'+page('contact.html')+'"><i class="fas fa-phone"></i> تماس</a><a class="login-link" href="'+page('login.html')+'"><i class="fas fa-right-to-bracket"></i> ورود / ثبت‌نام</a>';
+ nav.innerHTML='<a class="home-link" href="'+root+'index.html">خانه</a><a href="'+page('about.html')+'">درباره ما</a>'+groups.map(([label,items])=>'<div class="menu-item has-sub"><a href="'+page(items[0][0])+'">'+label+' <span class="nav-submenu-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span></a><div class="submenu">'+items.map(([href,text])=>'<a href="'+page(href)+'">'+text+'</a>').join('')+'</div></div>').join('')+'<a class="contact-link" href="'+page('contact.html')+'">تماس</a><a class="login-link" href="'+page('login.html')+'">ورود / ثبت‌نام</a>';
 }
 const style=document.createElement('style');
 style.textContent=`
-.header .nav{position:relative;display:flex;align-items:center;gap:8px;min-height:62px}
+.header .nav{position:relative;display:flex;align-items:center;gap:6px;min-height:60px}
 .header .brand{flex:0 0 auto;min-width:0}
-.header .main-menu{margin-inline-start:auto;display:flex!important;align-items:center;justify-content:center;gap:0!important;width:max-content!important;max-width:calc(100% - 245px)!important;background:rgba(247,250,249,.98)!important;border:1px solid #d7e5e1!important;border-radius:9px!important;padding:2px 4px!important;box-shadow:0 3px 12px rgba(8,127,120,.07)!important;direction:rtl;overflow:visible!important}
-.header .main-menu>a,.header .main-menu .menu-item>a{position:relative;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:5px 7px!important;border:0!important;border-radius:6px!important;font-size:10px!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important;transition:all .18s ease!important}
-.header .main-menu>a:not(:last-child)::before,.header .main-menu .menu-item::before{content:'|';position:absolute;right:-1px;color:#b8c9c5;font-weight:400;font-size:9px;pointer-events:none}
+.header .main-menu{margin-inline-start:auto;display:flex!important;align-items:center;justify-content:center;gap:0!important;width:max-content!important;max-width:calc(100% - 235px)!important;background:rgba(247,250,249,.98)!important;border:1px solid #d7e5e1!important;border-radius:8px!important;padding:2px 3px!important;box-shadow:0 3px 10px rgba(8,127,120,.06)!important;direction:rtl;overflow:visible!important}
+.header .main-menu>a,.header .main-menu .menu-item>a{position:relative;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 5px!important;border:0!important;border-radius:5px!important;font-size:9px!important;font-weight:600!important;line-height:1.25!important;white-space:nowrap!important;transition:all .18s ease!important}
+.header .main-menu>a:not(:last-child)::before,.header .main-menu .menu-item::before{content:'|';position:absolute;right:-1px;color:#c3cfcc;font-weight:400;font-size:8px;pointer-events:none}
 .header .main-menu>a:first-child::before{display:none}
-.header .main-menu>a:hover,.header .main-menu .menu-item:hover>a,.header .main-menu>a:focus-visible,.header .main-menu .menu-item:focus-within>a{background:#fff!important;color:#087f78!important;box-shadow:0 3px 9px rgba(8,127,120,.08)!important;transform:none!important}
+.header .main-menu>a:hover,.header .main-menu .menu-item:hover>a,.header .main-menu>a:focus-visible,.header .main-menu .menu-item:focus-within>a{background:#fff!important;color:#087f78!important;box-shadow:0 2px 7px rgba(8,127,120,.07)!important;transform:none!important}
 .header .main-menu .menu-item{position:relative!important;display:flex!important}
-.header .main-menu .menu-item>a>i{font-size:9px;color:#087f78}
 .header .nav-submenu-icon{display:inline-flex!important;align-items:center;justify-content:center;color:#b49345;font-size:7px;margin-right:1px}
-.header .submenu{position:absolute!important;top:calc(100% + 5px)!important;right:0!important;left:auto!important;min-width:178px!important;max-width:230px!important;padding:4px!important;display:block!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(-4px)!important;background:#fff!important;border:1px solid #dfeae7!important;border-radius:9px!important;box-shadow:0 10px 28px rgba(8,127,120,.15)!important;z-index:9999!important;transition:opacity .16s ease,transform .16s ease,visibility .16s ease!important}
+.header .submenu{position:absolute!important;top:calc(100% + 4px)!important;right:0!important;left:auto!important;min-width:165px!important;max-width:220px!important;padding:3px!important;display:block!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(-3px)!important;background:#fff!important;border:1px solid #dfeae7!important;border-radius:8px!important;box-shadow:0 9px 24px rgba(8,127,120,.13)!important;z-index:9999!important;transition:opacity .15s ease,transform .15s ease,visibility .15s ease!important}
 .header .menu-item:hover>.submenu,.header .menu-item:focus-within>.submenu{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
-.header .submenu a{display:flex!important;align-items:center!important;gap:7px!important;width:100%!important;padding:7px 8px!important;border-radius:6px!important;font-size:10px!important;white-space:nowrap!important;color:#163c3a!important}
-.header .submenu a i{width:14px;text-align:center;color:#087f78;font-size:9px}
+.header .submenu a{display:block!important;width:100%!important;padding:6px 7px!important;border-radius:5px!important;font-size:9px!important;white-space:nowrap!important;color:#163c3a!important}
 .header .submenu a:hover{background:#eef7f5!important;color:#087f78!important}
 .header .login-link{color:#087f78!important;font-weight:700!important}
-.header .login-link i,.header .contact-link i{font-size:9px}
 .header .home-link{color:#087f78!important}
-@media(max-width:1180px){.header .main-menu{max-width:calc(100% - 210px)!important}.header .main-menu>a,.header .main-menu .menu-item>a{font-size:9px!important;padding:5px 5px!important}.header .main-menu>a:not(:last-child)::before,.header .main-menu .menu-item::before{font-size:8px}}
-@media(max-width:920px){.header .main-menu{max-width:calc(100% - 190px)!important}.header .main-menu>a,.header .main-menu .menu-item>a{font-size:8px!important;padding:4px 4px!important}.header .brand-title{font-size:21px!important}}
+@media(max-width:1180px){.header .main-menu{max-width:calc(100% - 200px)!important}.header .main-menu>a,.header .main-menu .menu-item>a{font-size:8px!important;padding:4px 4px!important}}
+@media(max-width:920px){.header .main-menu{max-width:calc(100% - 175px)!important}.header .main-menu>a,.header .main-menu .menu-item>a{font-size:8px!important;padding:3px 3px!important}}
 @media(max-width:820px){
 .header .main-menu{display:none!important}
 .header .main-menu.open{display:flex!important;position:absolute!important;top:calc(100% + 4px)!important;right:0!important;left:0!important;max-width:none!important;width:100%!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:7px!important;background:#fff!important;border-radius:11px!important;box-shadow:0 12px 30px rgba(0,0,0,.12)!important;overflow:hidden!important}
