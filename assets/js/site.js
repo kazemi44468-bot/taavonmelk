@@ -20,6 +20,9 @@ if(nav){
 }
 const style=document.createElement('style');
 style.textContent=`
+.header{transition:transform .28s ease,box-shadow .28s ease,padding .28s ease!important}
+.header.header-scroll-hide{transform:translateY(-110%)!important}
+.header.header-scroll-show{transform:translateY(0)!important;box-shadow:0 5px 18px rgba(0,0,0,.08)!important}
 .header .nav{position:relative;display:flex;align-items:center;gap:6px;min-height:60px}
 .header .brand{flex:0 0 auto;min-width:0}
 .header .main-menu{margin-inline-start:auto;display:flex!important;align-items:center;justify-content:center;gap:0!important;width:max-content!important;max-width:calc(100% - 235px)!important;background:rgba(247,250,249,.98)!important;border:1px solid #d7e5e1!important;border-radius:8px!important;padding:2px 3px!important;box-shadow:0 3px 10px rgba(8,127,120,.06)!important;direction:rtl;overflow:visible!important}
@@ -52,6 +55,8 @@ style.textContent=`
 }
 `;
 document.head.appendChild(style);
+const header=document.querySelector('.header');
+if(header){let lastY=window.scrollY;window.addEventListener('scroll',()=>{const y=window.scrollY;if(y>90&&y>lastY){header.classList.add('header-scroll-hide');header.classList.remove('header-scroll-show')}else if(y<lastY){header.classList.remove('header-scroll-hide');header.classList.add('header-scroll-show')}if(y<=20){header.classList.remove('header-scroll-hide','header-scroll-show')}lastY=y},{passive:true})}
 const footer=document.querySelector('footer.footer');
 if(footer)footer.innerHTML='<div class="container footer-grid"><div><div class="footer-logo"><span class="footer-mark">ت</span><strong class="footer-name">گروه تعاون ملک ایرانیان</strong></div><p>شبکه تخصصی خرید، فروش، سرمایه‌گذاری، قرارداد و خدمات تخصصی املاک با تمرکز ویژه بر تعاونی‌های مسکن.</p></div><div><h3>بازار و خدمات</h3><a href="'+page('market.html')+'">مرکز بازار</a><a href="'+page('properties.html')+'">املاک</a><a href="'+page('projects.html')+'">پروژه‌ها</a><a href="'+page('investment.html')+'">سرمایه‌گذاری</a></div><div><h3>معامله و استعلام</h3><a href="'+page('requests.html')+'">عرضه / تقاضا</a><a href="'+page('inquiry.html')+'">استعلام</a><a href="'+page('contracts.html')+'">قراردادها</a><a href="'+page('verification.html')+'">اعتبارسنجی</a></div><div><h3>ارتباط</h3><a href="'+page('cooperatives.html')+'">خدمات اختصاصی تعاونی‌ها</a><a href="'+page('network.html')+'">شبکه تخصصی</a><a href="'+page('about.html')+'">درباره ما</a><a href="'+page('contact.html')+'">تماس با ما</a></div></div><div class="container footer-bottom">© ۱۴۰۵ گروه تعاون ملک ایرانیان — تمامی حقوق محفوظ است</div>';
 if(!document.querySelector('.mobile-bottom-nav')){const n=document.createElement('nav');n.className='mobile-bottom-nav';n.innerHTML='<a href="'+root+'index.html"><b>⌂</b><span>خانه</span></a><a href="'+page('market.html')+'"><b>▦</b><span>بازار</span></a><a href="'+page('requests.html')+'"><b>＋</b><span>عرضه/تقاضا</span></a><a href="'+page('inquiry.html')+'"><b>⌕</b><span>استعلام</span></a><a href="'+page('contracts.html')+'"><b>▤</b><span>قرارداد</span></a>';document.body.appendChild(n)}
