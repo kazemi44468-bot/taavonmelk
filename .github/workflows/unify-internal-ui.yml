@@ -1,0 +1,42 @@
+name: Unify internal navigation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unify internal pages
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+          pages=Path('pages')
+          menu='''<nav class="menu" aria-label="منوی اصلی">
+          <div class="menu-item"><a href="market.html">بازار</a><div class="submenu"><a href="buy.html">خرید ملک</a><a href="sell.html">فروش و عرضه</a><a href="properties.html">املاک</a><a href="request-buy.html">ثبت تقاضا</a><a href="request-sell.html">ثبت عرضه</a></div></div>
+          <div class="menu-item"><a href="projects.html">پروژه‌ها</a><div class="submenu"><a href="projects.html">پروژه‌های تعاونی</a><a href="cooperatives.html">تعاونی‌ها</a></div></div>
+          <div class="menu-item"><a href="investment.html">سرمایه‌گذاری</a><div class="submenu"><a href="investment.html">فرصت‌های سرمایه‌گذاری</a><a href="investment.html#meter">خرید متری</a><a href="investment.html#share">سهام و سهم ملکی</a><a href="investment.html#token">توکن و دارایی دیجیتال</a><a href="investment.html#participation">مشارکت</a></div></div>
+          <div class="menu-item"><a href="cooperatives.html">تعاونی‌ها</a><div class="submenu"><a href="cooperatives.html">خدمات اختصاصی</a><a href="projects.html">پروژه‌ها</a><a href="network.html">همکاری و شبکه</a></div></div>
+          <div class="menu-item"><a href="contracts.html">قرارداد و اطمینان</a><div class="submenu"><a href="contracts.html">مرکز قراردادها</a><a href="verification.html">اعتبارسنجی</a><a href="guarantee.html">تضمین معامله</a><a href="trust.html">مدیریت اطمینان</a></div></div>
+          <div class="menu-item"><a href="network.html">شبکه تخصصی</a></div><div class="menu-item"><a href="knowledge.html">دانش</a></div><div class="menu-item"><a href="about.html">درباره ما</a></div><div class="menu-item"><a href="contact.html">تماس</a></div></nav>'''
+          header=f'''<div class="topbar"></div><header class="header"><div class="container nav"><a class="brand" href="../index.html" aria-label="گروه تعاون ملک ایرانیان"><span class="brand-mark">ت</span><span>گروه تعاون ملک ایرانیان<small>شبکه هوشمند و یکپارچه بازار املاک تعاونی</small></span></a>{menu}<div class="actions"><a class="btn btn-primary" href="login.html">ورود / ثبت‌نام</a></div></div></header>'''
+          for p in pages.glob('*.html'):
+              s=p.read_text(encoding='utf-8')
+              s=re.sub(r'<header\b[\s\S]*?</header>',header,s,count=1,flags=re.I)
+              s=re.sub(r'<nav class="mobile-bottom-nav"[\s\S]*?</nav>','',s,flags=re.I)
+              s=re.sub(r'<button class="back-to-top"[\s\S]*?</button>','',s,flags=re.I)
+              if 'assets/css/nav.css' not in s: s=s.replace('</head>','<link rel="stylesheet" href="../assets/css/nav.css"></head>',1)
+              if 'assets/js/site.js' not in s: s=s.replace('</body>','<script src="../assets/js/site.js"></script></body>',1)
+              p.write_text(s,encoding='utf-8')
+          PY
+      - name: Commit unified pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages assets
+          git diff --cached --quiet || git commit -m "Unify internal navigation and mobile menu"
+          git push
