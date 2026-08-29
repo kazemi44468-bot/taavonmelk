@@ -1,0 +1,1 @@
+const t=document.querySelector('.to-top');window.addEventListener('scroll',()=>t&&t.classList.toggle('show',scrollY>300));t?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));document.querySelector('#menuToggle')?.addEventListener('click',()=>document.querySelector('#mainMenu')?.classList.toggle('open'));
