@@ -10,21 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Maintain shared page UI without touching header or top menu
+      - name: Maintain shared page UI without changing existing header structure
         run: |
           python3 <<'PY'
           from pathlib import Path
-          import re
           pages=Path('pages')
           for p in pages.glob('*.html'):
               s=p.read_text(encoding='utf-8')
-              # Header and top navigation are intentionally left completely untouched.
-              # Do not inject, replace, or remove any logo or content in the page body.
-              # Only ensure the shared navigation stylesheet and global UI script exist.
+              # Keep existing header and menu structure intact; only add the requested video-gallery link once.
               if 'assets/css/nav.css' not in s:
                   s=s.replace('</head>','<link rel="stylesheet" href="../assets/css/nav.css"></head>',1)
               if 'assets/js/global-ui.js' not in s:
                   s=s.replace('</body>','<script src="../assets/js/global-ui.js"></script></body>',1)
+              if p.name != 'video-gallery.html' and 'href="video-gallery.html"' not in s:
+                  marker='</nav>'
+                  link='<div class="menu-item"><a href="video-gallery.html">گالری فیلم‌ها</a></div>'
+                  if marker in s:
+                      s=s.replace(marker,link+marker,1)
               p.write_text(s,encoding='utf-8')
           PY
       - name: Commit shared UI adjustments
@@ -32,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pages assets
-          git diff --cached --quiet || git commit -m "Maintain shared UI without modifying headers"
+          git diff --cached --quiet || git commit -m "Add video gallery navigation link"
           git push
