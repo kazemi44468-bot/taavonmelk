@@ -27,6 +27,10 @@ jobs:
                   link='<div class="menu-item"><a href="video-gallery.html">گالری فیلم‌ها</a></div>'
                   if marker in s:
                       s=s.replace(marker,link+marker,1)
+              # Keep the demo gallery independent of uncertain image numbering in uploaded assets.
+              if p.name == 'video-gallery.html':
+                  for n,target in zip(range(31,40),range(1,10)):
+                      s=s.replace(f'picmaskan ({n}).jpg',f'picmaskan ({target}).jpg')
               p.write_text(s,encoding='utf-8')
           PY
       - name: Commit shared UI adjustments
