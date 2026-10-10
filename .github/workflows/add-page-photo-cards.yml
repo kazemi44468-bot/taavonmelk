@@ -58,6 +58,14 @@ jobs:
                   main = re.search(r'<main\b[^>]*>', s, re.I)
                   if main:
                       s = s[:main.end()] + '<div class="container page-photo-inline">' + photo(photos[p.name], 'تصویر مرتبط با موضوع صفحه') + '</div>' + s[main.end():]
+              # Gallery page: image-only grid, without generated headings or captions.
+              if p.name == "gallery.html" and 'class="property-photo-grid"' not in s:
+                  tiles = ''.join(f'<figure class="property-photo-tile"><a href="../assets/images/property-{i:02d}.jpg"><img src="../assets/images/property-{i:02d}.jpg" alt="تصویر ملک و معماری {i}" loading="lazy"></a></figure>' for i in range(1, 21))
+                  grid = '<div class="container"><div class="property-photo-grid">' + tiles + '</div></div>'
+                  if re.search(r'</main>', s, re.I):
+                      s = re.sub(r'</main>', grid + '</main>', s, count=1, flags=re.I)
+                  else:
+                      s = re.sub(r'</body>', grid + '</body>', s, count=1, flags=re.I)
               # Keep stylesheet/script paths correct for pages in /pages.
               if 'assets/css/page-photos.css' not in s and re.search(r'</head>', s, re.I):
                   s = re.sub(r'</head>', '<link rel="stylesheet" href="../assets/css/page-photos.css"></head>', s, count=1, flags=re.I)
