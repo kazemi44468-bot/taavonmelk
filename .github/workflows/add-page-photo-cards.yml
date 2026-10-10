@@ -1,4 +1,4 @@
-name: Improve contextual property photos
+name: Replace broken photo sliders with clean framed images
 on:
   push:
     paths:
@@ -8,81 +8,73 @@ on:
 permissions:
   contents: write
 jobs:
-  enrich-pages:
+  photos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Place topic-matched sliders in the intended layout slots
+      - name: Normalize photo placement and remove generated copy
         run: |
           python <<'PY'
           from pathlib import Path
           import re
-          pages = {
-            "about.html": (17, "درباره گروه", "نگاهی به رویکرد ما در حوزه زمین، مسکن و همکاری‌های ملکی"),
-            "buy.html": (1, "خرید ملک", "تصاویر منتخب از فضاهای مسکونی و ملکی"),
-            "sell.html": (2, "فروش ملک", "نمایش مناسب ملک، معماری و ویژگی‌های بصری آن"),
-            "contracts.html": (19, "قراردادهای ملکی", "توجه به جزئیات و مستندات در فرایندهای قراردادی"),
-            "cooperatives.html": (4, "تعاونی‌های مسکن", "نگاهی به مجتمع‌های مسکونی و ظرفیت ساخت جمعی"),
-            "guarantee.html": (12, "ضمانت و اطمینان", "بررسی دقیق و مستند مراحل معامله"),
-            "inquiry.html": (3, "استعلام ملک", "بررسی اطلاعات ملک پیش از تصمیم‌گیری"),
-            "investment.html": (6, "سرمایه‌گذاری ملکی", "نگاهی به معماری و ظرفیت‌های سرمایه‌گذاری"),
-            "knowledge-buy-guide.html": (17, "راهنمای خرید ملک", "نکته‌های کاربردی برای ارزیابی ملک پیش از خرید"),
-            "knowledge-contract-guide.html": (19, "راهنمای قراردادها", "آشنایی با جزئیات مهم اسناد و توافق‌های ملکی"),
-            "knowledge-cooperative-guide.html": (4, "راهنمای تعاونی‌ها", "شناخت ساختار پروژه‌ها و مجتمع‌های تعاونی"),
-            "knowledge-inquiry-guide.html": (3, "راهنمای استعلام", "استعلام و بررسی اطلاعات پیش از معامله"),
-            "knowledge.html": (9, "دانش و راهنمای ملکی", "محتوای آموزشی برای تصمیم‌گیری آگاهانه‌تر"),
-            "legal.html": (12, "ملاحظات حقوقی", "بررسی و مستندسازی مراحل مهم معاملات ملکی"),
-            "market.html": (7, "بازار ملک", "نگاهی به معماری و تنوع فضاهای ملکی"),
-            "network.html": (8, "شبکه همکاری", "همکاری حرفه‌ای در مسیر توسعه خدمات ملکی"),
-            "projects.html": (5, "پروژه‌ها", "نمونه‌هایی از فضاهای ساختمانی و پروژه‌های عمرانی"),
-            "properties.html": (1, "املاک", "معرفی فضاهای مسکونی با نمایش تصویری مناسب"),
-            "request-buy.html": (17, "درخواست خرید", "برای انتخاب بهتر، ویژگی‌های ملک موردنظر را دقیق مشخص کنید"),
-            "request-sell.html": (2, "درخواست فروش", "ارائه تصویری روشن از ملک، معرفی آن را مؤثرتر می‌کند"),
-            "requests.html": (3, "درخواست‌های ملکی", "مسیر ثبت و پیگیری درخواست‌های مرتبط با ملک"),
-            "services.html": (13, "خدمات ملکی", "خدمات تخصصی در حوزه ملک و ساختمان"),
-            "special-project.html": (11, "پروژه‌های ویژه", "نگاهی به پروژه‌های عمرانی و مراحل ساخت"),
-            "trust.html": (14, "اعتماد و شفافیت", "تصمیم‌گیری مطمئن با اطلاعات روشن و بررسی دقیق"),
-            "verification.html": (15, "احراز و بررسی", "توجه به مدارک و جزئیات برای بررسی دقیق‌تر"),
-            "contact.html": (16, "ارتباط با گروه", "برای ارتباط و پیگیری درخواست‌ها در کنار شما هستیم"),
+          photos = {
+            "about.html": 17, "buy.html": 1, "sell.html": 2, "contracts.html": 19,
+            "cooperatives.html": 4, "guarantee.html": 12, "inquiry.html": 3,
+            "investment.html": 6, "knowledge-buy-guide.html": 17,
+            "knowledge-contract-guide.html": 19, "knowledge-cooperative-guide.html": 4,
+            "knowledge-inquiry-guide.html": 3, "knowledge.html": 9, "legal.html": 12,
+            "market.html": 7, "network.html": 8, "projects.html": 5, "properties.html": 1,
+            "request-buy.html": 17, "request-sell.html": 2, "requests.html": 3,
+            "services.html": 13, "special-project.html": 11, "trust.html": 14,
+            "verification.html": 15, "contact.html": 16
           }
-          def slider(start, title):
-              ids = [((start - 1 + offset) % 20) + 1 for offset in range(3)]
-              slides = []
-              for n, image_id in enumerate(ids):
-                  active = " active" if n == 0 else ""
-                  slides.append(f'<figure class="page-photo-slide{active}"><a href="../assets/images/property-{image_id:02d}.jpg" data-caption="{title}" aria-label="نمایش تصویر {title}"><img src="../assets/images/property-{image_id:02d}.jpg" alt="{title} - تصویر {n+1}" loading="lazy"></a></figure>')
-              return '<div class="page-photo-slider" data-photo-group aria-label="تصاویر مرتبط با '+title+'">' + ''.join(slides) + '<div class="page-photo-count">1 / 3</div><div class="page-photo-controls"><button type="button" data-page-photo-prev aria-label="تصویر قبلی">‹</button><button type="button" data-page-photo-next aria-label="تصویر بعدی">›</button></div></div>'
-          root = Path("pages")
-          for path in root.glob("*.html"):
-              name = path.name
-              text = path.read_text(encoding="utf-8")
-              # Remove cards injected by the previous pass, which were placed without considering the layout.
-              text = re.sub(r'<aside class="context-photo-card">.*?</aside>', '', text, flags=re.S)
-              # The gallery already has its own complete image grid; remove only the extra duplicate grid.
-              text = re.sub(r'<section class="property-photo-gallery"[^>]*>.*?</section>', '', text, flags=re.S)
-              if name in pages:
-                  start, title, caption = pages[name]
-                  photo_slider = slider(start, title)
-                  # Prefer the page's pre-existing hero image placeholder over adding a new block beside the text.
-                  pattern = r'<div\b(?=[^>]*class="[^"]*\bproperty-cover\b[^"]*")[^>]*>.*?</div>'
-                  if re.search(pattern, text, flags=re.S):
-                      text = re.sub(pattern, '<div class="property-cover" style="height:280px;min-height:220px;padding:0;overflow:hidden;background:none">'+photo_slider+'</div>', text, count=1, flags=re.S)
-                  else:
-                      card = f'<aside class="context-photo-card"><div>{photo_slider}</div><div class="context-photo-copy"><span>گروه تعاون ملک ایرانیان</span><h2>{title}</h2><p>{caption}</p></div></aside>'
-                      h1 = re.search(r'(?is)<h1\b[^>]*>.*?</h1>', text)
-                      if h1:
-                          p = re.search(r'(?is)<p\b[^>]*>.*?</p>', text[h1.end():])
-                          pos = h1.end() + p.end() if p else h1.end()
-                          text = text[:pos] + card + text[pos:]
-              if 'assets/css/page-photos.css' not in text and re.search(r'(?i)</head>', text):
-                  text = re.sub(r'(?i)</head>', '  <link rel="stylesheet" href="../assets/css/page-photos.css">\n</head>', text, count=1)
-              if 'assets/js/photo-viewer.js' not in text and re.search(r'(?i)</body>', text):
-                  text = re.sub(r'(?i)</body>', '  <script src="../assets/js/photo-viewer.js"></script>\n</body>', text, count=1)
-              path.write_text(text, encoding="utf-8")
+          def div_span(s, start):
+              op = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+              depth = 0
+              for m in op.finditer(s, start):
+                  if m.group(0).lower().startswith('</div'):
+                      depth -= 1
+                      if depth == 0: return start, m.end()
+                  elif not m.group(0).rstrip().endswith('/>'):
+                      depth += 1
+              return start, start
+          def photo(n, alt):
+              return f'<a class="photo-frame" href="../assets/images/property-{n:02d}.jpg" aria-label="بزرگ‌نمایی تصویر"><img src="../assets/images/property-{n:02d}.jpg" alt="{alt}" loading="lazy"></a>'
+          for p in Path("pages").glob("*.html"):
+              s = p.read_text(encoding="utf-8")
+              # Remove the injected heading and descriptive text; page copy remains authored by the site owner.
+              s = re.sub(r'<aside class="context-photo-card">.*?</aside>', '', s, flags=re.S)
+              # Strip injected gallery grid on gallery page only; its own existing layout is kept.
+              s = re.sub(r'<section class="property-photo-gallery"[^>]*>.*?</section>', '', s, flags=re.S)
+              # Replace broken slider markup inside hero-card with a single photo, preserving the surrounding hero/text.
+              pos = s.find('class="hero-card"')
+              if pos >= 0 and p.name in photos:
+                  start = s.rfind('<div', 0, pos)
+                  a, b = div_span(s, start)
+                  if b > a:
+                      s = s[:a] + '<div class="hero-card"><div class="property-cover">' + photo(photos[p.name], 'تصویر مرتبط با موضوع صفحه') + '</div></div>' + s[b:]
+              # If no hero image slot exists, add only a compact image at the start of the main content, never a new heading/caption.
+              elif p.name in photos and 'class="photo-frame"' not in s:
+                  main = re.search(r'<main\b[^>]*>', s, re.I)
+                  if main:
+                      s = s[:main.end()] + '<div class="container page-photo-inline">' + photo(photos[p.name], 'تصویر مرتبط با موضوع صفحه') + '</div>' + s[main.end():]
+              # Keep stylesheet/script paths correct for pages in /pages.
+              if 'assets/css/page-photos.css' not in s and re.search(r'</head>', s, re.I):
+                  s = re.sub(r'</head>', '<link rel="stylesheet" href="../assets/css/page-photos.css"></head>', s, count=1, flags=re.I)
+              if 'assets/js/photo-viewer.js' not in s and re.search(r'</body>', s, re.I):
+                  s = re.sub(r'</body>', '<script src="../assets/js/photo-viewer.js"></script></body>', s, count=1, flags=re.I)
+              p.write_text(s, encoding="utf-8")
+          # Home page also uses the same single-image modal behavior for its existing image gallery.
+          home = Path("index.html")
+          if home.exists():
+              s = home.read_text(encoding="utf-8")
+              if 'assets/js/photo-viewer.js' not in s and re.search(r'</body>', s, re.I):
+                  s = re.sub(r'</body>', '<script src="assets/js/photo-viewer.js"></script></body>', s, count=1, flags=re.I)
+              home.write_text(s, encoding="utf-8")
           PY
-      - name: Commit refined photo placement
+      - name: Commit normalized image layout
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pages assets/css/page-photos.css assets/js/photo-viewer.js
-          if git diff --cached --quiet; then echo "No page photo changes required."; else git commit -m "Refine photo placement and add modal image viewer"; git push; fi
+          git add pages index.html assets/css/page-photos.css assets/js/photo-viewer.js
+          if git diff --cached --quiet; then echo "No changes."; else git commit -m "Replace broken photo sliders with framed single images"; git push; fi
