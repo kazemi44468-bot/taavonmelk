@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/add-page-photo-cards.yml'
+      - 'assets/css/page-photos.css'
 permissions:
   contents: write
 jobs:
