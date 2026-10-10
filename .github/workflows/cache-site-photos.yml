@@ -1,0 +1,64 @@
+name: Cache and optimize property photos
+on:
+  push:
+    paths:
+      - '.github/workflows/cache-site-photos.yml'
+permissions:
+  contents: write
+jobs:
+  cache-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and optimize 20 photos into assets/images
+        run: |
+          python -m pip install --quiet Pillow
+          python <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          urls = ["https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1612637968894-660373e23b03?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1624204386084-dd8c05e32226?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1580216643062-cf460548a66a?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1619542402915-dcaf30e4e2a1?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1551361415-69c87624334f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1595330449916-e7c3e1962bd3?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82"]
+          out = Path("assets/images")
+          out.mkdir(parents=True, exist_ok=True)
+          for i, url in enumerate(urls, 1):
+              path = out / f"property-{i:02d}.jpg"
+              if path.exists() and path.stat().st_size > 10000:
+                  continue
+              req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TaavonMelkPhotoCache/1.0)"})
+              with urlopen(req, timeout=45) as response:
+                  raw = response.read()
+              image = Image.open(BytesIO(raw)).convert("RGB")
+              image.thumbnail((1600, 1200), Image.Resampling.LANCZOS)
+              image.save(path, "JPEG", quality=84, optimize=True, progressive=True)
+              print(f"Saved {path}: {path.stat().st_size} bytes")
+          PY
+      - name: Point website to repository-local photos
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          urls = ["https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1612637968894-660373e23b03?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1624204386084-dd8c05e32226?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1580216643062-cf460548a66a?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1619542402915-dcaf30e4e2a1?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1551361415-69c87624334f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1595330449916-e7c3e1962bd3?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=82","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82"]
+          index = Path("index.html")
+          text = index.read_text(encoding="utf-8")
+          for i, url in enumerate(urls, 1):
+              text = text.replace(url, f"assets/images/property-{i:02d}.jpg")
+          index.write_text(text, encoding="utf-8")
+          css = Path("assets/css/home.css")
+          text = css.read_text(encoding="utf-8")
+          text = text.replace(urls[0], "../images/property-01.jpg")
+          css.write_text(text, encoding="utf-8")
+          PY
+      - name: Commit local photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images index.html assets/css/home.css
+          if git diff --cached --quiet; then
+            echo "No photo changes required."
+          else
+            git commit -m "Cache and optimize 20 local property photos [images-cached]"
+            git push
+          fi
