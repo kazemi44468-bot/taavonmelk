@@ -12,3 +12,16 @@
 .guarantee-photo{aspect-ratio:5/4;max-height:360px;min-height:0;box-shadow:0 12px 30px rgba(20,65,59,.14)}
 .guarantee-photo img{object-position:center}
 @media(max-width:760px){.guarantee-hero{padding:22px 0 28px!important}.guarantee-panel{grid-template-columns:1fr;gap:12px;padding:15px;border-radius:19px}.guarantee-copy{padding:8px 7px 0;text-align:center}.guarantee-copy h1{font-size:clamp(29px,7vw,38px);margin:9px 0 5px}.guarantee-copy p{font-size:12px;line-height:2}.guarantee-photo{width:100%;aspect-ratio:16/9;max-height:260px;grid-row:2}.guarantee-panel:before{inset:7px;border-radius:13px}}
+
+/* قاب یکپارچه برای ترکیب عکس با تیتر و متن معرفی */
+.integrated-photo-container{padding-top:8px;padding-bottom:8px}
+.integrated-photo-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);align-items:center;gap:28px;padding:25px;border:1px solid rgba(180,148,69,.52);border-radius:23px;background:linear-gradient(125deg,#fff 0%,#fff 62%,#f0f8f5 100%);box-shadow:0 14px 38px rgba(20,65,59,.09);overflow:hidden}
+.integrated-photo-panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(180,148,69,.18);border-radius:16px;pointer-events:none}
+.integrated-copy{position:relative;z-index:1;min-width:0;padding:8px 8px 8px 14px}
+.integrated-copy h1{font-family:IranNastaliq,serif;font-size:clamp(31px,3.4vw,46px);font-weight:400;line-height:1.75;margin:10px 0;color:var(--ink,#163c3a)}
+.integrated-copy h1 span{font-family:Shekasteh,IranNastaliq,serif;color:var(--teal,#087f78);font-size:1.1em}
+.integrated-copy p{font-size:14px;line-height:2.15;color:var(--muted,#657773);max-width:660px}
+.integrated-copy .hero-actions{margin-top:18px}
+.integrated-photo{aspect-ratio:5/4;max-height:365px}
+.integrated-photo img{object-position:center}
+@media(max-width:760px){.integrated-photo-panel{grid-template-columns:1fr;gap:14px;padding:15px;border-radius:19px}.integrated-copy{padding:8px 7px 0;text-align:center}.integrated-copy h1{font-size:clamp(28px,7vw,37px);line-height:1.85;margin:8px 0}.integrated-copy p{font-size:12px;line-height:2}.integrated-copy .hero-actions{justify-content:center}.integrated-photo{grid-row:2;width:100%;aspect-ratio:16/9;max-height:260px}.integrated-photo-panel:before{inset:7px;border-radius:13px}}
