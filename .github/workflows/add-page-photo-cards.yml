@@ -1,0 +1,75 @@
+name: Add relevant local photos to internal pages
+on:
+  push:
+    paths:
+      - '.github/workflows/add-page-photo-cards.yml'
+permissions:
+  contents: write
+jobs:
+  enrich-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add topic-matched image panels and gallery
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          import re
+          pages = {
+            "about.html": (17, "درباره گروه", "نگاهی به رویکرد ما در حوزه زمین، مسکن و همکاری‌های ملکی"),
+            "buy.html": (1, "خرید ملک", "تصاویر منتخب برای آشنایی با فضاهای مسکونی و ملکی"),
+            "sell.html": (2, "فروش ملک", "نمایش حرفه‌ای ملک، معماری و ویژگی‌های بصری آن"),
+            "contracts.html": (19, "قراردادهای ملکی", "توجه به جزئیات و مستندات در فرایندهای قراردادی"),
+            "cooperatives.html": (4, "تعاونی‌های مسکن", "نگاهی به مجتمع‌های مسکونی و ظرفیت ساخت جمعی"),
+            "guarantee.html": (12, "ضمانت و اطمینان", "بررسی دقیق و مستند مراحل معامله و اعتماد متقابل"),
+            "inquiry.html": (3, "استعلام ملک", "بررسی اطلاعات ملک پیش از تصمیم‌گیری"),
+            "investment.html": (6, "سرمایه‌گذاری ملکی", "نگاهی به معماری، موقعیت و ظرفیت‌های سرمایه‌گذاری"),
+            "knowledge-buy-guide.html": (17, "راهنمای خرید ملک", "نکته‌های کاربردی برای ارزیابی ملک پیش از خرید"),
+            "knowledge-contract-guide.html": (19, "راهنمای قراردادها", "آشنایی با جزئیات مهم در اسناد و توافق‌های ملکی"),
+            "knowledge-cooperative-guide.html": (4, "راهنمای تعاونی‌ها", "شناخت ساختار پروژه‌ها و مجتمع‌های تعاونی"),
+            "knowledge-inquiry-guide.html": (3, "راهنمای استعلام", "استعلام و بررسی اطلاعات پیش از انجام معامله"),
+            "knowledge.html": (9, "دانش و راهنمای ملکی", "محتوای آموزشی برای تصمیم‌گیری آگاهانه‌تر"),
+            "legal.html": (12, "ملاحظات حقوقی", "بررسی و مستندسازی مراحل مهم معاملات ملکی"),
+            "market.html": (7, "بازار ملک", "نگاهی به معماری و تنوع فضاهای ملکی"),
+            "network.html": (8, "شبکه همکاری", "همکاری حرفه‌ای در مسیر توسعه خدمات ملکی"),
+            "projects.html": (5, "پروژه‌ها", "نمونه‌هایی از فضاهای ساختمانی و پروژه‌های عمرانی"),
+            "properties.html": (1, "املاک", "معرفی فضاهای مسکونی با نمایش تصویری مناسب"),
+            "request-buy.html": (17, "درخواست خرید", "برای انتخاب بهتر، ویژگی‌های ملک موردنظر را دقیق مشخص کنید"),
+            "request-sell.html": (2, "درخواست فروش", "ارائه تصویری روشن از ملک، معرفی آن را مؤثرتر می‌کند"),
+            "requests.html": (3, "درخواست‌های ملکی", "مسیر ثبت و پیگیری درخواست‌های مرتبط با ملک"),
+            "services.html": (13, "خدمات ملکی", "خدمات تخصصی در حوزه ملک، ساختمان و فضاهای مسکونی"),
+            "special-project.html": (11, "پروژه‌های ویژه", "نگاهی به پروژه‌های عمرانی و مراحل ساخت"),
+            "trust.html": (14, "اعتماد و شفافیت", "تصمیم‌گیری مطمئن با اطلاعات روشن و بررسی دقیق"),
+            "verification.html": (15, "احراز و بررسی", "توجه به مدارک و جزئیات برای بررسی دقیق‌تر"),
+            "contact.html": (16, "ارتباط با گروه", "برای ارتباط و پیگیری درخواست‌ها در کنار شما هستیم"),
+          }
+          root = Path("pages")
+          for path in root.glob("*.html"):
+              name = path.name
+              text = path.read_text(encoding="utf-8")
+              if name == "gallery.html":
+                  if 'class="property-photo-grid"' not in text:
+                      cards = []
+                      titles = ["معماری مسکونی","ساختمان‌های مدرن","نمای پروژه مسکونی","مجتمع‌های مسکونی","معماری معاصر","ساختمان و فضای شهری","طراحی شهری","نمای ساختمان","پروژه‌های ساختمانی","ساختمان‌های شهری","پیشرفت ساخت‌وساز","عملیات عمرانی","تجهیزات عمرانی","طراحی داخلی","فضای داخلی مسکونی","فضای زندگی","خانه و مسکن","خانه مدرن","جزئیات معماری","فضای داخلی"]
+                      for i, title in enumerate(titles, 1):
+                          cards.append(f'<figure class="property-photo-tile"><a href="../assets/images/property-{i:02d}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../assets/images/property-{i:02d}.jpg" alt="{title}"></a><figcaption>{title}</figcaption></figure>')
+                      gallery = '<section class="property-photo-gallery" aria-label="گالری تصاویر ملکی"><div class="property-photo-grid">' + ''.join(cards) + '</div></section>'
+                      text = re.sub(r'(?i)(</main>)', gallery + r'\1', text, count=1) if re.search(r'(?i)</main>', text) else text.replace('</body>', gallery + '</body>')
+              elif name in pages and 'class="context-photo-card"' not in text:
+                  i, title, caption = pages[name]
+                  card = f'<aside class="context-photo-card"><a class="context-photo-frame" href="../assets/images/property-{i:02d}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../assets/images/property-{i:02d}.jpg" alt="{title}"></a><div class="context-photo-copy"><span>گروه تعاون ملک ایرانیان</span><h2>{title}</h2><p>{caption}</p></div></aside>'
+                  h1 = re.search(r'(?is)<h1\b[^>]*>.*?</h1>', text)
+                  if h1:
+                      p = re.search(r'(?is)<p\b[^>]*>.*?</p>', text[h1.end():])
+                      pos = h1.end() + p.end() if p else h1.end()
+                      text = text[:pos] + card + text[pos:]
+              if 'assets/css/page-photos.css' not in text and re.search(r'(?i)</head>', text):
+                  text = re.sub(r'(?i)</head>', '  <link rel="stylesheet" href="../assets/css/page-photos.css">\n</head>', text, count=1)
+              path.write_text(text, encoding="utf-8")
+          PY
+      - name: Commit page image improvements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages assets/css/page-photos.css
+          if git diff --cached --quiet; then echo "No page photo changes required."; else git commit -m "Add topic-matched local photos across internal pages"; git push; fi
