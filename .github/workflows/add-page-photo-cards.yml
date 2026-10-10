@@ -53,11 +53,7 @@ jobs:
                   a, b = div_span(s, start)
                   if b > a:
                       s = s[:a] + '<div class="hero-card"><div class="property-cover">' + photo(photos[p.name], 'تصویر مرتبط با موضوع صفحه') + '</div></div>' + s[b:]
-              # If no hero image slot exists, add only a compact image at the start of the main content, never a new heading/caption.
-              elif p.name in photos and 'class="photo-frame"' not in s:
-                  main = re.search(r'<main\b[^>]*>', s, re.I)
-                  if main:
-                      s = s[:main.end()] + '<div class="container page-photo-inline">' + photo(photos[p.name], 'تصویر مرتبط با موضوع صفحه') + '</div>' + s[main.end():]
+              # Do not inject standalone images above page headings. Images must be placed inside the page's existing hero/copy composition.
               # Gallery page: image-only grid, without generated headings or captions.
               if p.name == "gallery.html" and 'class="property-photo-grid"' not in s:
                   tiles = ''.join(f'<figure class="property-photo-tile"><a href="../assets/images/property-{i:02d}.jpg"><img src="../assets/images/property-{i:02d}.jpg" alt="تصویر ملک و معماری {i}" loading="lazy"></a></figure>' for i in range(1, 21))
