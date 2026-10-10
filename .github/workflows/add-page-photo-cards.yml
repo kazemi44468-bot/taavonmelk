@@ -1,9 +1,10 @@
-name: Add relevant local photos to internal pages
+name: Improve contextual property photos
 on:
   push:
     paths:
       - '.github/workflows/add-page-photo-cards.yml'
       - 'assets/css/page-photos.css'
+      - 'assets/js/photo-viewer.js'
 permissions:
   contents: write
 jobs:
@@ -11,24 +12,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add topic-matched image panels and gallery
+      - name: Place topic-matched sliders in the intended layout slots
         run: |
           python <<'PY'
           from pathlib import Path
           import re
           pages = {
             "about.html": (17, "درباره گروه", "نگاهی به رویکرد ما در حوزه زمین، مسکن و همکاری‌های ملکی"),
-            "buy.html": (1, "خرید ملک", "تصاویر منتخب برای آشنایی با فضاهای مسکونی و ملکی"),
-            "sell.html": (2, "فروش ملک", "نمایش حرفه‌ای ملک، معماری و ویژگی‌های بصری آن"),
+            "buy.html": (1, "خرید ملک", "تصاویر منتخب از فضاهای مسکونی و ملکی"),
+            "sell.html": (2, "فروش ملک", "نمایش مناسب ملک، معماری و ویژگی‌های بصری آن"),
             "contracts.html": (19, "قراردادهای ملکی", "توجه به جزئیات و مستندات در فرایندهای قراردادی"),
             "cooperatives.html": (4, "تعاونی‌های مسکن", "نگاهی به مجتمع‌های مسکونی و ظرفیت ساخت جمعی"),
-            "guarantee.html": (12, "ضمانت و اطمینان", "بررسی دقیق و مستند مراحل معامله و اعتماد متقابل"),
+            "guarantee.html": (12, "ضمانت و اطمینان", "بررسی دقیق و مستند مراحل معامله"),
             "inquiry.html": (3, "استعلام ملک", "بررسی اطلاعات ملک پیش از تصمیم‌گیری"),
-            "investment.html": (6, "سرمایه‌گذاری ملکی", "نگاهی به معماری، موقعیت و ظرفیت‌های سرمایه‌گذاری"),
+            "investment.html": (6, "سرمایه‌گذاری ملکی", "نگاهی به معماری و ظرفیت‌های سرمایه‌گذاری"),
             "knowledge-buy-guide.html": (17, "راهنمای خرید ملک", "نکته‌های کاربردی برای ارزیابی ملک پیش از خرید"),
-            "knowledge-contract-guide.html": (19, "راهنمای قراردادها", "آشنایی با جزئیات مهم در اسناد و توافق‌های ملکی"),
+            "knowledge-contract-guide.html": (19, "راهنمای قراردادها", "آشنایی با جزئیات مهم اسناد و توافق‌های ملکی"),
             "knowledge-cooperative-guide.html": (4, "راهنمای تعاونی‌ها", "شناخت ساختار پروژه‌ها و مجتمع‌های تعاونی"),
-            "knowledge-inquiry-guide.html": (3, "راهنمای استعلام", "استعلام و بررسی اطلاعات پیش از انجام معامله"),
+            "knowledge-inquiry-guide.html": (3, "راهنمای استعلام", "استعلام و بررسی اطلاعات پیش از معامله"),
             "knowledge.html": (9, "دانش و راهنمای ملکی", "محتوای آموزشی برای تصمیم‌گیری آگاهانه‌تر"),
             "legal.html": (12, "ملاحظات حقوقی", "بررسی و مستندسازی مراحل مهم معاملات ملکی"),
             "market.html": (7, "بازار ملک", "نگاهی به معماری و تنوع فضاهای ملکی"),
@@ -38,39 +39,50 @@ jobs:
             "request-buy.html": (17, "درخواست خرید", "برای انتخاب بهتر، ویژگی‌های ملک موردنظر را دقیق مشخص کنید"),
             "request-sell.html": (2, "درخواست فروش", "ارائه تصویری روشن از ملک، معرفی آن را مؤثرتر می‌کند"),
             "requests.html": (3, "درخواست‌های ملکی", "مسیر ثبت و پیگیری درخواست‌های مرتبط با ملک"),
-            "services.html": (13, "خدمات ملکی", "خدمات تخصصی در حوزه ملک، ساختمان و فضاهای مسکونی"),
+            "services.html": (13, "خدمات ملکی", "خدمات تخصصی در حوزه ملک و ساختمان"),
             "special-project.html": (11, "پروژه‌های ویژه", "نگاهی به پروژه‌های عمرانی و مراحل ساخت"),
             "trust.html": (14, "اعتماد و شفافیت", "تصمیم‌گیری مطمئن با اطلاعات روشن و بررسی دقیق"),
             "verification.html": (15, "احراز و بررسی", "توجه به مدارک و جزئیات برای بررسی دقیق‌تر"),
             "contact.html": (16, "ارتباط با گروه", "برای ارتباط و پیگیری درخواست‌ها در کنار شما هستیم"),
           }
+          def slider(start, title):
+              ids = [((start - 1 + offset) % 20) + 1 for offset in range(3)]
+              slides = []
+              for n, image_id in enumerate(ids):
+                  active = " active" if n == 0 else ""
+                  slides.append(f'<figure class="page-photo-slide{active}"><a href="../assets/images/property-{image_id:02d}.jpg" data-caption="{title}" aria-label="نمایش تصویر {title}"><img src="../assets/images/property-{image_id:02d}.jpg" alt="{title} - تصویر {n+1}" loading="lazy"></a></figure>')
+              return '<div class="page-photo-slider" data-photo-group aria-label="تصاویر مرتبط با '+title+'">' + ''.join(slides) + '<div class="page-photo-count">1 / 3</div><div class="page-photo-controls"><button type="button" data-page-photo-prev aria-label="تصویر قبلی">‹</button><button type="button" data-page-photo-next aria-label="تصویر بعدی">›</button></div></div>'
           root = Path("pages")
           for path in root.glob("*.html"):
               name = path.name
               text = path.read_text(encoding="utf-8")
-              if name == "gallery.html":
-                  if 'class="property-photo-grid"' not in text:
-                      cards = []
-                      titles = ["معماری مسکونی","ساختمان‌های مدرن","نمای پروژه مسکونی","مجتمع‌های مسکونی","معماری معاصر","ساختمان و فضای شهری","طراحی شهری","نمای ساختمان","پروژه‌های ساختمانی","ساختمان‌های شهری","پیشرفت ساخت‌وساز","عملیات عمرانی","تجهیزات عمرانی","طراحی داخلی","فضای داخلی مسکونی","فضای زندگی","خانه و مسکن","خانه مدرن","جزئیات معماری","فضای داخلی"]
-                      for i, title in enumerate(titles, 1):
-                          cards.append(f'<figure class="property-photo-tile"><a href="../assets/images/property-{i:02d}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../assets/images/property-{i:02d}.jpg" alt="{title}"></a><figcaption>{title}</figcaption></figure>')
-                      gallery = '<section class="property-photo-gallery" aria-label="گالری تصاویر ملکی"><div class="property-photo-grid">' + ''.join(cards) + '</div></section>'
-                      text = re.sub(r'(?i)(</main>)', gallery + r'\1', text, count=1) if re.search(r'(?i)</main>', text) else text.replace('</body>', gallery + '</body>')
-              elif name in pages and 'class="context-photo-card"' not in text:
-                  i, title, caption = pages[name]
-                  card = f'<aside class="context-photo-card"><a class="context-photo-frame" href="../assets/images/property-{i:02d}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../assets/images/property-{i:02d}.jpg" alt="{title}"></a><div class="context-photo-copy"><span>گروه تعاون ملک ایرانیان</span><h2>{title}</h2><p>{caption}</p></div></aside>'
-                  h1 = re.search(r'(?is)<h1\b[^>]*>.*?</h1>', text)
-                  if h1:
-                      p = re.search(r'(?is)<p\b[^>]*>.*?</p>', text[h1.end():])
-                      pos = h1.end() + p.end() if p else h1.end()
-                      text = text[:pos] + card + text[pos:]
+              # Remove cards injected by the previous pass, which were placed without considering the layout.
+              text = re.sub(r'<aside class="context-photo-card">.*?</aside>', '', text, flags=re.S)
+              # The gallery already has its own complete image grid; remove only the extra duplicate grid.
+              text = re.sub(r'<section class="property-photo-gallery"[^>]*>.*?</section>', '', text, flags=re.S)
+              if name in pages:
+                  start, title, caption = pages[name]
+                  photo_slider = slider(start, title)
+                  # Prefer the page's pre-existing hero image placeholder over adding a new block beside the text.
+                  pattern = r'<div\b(?=[^>]*class="[^"]*\bproperty-cover\b[^"]*")[^>]*>.*?</div>'
+                  if re.search(pattern, text, flags=re.S):
+                      text = re.sub(pattern, '<div class="property-cover" style="height:280px;min-height:220px;padding:0;overflow:hidden;background:none">'+photo_slider+'</div>', text, count=1, flags=re.S)
+                  else:
+                      card = f'<aside class="context-photo-card"><div>{photo_slider}</div><div class="context-photo-copy"><span>گروه تعاون ملک ایرانیان</span><h2>{title}</h2><p>{caption}</p></div></aside>'
+                      h1 = re.search(r'(?is)<h1\b[^>]*>.*?</h1>', text)
+                      if h1:
+                          p = re.search(r'(?is)<p\b[^>]*>.*?</p>', text[h1.end():])
+                          pos = h1.end() + p.end() if p else h1.end()
+                          text = text[:pos] + card + text[pos:]
               if 'assets/css/page-photos.css' not in text and re.search(r'(?i)</head>', text):
                   text = re.sub(r'(?i)</head>', '  <link rel="stylesheet" href="../assets/css/page-photos.css">\n</head>', text, count=1)
+              if 'assets/js/photo-viewer.js' not in text and re.search(r'(?i)</body>', text):
+                  text = re.sub(r'(?i)</body>', '  <script src="../assets/js/photo-viewer.js"></script>\n</body>', text, count=1)
               path.write_text(text, encoding="utf-8")
           PY
-      - name: Commit page image improvements
+      - name: Commit refined photo placement
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pages assets/css/page-photos.css
-          if git diff --cached --quiet; then echo "No page photo changes required."; else git commit -m "Add topic-matched local photos across internal pages"; git push; fi
+          git add pages assets/css/page-photos.css assets/js/photo-viewer.js
+          if git diff --cached --quiet; then echo "No page photo changes required."; else git commit -m "Refine photo placement and add modal image viewer"; git push; fi
