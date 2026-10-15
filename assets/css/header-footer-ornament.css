@@ -10,3 +10,15 @@
 .site-footer-bottom,.copyright{position:relative}
 .site-footer-bottom:before,.copyright:before{content:"";position:absolute;top:-28px;left:50%;width:78px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#b49345,transparent)}
 @media(max-width:680px){.header:before{width:38px}.header:after{height:2px}.top-line,.topbar{height:3px!important}}
+
+
+/* جلوگیری سراسری از اسکرول افقی و بیرون‌زدگی اجزای صفحات */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg,canvas{max-width:100%}
+main,.container,.header,.header .nav,.footer,.site-common-footer,.site-common-footer .footer-grid{min-width:0;max-width:100%}
+main,section,article,aside,header,footer,nav{min-width:0}
+p,h1,h2,h3,h4,h5,h6,a,button,span,li,td,th{overflow-wrap:anywhere}
+.grid,.cards,[class*="grid"],[class*="columns"]{min-width:0}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
