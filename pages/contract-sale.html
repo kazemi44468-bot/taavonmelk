@@ -366,7 +366,7 @@ html,body,body *{font-family:VazirLocal,Tahoma,sans-serif}
  const appendixNum=appendixClone.querySelector('.sheet-number');
  if(appendixNum)appendixNum.innerHTML='صفحه '+digits(String(nextNumber).padStart(2,'0'))+' <span>گروه تعاون ملک ایرانیان</span>';
  originals.forEach(p=>p.remove());
- book.appendChild(appendixClone);
+ const glossarySheet=book.querySelector('.glossary')?.closest('.sheet'); if(glossarySheet)book.insertBefore(appendixClone,glossarySheet);else book.appendChild(appendixClone);
 })();
 </script>
 
