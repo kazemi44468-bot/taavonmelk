@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفترچه قرارداد خرید و فروش ملک | گروه تعاون ملک ایرانیان</title>
+<meta name="description" content="دفترچه نمونه قرارداد خرید و فروش ملک با فهرست، متن ساده و قابل فهم، فضای تبصره‌ها، واژه‌نامه و قالب چاپی A4.">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/nav.css"><link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<style>
+@font-face{font-family:VazirLocal;src:url('../assets/fonts/Vazir.woff2') format('woff2');font-display:swap}
+:root{--book-ink:#173d38;--book-teal:#087f78;--book-gold:#b49345;--book-line:#dce6e0;--book-paper:#fffefa;--book-muted:#63756f}
+body{font-family:VazirLocal,Tahoma,sans-serif;background:#edf2ef;color:#253b36}
+.book-top{background:linear-gradient(120deg,#124c46,#0b7169);color:#fff;padding:22px 0 24px}
+.book-top .container{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.book-top h1{font-size:clamp(22px,3vw,30px);margin:0 0 6px;line-height:1.7}.book-top p{margin:0;color:#d6e9e3;font-size:12px;line-height:2}
+.book-tools{display:flex;gap:8px;flex-wrap:wrap}.book-tools a,.book-tools button{font:inherit;font-size:12px;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:9px 13px;cursor:pointer}.book-tools button{background:#f5e9c8;color:#4f421f;border-color:#e6d4a0}.book-tools a{color:#fff;background:#ffffff12}
+.book-note{max-width:1000px;margin:18px auto 0;padding:0 14px;color:#687972;font-size:11px;line-height:2}
+.booklet{width:min(920px,calc(100% - 28px));margin:24px auto 40px;display:grid;gap:18px}
+.sheet{position:relative;min-height:1060px;background:var(--book-paper);border:1px solid #e0e5dc;box-shadow:0 10px 32px #183b3210;padding:50px 58px 48px;overflow:hidden}
+.sheet:before{content:"";position:absolute;top:0;right:0;left:0;height:6px;background:linear-gradient(90deg,var(--book-gold) 0 24%,var(--book-teal) 24% 100%)}
+.sheet:after{content:"";position:absolute;bottom:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#d6c28b,var(--book-teal),#d6c28b);opacity:.75}
+.sheet-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--book-line);padding-bottom:12px;margin-bottom:24px;color:var(--book-muted);font-size:10px}
+.sheet-header strong{color:var(--book-ink);font-size:11px}
+.cover{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#fdfcf5 0%,#fff 58%,#edf6f1 100%);border:1px solid #d9e2d7}
+.cover-art{position:absolute;left:-110px;top:110px;width:370px;height:370px;border:1px solid #d9c58e;border-radius:50%;opacity:.45}
+.cover-art:before,.cover-art:after{content:"";position:absolute;inset:26px;border:1px solid #0d8379;border-radius:50%}.cover-art:after{inset:56px;border-color:#d2b66d}
+.cover-brand{display:flex;align-items:center;gap:14px;color:var(--book-ink);position:relative;z-index:1}.cover-brand img{width:76px;height:76px;object-fit:contain}.cover-brand strong{display:block;font-size:17px;line-height:1.8}.cover-brand span{display:block;font-size:10px;color:var(--book-muted)}
+.cover-main{position:relative;z-index:1;margin:40px 0}.cover-label{display:inline-block;padding:6px 12px;border-radius:4px;background:#e8f2ed;color:#226b61;font-size:11px;font-weight:bold}.cover-main h2{font-size:35px;line-height:1.8;color:var(--book-ink);margin:17px 0 8px}.cover-main p{font-size:14px;line-height:2.2;max-width:500px;color:#5e706a}.cover-rule{height:2px;width:110px;background:var(--book-gold);margin:22px 0}.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:510px}.cover-meta div{border:1px solid #dce6df;border-radius:8px;padding:10px;font-size:11px;color:#536b62;background:#ffffffa8}.cover-meta b{display:block;color:var(--book-ink);margin-bottom:5px}
+.cover-bottom{position:relative;z-index:1;border-top:1px solid #d9e4dc;padding-top:14px;display:flex;justify-content:space-between;gap:12px;color:#6d7d75;font-size:10px}
+h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.8} .lead{color:var(--book-muted);font-size:12px;line-height:2.1;margin:0 0 22px}
+.contents{list-style:none;margin:22px 0;padding:0;counter-reset:contents}.contents li{counter-increment:contents;display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px dashed #d8e2dc;font-size:13px}.contents li:before{content:counter(contents, persian);color:var(--book-teal);font-weight:bold;min-width:22px}.contents li small{margin-right:auto;color:#84918a;font-size:10px}
+.callout{border-right:3px solid var(--book-gold);background:#f7f5e9;padding:12px 14px;color:#5f604c;font-size:11px;line-height:2.1;border-radius:5px;margin:18px 0}
+.article{margin:0 0 23px;break-inside:avoid}.article h3{display:flex;align-items:center;gap:9px;color:var(--book-ink);font-size:15px;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #dce6df}.article h3 span{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:7px;background:#e8f2ed;color:var(--book-teal);font-size:12px}
+.article p,.article li{font-size:11.5px;line-height:2.15;color:#2d403a}.article p{margin:7px 0}.article ul{padding-right:20px;margin:7px 0}
+.blank{display:inline-block;min-width:95px;border-bottom:1px dotted #8b9b91;height:1.5em;vertical-align:bottom}.blank.long{min-width:220px}.blank.xlong{min-width:100%;display:block;margin:6px 0 12px}
+.field-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:10.5px}.field-table th,.field-table td{border:1px solid #d8e2dc;padding:9px 8px;text-align:right;vertical-align:top}.field-table th{background:#edf5f0;color:var(--book-ink);font-weight:bold}.field-table td{height:35px}
+.note-area{border:1px dashed #b7c7bc;border-radius:6px;padding:10px 12px;margin:12px 0 18px;min-height:54px;color:#697a71;font-size:10px;line-height:2}
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.signature{border:1px solid #d5e0d9;border-radius:8px;padding:12px;min-height:104px}.signature b{font-size:11px;color:var(--book-ink)}.signature span{display:block;font-size:10px;color:#718078;margin-top:7px}.signature .sign-space{height:42px}
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.glossary div{border:1px solid #dce6df;border-radius:7px;padding:10px}.glossary b{color:var(--book-teal);font-size:11px}.glossary p{margin:5px 0 0;font-size:10.5px;line-height:2;color:#52645d}
+.back-cover{background:linear-gradient(150deg,#f1f7f2,#fffefa 62%,#f4edda);display:flex;flex-direction:column;justify-content:space-between}.back-cover h2{font-size:25px;color:var(--book-ink);line-height:1.9}.back-cover p{font-size:12px;line-height:2.3;color:#53675f;max-width:650px}.back-mark{width:68px;height:3px;background:var(--book-gold);margin:20px 0}.back-foot{border-top:1px solid #d6e2da;padding-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:end;font-size:10px;color:#65766e}.back-foot strong{font-size:13px;color:var(--book-ink)}
+.page-num{position:absolute;bottom:18px;left:30px;font-size:9px;color:#839087}
+@media(max-width:650px){.sheet{min-height:auto;padding:28px 22px 38px}.cover-main h2{font-size:28px}.cover-brand img{width:58px;height:58px}.cover-brand strong{font-size:14px}.cover-art{width:220px;height:220px;left:-100px}.glossary{grid-template-columns:1fr}.cover-meta{grid-template-columns:1fr}.signature-grid{grid-template-columns:1fr}.booklet{width:calc(100% - 16px);margin:12px auto 25px;gap:12px}.book-top{padding:16px 0}.sheet-header{margin-bottom:18px}}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;color:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.header,.footer,.mobile-bottom-nav,.mobile-sheet,.back-to-top,.back-top,.to-top,.book-top,.book-note,.no-print{display:none!important}.booklet{display:block;width:auto;margin:0}.sheet{width:210mm;height:297mm;min-height:297mm;box-sizing:border-box;margin:0;padding:16mm 17mm 17mm;border:0;box-shadow:none;overflow:hidden;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet:before{height:2mm}.sheet:after{height:1mm}.cover{padding:20mm 17mm 17mm}.cover-main h2{font-size:30pt}.article{break-inside:avoid}.field-table tr,.signature,.note-area{break-inside:avoid}.page-num{bottom:8mm;left:12mm}.cover-art{left:-30mm;top:35mm}.sheet-header{margin-bottom:6mm}.article h3{font-size:11pt}.article p,.article li{font-size:9pt;line-height:1.8}.callout{font-size:8.5pt}.contents li{font-size:10pt;padding:2.5mm 0}.glossary p{font-size:8.5pt}.signature{min-height:25mm}.book-tools{display:none}}
+</style>
+</head>
+<body>
+<div class="book-top no-print"><div class="container"><div><h1>دفترچه قرارداد خرید و فروش ملک</h1><p>متن نمونه با زبان روشن، فهرست راهنما، تبصره‌های تکمیلی و قالب ویژه چاپ A4</p></div><div class="book-tools"><a href="contracts.html">بازگشت به مرکز قراردادها</a><button type="button" onclick="window.print()">چاپ / ذخیره به PDF</button></div></div></div>
+<div class="book-note no-print">این نسخه، الگوی اولیه برای بررسی و تکمیل است. پیش از امضا باید با مدارک واقعی ملک، وضعیت مالکیت، تعهدات طرفین و مقررات لازم‌الاجرا تطبیق داده شود. خانه‌های خالی عمداً برای تکمیل باقی مانده‌اند.</div>
+<main class="booklet">
+<section class="sheet cover">
+<div class="cover-art"></div>
+<div class="cover-brand"><img src="../assets/images/logo.png" alt="نشان گروه تعاون ملک ایرانیان"><div><strong>گروه تعاون ملک ایرانیان</strong><span>قراردادهای ملکی با زبان روشن و ساختار منظم</span></div></div>
+<div class="cover-main"><span class="cover-label">دفترچه نمونه قرارداد</span><h2>قرارداد خرید و فروش ملک</h2><p>الگویی روشن برای ثبت توافق فروشنده و خریدار درباره مشخصات ملک، مبلغ معامله، شیوه پرداخت، تحویل، انتقال سند و تعهدات هر طرف.</p><div class="cover-rule"></div><div class="cover-meta"><div><b>شماره قرارداد</b>................................................</div><div><b>تاریخ تنظیم</b>........ / ........ / ............</div><div><b>محل تنظیم</b>................................................</div><div><b>وضعیت نسخه</b>پیش‌نویس قابل تکمیل و بررسی</div></div></div>
+<div class="cover-bottom"><span>نسخه پایه ـ قابل تکمیل با توافق‌های اختصاصی</span><span>ویژه چاپ و نگهداری در پرونده معامله</span></div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>گروه تعاون ملک ایرانیان</strong><span>دفترچه قرارداد خرید و فروش ملک</span></div>
+<h2 class="page-title">فهرست کوتاه</h2><p class="lead">برای دسترسی آسان، موضوعات اصلی قرارداد به ترتیب آمده‌اند. شماره صفحات در نسخه چاپی بر اساس چیدمان نهایی قابل تنظیم است.</p>
+<ol class="contents">
+<li>راهنمای استفاده از این دفترچه <small>پیش از تکمیل</small></li>
+<li>ماده ۱ ـ مشخصات فروشنده و خریدار <small>طرفین</small></li>
+<li>ماده ۲ ـ مشخصات و موضوع معامله <small>ملک</small></li>
+<li>ماده ۳ ـ مبلغ و روش پرداخت <small>بهای معامله</small></li>
+<li>ماده ۴ ـ تحویل ملک و مدارک <small>تحویل</small></li>
+<li>ماده ۵ ـ تعهدات فروشنده و خریدار <small>مسئولیت‌ها</small></li>
+<li>ماده ۶ ـ سند رسمی، هزینه‌ها و بدهی‌ها <small>انتقال</small></li>
+<li>ماده ۷ ـ تأخیر، تخلف و پایان قرارداد <small>ضمانت اجرا</small></li>
+<li>ماده ۸ ـ حل اختلاف، پیوست‌ها و نسخه‌ها <small>پایان متن</small></li>
+<li>جدول توافق‌های تکمیلی و محل امضا <small>امضاها</small></li>
+<li>واژه‌نامه اصطلاحات <small>توضیحات ساده</small></li>
+</ol>
+<div class="callout"><b>راهنمای مهم:</b> هیچ خانه خالی را بدون تعیین تکلیف رها نکنید. اگر موردی کاربرد ندارد، عبارت «موضوعیت ندارد» نوشته شود. هر توافق اضافه باید روشن، خوانا و با امضای طرفین تأیید شود. مدارک مرتبط به‌عنوان پیوست شماره‌گذاری شوند.</div>
+<div class="article"><h3><span>۱</span> راهنمای استفاده از دفترچه</h3><p>این متن یک الگوی عمومی است و برای همه معاملات مناسب نیست. پیش از امضا، هویت طرفین، اختیار فروش، وضعیت ثبتی و تصرف ملک، بدهی‌ها، محدودیت‌های انتقال و مدارک مربوط بررسی شود. در صورت وجود وکیل، نماینده، ورثه، شرکت، رهن، بازداشت یا حقوق اشخاص دیگر، بندهای متناسب باید اضافه یا اصلاح شوند.</p><p>در این دفترچه، «تبصره و توافق تکمیلی» برای ثبت شرایط ویژه طرفین در نظر گرفته شده است. متن این قسمت‌ها باید دقیق باشد و نباید با مواد اصلی قرارداد تعارض داشته باشد.</p></div>
+<div class="page-num">دفترچه نمونه · ۰۱</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>متن قرارداد</strong><span>مواد ۱ و ۲</span></div>
+<h2 class="page-title">متن قرارداد</h2><p class="lead">این قرارداد در تاریخ <span class="blank"></span> در شهر <span class="blank"></span> میان اشخاص زیر تنظیم می‌شود.</p>
+<div class="article"><h3><span>۱</span> ماده ۱ ـ مشخصات فروشنده و خریدار</h3><p><b>۱ـ۱. فروشنده:</b> نام و نام خانوادگی / نام شخص حقوقی: <span class="blank long"></span> فرزند / نماینده: <span class="blank"></span> شماره ملی / شناسه ملی: <span class="blank"></span></p><p>شماره شناسنامه / شماره ثبت: <span class="blank"></span> شماره تماس: <span class="blank"></span></p><p>نشانی کامل: <span class="blank xlong"></span></p><p><b>۱ـ۲. خریدار:</b> نام و نام خانوادگی / نام شخص حقوقی: <span class="blank long"></span> فرزند / نماینده: <span class="blank"></span> شماره ملی / شناسه ملی: <span class="blank"></span></p><p>شماره شناسنامه / شماره ثبت: <span class="blank"></span> شماره تماس: <span class="blank"></span></p><p>نشانی کامل: <span class="blank xlong"></span></p><p><b>۱ـ۳.</b> اگر هر یک از طرفین به نمایندگی از شخص دیگری قرارداد را امضا می‌کند، مشخصات نماینده و مدرک اختیار او باید در این بخش یا پیوست قرارداد درج شود.</p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۱:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="article"><h3><span>۲</span> ماده ۲ ـ مشخصات و موضوع معامله</h3><p>فروشنده، با اعلام اینکه اختیار قانونی لازم برای انجام این معامله را دارد، ملک زیر را با شرایط این قرارداد به خریدار می‌فروشد و خریدار نیز با اطلاع از مشخصات درج‌شده و مدارک ارائه‌شده، خرید آن را می‌پذیرد.</p>
+<table class="field-table"><tr><th>مشخصه</th><th>اطلاعات ملک</th></tr><tr><td>نوع ملک و کاربری</td><td></td></tr><tr><td>نشانی کامل و کدپستی</td><td></td></tr><tr><td>استان / شهر / منطقه</td><td></td></tr><tr><td>پلاک ثبتی اصلی و فرعی / بخش</td><td></td></tr><tr><td>شماره سند و شناسه یکتا، در صورت وجود</td><td></td></tr><tr><td>مساحت و حدود</td><td></td></tr><tr><td>طبقه / شماره واحد</td><td></td></tr><tr><td>پارکینگ، انباری و متعلقات</td><td></td></tr></table>
+<p><b>۲ـ۱.</b> وضعیت تصرف ملک، اشخاص ساکن یا مستأجر و هرگونه حق یا محدودیت شناخته‌شده: <span class="blank xlong"></span></p><p><b>۲ـ۲.</b> مدارکی که مشخصات ملک بر اساس آن‌ها بررسی شده است، در فهرست پیوست‌ها نوشته می‌شود. اطلاعات این ماده باید با اسناد معتبر تطبیق داده شود.</p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۲:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="page-num">دفترچه نمونه · ۰۲</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>متن قرارداد</strong><span>مواد ۳ و ۴</span></div>
+<div class="article"><h3><span>۳</span> ماده ۳ ـ مبلغ معامله و روش پرداخت</h3><p>مبلغ کل مورد توافق برای معامله، <span class="blank"></span> ریال (به حروف: <span class="blank long"></span>) است. طرفین متعهدند پرداخت‌ها را طبق جدول زیر ثبت و برای هر پرداخت رسید قابل استناد دریافت یا صادر کنند.</p>
+<table class="field-table"><tr><th>ردیف</th><th>مبلغ (ریال)</th><th>تاریخ پرداخت</th><th>روش / شماره پیگیری</th><th>تأیید دریافت</th></tr><tr><td>۱</td><td></td><td></td><td></td><td></td></tr><tr><td>۲</td><td></td><td></td><td></td><td></td></tr><tr><td>۳</td><td></td><td></td><td></td><td></td></tr><tr><td>۴</td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>۳ـ۱.</b> مانده مبلغ معامله پس از پرداخت‌های جدول: <span class="blank long"></span> ریال.</p><p><b>۳ـ۲.</b> هر پرداخت باید با رسید، رسید بانکی یا سند قابل استناد ثبت شود. اگر پرداخت به شخصی غیر از فروشنده انجام می‌شود، اختیار دریافت وجه و اثر آن بر بدهی خریدار باید به‌روشنی مشخص و مستند شود.</p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۳:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="article"><h3><span>۴</span> ماده ۴ ـ زمان و شرایط تحویل ملک</h3><p><b>۴ـ۱.</b> فروشنده متعهد است ملک را در تاریخ <span class="blank"></span> یا طبق شرایط زیر به خریدار تحویل دهد: <span class="blank long"></span>.</p><p><b>۴ـ۲.</b> وضعیت ملک هنگام تحویل، کلیدها، تجهیزات، انشعابات، لوازم باقی‌مانده و قرائت کنتورها در صورت‌جلسه تحویل نوشته و به امضای طرفین می‌رسد.</p><p><b>۴ـ۳.</b> اگر ملک در زمان تحویل در تصرف مستأجر یا شخص دیگری است، وضعیت تخلیه، ادامه تصرف و مسئولیت هر طرف باید صریحاً در این بخش تعیین شود.</p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۴:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="callout">پیشنهاد برای تکمیل: اگر بخشی از مبلغ در زمان تحویل یا تنظیم سند پرداخت می‌شود، مبلغ دقیق، شرط پرداخت و مدارک لازم را همین‌جا یا در جدول پرداخت‌ها درج کنید.</div>
+<div class="page-num">دفترچه نمونه · ۰۳</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>متن قرارداد</strong><span>مواد ۵ و ۶</span></div>
+<div class="article"><h3><span>۵</span> ماده ۵ ـ تعهدات فروشنده و خریدار</h3><p><b>۵ـ۱. تعهدات فروشنده:</b></p><ul><li>مدارک لازم و اطلاعات مربوط به ملک را درست و کامل ارائه کند و مواردی را که می‌داند بر معامله یا انتقال اثر دارد، اعلام کند.</li><li>در تاریخ و محل تعیین‌شده برای انجام تعهدات و مراحل قانونی انتقال حاضر شود، مگر آنکه طرفین به شکل روشن توافق دیگری کرده باشند.</li><li>بدهی‌ها، حقوق اشخاص دیگر، محدودیت‌های انتقال و تعهدات قبلی مرتبط با ملک را مطابق توافق این قرارداد تعیین تکلیف کند.</li></ul><p><b>۵ـ۲. تعهدات خریدار:</b></p><ul><li>مبالغ را در موعدها و روش‌های مشخص‌شده در ماده ۳ بپردازد.</li><li>مدارک و همکاری لازم برای انجام مراحل قانونی معامله را به‌موقع فراهم کند.</li><li>ملک را طبق شرایط ماده ۴ تحویل بگیرد و وضعیت تحویل را در صورت‌جلسه ثبت کند.</li></ul><p><b>۵ـ۳.</b> تعهدات دیگری که با توجه به وضعیت واقعی ملک یا توافق طرفین لازم است: <span class="blank xlong"></span></p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۵:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="article"><h3><span>۶</span> ماده ۶ ـ سند رسمی، هزینه‌ها و بدهی‌های ملک</h3><p><b>۶ـ۱.</b> طرفین برای انجام تشریفات قانونی انتقال سند، در تاریخ <span class="blank"></span> در دفتر اسناد رسمی شماره <span class="blank"></span> واقع در <span class="blank long"></span> حاضر می‌شوند؛ مشروط بر اینکه مدارک و شرایط لازم برای انتقال فراهم باشد. اگر موعد یا دفترخانه تغییر کرد، توافق مکتوب طرفین ضمیمه می‌شود.</p><p><b>۶ـ۲.</b> مسئولیت پرداخت مالیات‌ها، عوارض، بدهی‌های مرتبط با ملک، هزینه‌های دفترخانه و سایر هزینه‌ها طبق قانون و توافق روشن زیر تعیین می‌شود:</p><table class="field-table"><tr><th>نوع هزینه / بدهی</th><th>مسئول پرداخت</th><th>مهلت / توضیح</th></tr><tr><td>مالیات و عوارض مرتبط</td><td></td><td></td></tr><tr><td>بدهی خدمات و انشعابات</td><td></td><td></td></tr><tr><td>هزینه دفترخانه و انتقال</td><td></td><td></td></tr><tr><td>سایر موارد</td><td></td><td></td></tr></table><p><b>۶ـ۳.</b> اگر ملک در رهن، بازداشت، وثیقه یا دارای محدودیت دیگری است، وضعیت و روش رفع یا تعیین تکلیف آن باید پیش از امضا به‌طور روشن نوشته شود. این قرارداد به‌تنهایی جایگزین موافقت مرجع مربوط یا تشریفات قانونی لازم نیست.</p><div class="note-area"><b>تبصره‌ها و توافق تکمیلی ماده ۶:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="page-num">دفترچه نمونه · ۰۴</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>متن قرارداد</strong><span>مواد ۷ و ۸</span></div>
+<div class="article"><h3><span>۷</span> ماده ۷ ـ تأخیر، تخلف و پایان قرارداد</h3><p><b>۷ـ۱.</b> اگر هر یک از طرفین تعهدی را در موعد مقرر انجام ندهد، طرف دیگر ابتدا می‌تواند با ارسال درخواست قابل اثبات، انجام تعهد را مطالبه کند؛ مگر در مواردی که قانون یا این قرارداد روش دیگری تعیین کرده باشد.</p><p><b>۷ـ۲.</b> وجه التزام یا خسارت توافق‌شده بابت تأخیر یا تخلف، در صورت توافق طرفین، به شکل زیر تعیین می‌شود:</p><table class="field-table"><tr><th>نوع تخلف</th><th>مبلغ یا روش محاسبه</th><th>مهلت / شرط اجرا</th></tr><tr><td>تأخیر در پرداخت</td><td></td><td></td></tr><tr><td>تأخیر در تحویل</td><td></td><td></td></tr><tr><td>تأخیر در حضور یا انتقال سند</td><td></td><td></td></tr><tr><td>سایر موارد</td><td></td><td></td></tr></table><p><b>۷ـ۳.</b> پایان‌دادن به قرارداد، برهم‌زدن آن یا بازگرداندن مبالغ پرداختی فقط بر اساس شرایط معتبر قانونی و مفاد روشن قرارداد انجام می‌شود. مواردی که به هر یک از طرفین حق فسخ می‌دهد، مهلت استفاده از آن و روش اعلام باید در این قسمت دقیقاً نوشته شود.</p><div class="note-area"><b>موارد خاص فسخ یا پایان قرارداد و آثار آن:</b><br>........................................................................................................................................<br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="article"><h3><span>۸</span> ماده ۸ ـ حل اختلاف، پیوست‌ها و نسخه‌های قرارداد</h3><p><b>۸ـ۱.</b> طرفین تلاش می‌کنند اختلاف مربوط به تفسیر یا اجرای قرارداد را ابتدا از راه گفت‌وگو حل کنند. اگر توافق حاصل نشود، موضوع از طریق مرجع صالح قانونی پیگیری می‌شود؛ مگر اینکه توافق معتبر دیگری مطابق قانون تنظیم شده باشد.</p><p><b>۸ـ۲.</b> مدارک زیر، در صورت درج و امضای طرفین، به قرارداد پیوست می‌شوند:</p><table class="field-table"><tr><th>شماره</th><th>عنوان پیوست / مدرک</th><th>تعداد برگ</th><th>تأیید طرفین</th></tr><tr><td>۱</td><td></td><td></td><td></td></tr><tr><td>۲</td><td></td><td></td><td></td></tr><tr><td>۳</td><td></td><td></td><td></td></tr><tr><td>۴</td><td></td><td></td><td></td></tr></table><p><b>۸ـ۳.</b> این قرارداد در <span class="blank"></span> نسخه همسان تنظیم و پس از تکمیل، مطالعه و امضای طرفین، به هر یک نسخه‌ای تحویل می‌شود. همه نسخه‌ها باید متن و پیوست‌های یکسان داشته باشند.</p><p><b>۸ـ۴.</b> طرفین اعلام می‌کنند فرصت کافی برای خواندن متن و پرسیدن ابهام‌ها داشته‌اند و اطلاعات درج‌شده را با دقت بررسی کرده‌اند. هر اصلاح یا نوشته اضافه باید پیش از امضا روشن و به تأیید طرفین برسد.</p><div class="note-area"><b>توافق تکمیلی ماده ۸:</b><br>........................................................................................................................................<br>........................................................................................................................................</div></div>
+<div class="page-num">دفترچه نمونه · ۰۵</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>پیوست قرارداد</strong><span>توافق‌های تکمیلی و امضاها</span></div>
+<h2 class="page-title">توافق‌های تکمیلی طرفین</h2><p class="lead">هر شرط اضافه باید روشن، مرتبط با موضوع قرارداد و بدون تعارض با مواد اصلی باشد. برای هر توافق، شماره ماده مربوط نوشته شود.</p>
+<table class="field-table"><tr><th>شماره</th><th>ماده مرتبط</th><th>متن توافق تکمیلی</th></tr><tr><td>۱</td><td></td><td style="height:54px"></td></tr><tr><td>۲</td><td></td><td style="height:54px"></td></tr><tr><td>۳</td><td></td><td style="height:54px"></td></tr></table>
+<h2 class="page-title" style="font-size:19px;margin-top:28px">امضای طرفین و گواهان</h2><p class="lead">امضاها باید پس از تکمیل همه بخش‌ها و پیوست‌ها انجام شود. امضای شاهدان، حسب مورد، جایگزین تشریفات رسمی یا بررسی‌های قانونی لازم نیست.</p>
+<div class="signature-grid">
+<div class="signature"><b>فروشنده</b><span>نام و نام خانوادگی:</span><span>امضا / اثر انگشت:</span><div class="sign-space"></div><span>تاریخ:</span></div>
+<div class="signature"><b>خریدار</b><span>نام و نام خانوادگی:</span><span>امضا / اثر انگشت:</span><div class="sign-space"></div><span>تاریخ:</span></div>
+<div class="signature"><b>شاهد اول (در صورت حضور)</b><span>نام و شماره ملی:</span><div class="sign-space"></div><span>امضا:</span></div>
+<div class="signature"><b>شاهد دوم (در صورت حضور)</b><span>نام و شماره ملی:</span><div class="sign-space"></div><span>امضا:</span></div>
+</div>
+<div class="signature" style="min-height:70px"><b>محل ثبت بررسی / مهر مجموعه، فقط در صورت وجود اختیار و انجام فرایند مربوط</b><span>این محل به‌خودی‌خود به معنی تأیید رسمی مالکیت یا تضمین معامله نیست.</span><div class="sign-space"></div></div>
+<div class="callout">پیش از امضا بررسی کنید: تمام مبالغ و موعدها تکمیل شده باشند؛ وضعیت سند و اختیار فروش روشن باشد؛ توافق‌های شفاهی مهم به متن منتقل شده باشند؛ تمام پیوست‌ها شماره و امضا داشته باشند؛ هیچ صفحه یا خانه مهمی بدون تعیین تکلیف باقی نمانده باشد.</div>
+<div class="page-num">دفترچه نمونه · ۰۶</div>
+</section>
+<section class="sheet">
+<div class="sheet-header"><strong>راهنمای خواندن قرارداد</strong><span>واژه‌نامه ساده</span></div>
+<h2 class="page-title">واژه‌نامه اصطلاحات</h2><p class="lead">اصطلاحات زیر با زبان ساده توضیح داده شده‌اند تا خواندن قرارداد برای همه طرفین آسان‌تر شود. در صورت اختلاف، معنای حقوقی اصطلاح و مقررات لازم‌الاجرا ملاک بررسی خواهد بود.</p>
+<div class="glossary">
+<div><b>سند رسمی</b><p>سندی که مطابق قانون و توسط مرجع دارای صلاحیت، مانند دفتر اسناد رسمی یا اداره ثبت در حدود اختیار آن، تنظیم یا صادر شده است.</p></div>
+<div><b>پلاک ثبتی</b><p>شماره‌ای که ملک در سوابق ثبت املاک با آن شناخته می‌شود؛ معمولاً شامل پلاک اصلی، فرعی و بخش ثبتی است.</p></div>
+<div><b>انتقال سند</b><p>انجام مراحل قانونی لازم برای ثبت انتقال مالکیت یا حق مربوط به ملک به نام شخص جدید.</p></div>
+<div><b>تعهد</b><p>کاری که شخص طبق قرارداد یا قانون موظف است انجام دهد یا از انجام آن خودداری کند.</p></div>
+<div><b>وجه التزام</b><p>مبلغی که طرفین از پیش برای تخلف یا تأخیر مشخصی در قرارداد تعیین می‌کنند؛ قابلیت اجرا و آثار آن به متن و قانون بستگی دارد.</p></div>
+<div><b>فسخ</b><p>برهم‌زدن قرارداد به استناد حق معتبر قانونی یا قراردادی؛ هر نارضایتی یا اختلافی به‌خودی‌خود حق فسخ ایجاد نمی‌کند.</p></div>
+<div><b>اقاله</b><p>پایان‌دادن به قرارداد با توافق دو طرف، در مواردی که از نظر قانون امکان آن وجود دارد.</p></div>
+<div><b>رهن</b><p>وضعیتی که ملک یا مال برای تضمین یک بدهی یا تعهد در اختیار حقوقی طلبکار قرار می‌گیرد و ممکن است انتقال آن محدودیت داشته باشد.</p></div>
+<div><b>بازداشت ملک</b><p>محدودیتی که به موجب دستور مرجع صالح ایجاد می‌شود و ممکن است مانع انتقال یا انجام برخی اقدامات درباره ملک شود.</p></div>
+<div><b>پیوست</b><p>مدرک یا نوشته‌ای که با مشخصات روشن به قرارداد ضمیمه می‌شود و در صورت توافق و رعایت شرایط لازم، بخشی از مدارک قرارداد است.</p></div>
+<div><b>شخص حقوقی</b><p>سازمان یا شرکتی که قانون آن را دارای هویت مستقل می‌شناسد و از طریق نماینده مجاز اقدام می‌کند.</p></div>
+<div><b>مرجع صالح</b><p>دادگاه یا مرجعی که طبق قانون اختیار رسیدگی به موضوع مشخص را دارد.</p></div>
+</div>
+<div class="callout"><b>یادآوری:</b> این واژه‌نامه برای فهم آسان‌تر متن است و جایگزین بررسی حقوقی قرارداد یا مشاوره تخصصی در معامله‌های پیچیده نمی‌شود.</div>
+<div class="page-num">دفترچه نمونه · ۰۷</div>
+</section>
+<section class="sheet back-cover">
+<div class="cover-brand"><img src="../assets/images/logo.png" alt="نشان گروه تعاون ملک ایرانیان"><div><strong>گروه تعاون ملک ایرانیان</strong><span>قرارداد روشن، توافق قابل فهم</span></div></div>
+<div><span class="cover-label">درباره این دفترچه</span><h2>برای توافق روشن‌تر،<br>از متن روشن شروع کنید.</h2><div class="back-mark"></div><p>این دفترچه برای کمک به تنظیم منظم توافق‌های خرید و فروش ملک تهیه شده است. ساختار آن به‌گونه‌ای طراحی شده که مشخصات معامله، مبلغ و پرداخت‌ها، تحویل، تعهدات، توافق‌های تکمیلی و امضاها در بخش‌های جداگانه ثبت شوند.</p><p>پیش از استفاده، متن باید با وضعیت واقعی ملک و مدارک طرفین تطبیق داده شود. در معامله‌هایی که با پیش‌فروش، تعاونی، انتقال امتیاز، نمایندگی، رهن، بازداشت یا حقوق اشخاص ثالث ارتباط دارند، از الگوی اختصاصی همان موضوع استفاده کنید و شرایط لازم را بررسی نمایید.</p><p>نسخه‌های بعدی این دفترچه می‌توانند بر اساس نوع ملک، شیوه معامله و نیازهای طرفین تکمیل شوند؛ بدون آنکه نظم مواد، فهرست و راهنمای اصطلاحات از بین برود.</p></div>
+<div class="back-foot"><div><strong>گروه تعاون ملک ایرانیان</strong><br>مرکز قراردادها و اسناد ملکی</div><div>نسخه پایه برای تکمیل و بازبینی<br>قرارداد خرید و فروش ملک</div></div>
+</section>
+</main>
+<script src="../assets/js/site.js"></script><script src="../assets/js/global-ui.js"></script>
+</body></html>
