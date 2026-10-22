@@ -153,6 +153,7 @@ html,body,body *{font-family:VazirLocal,Tahoma,sans-serif}
 
 
 /* بازطراحی یکپارچه دفترچه و صفحات رسمی قرارداد */
+@media print{.sheet.contract-page.contract-appendix{break-after:auto!important;page-break-after:auto!important}}
 :root{--book-ink:#173d38;--book-teal:#087f78;--book-gold:#b49345;--book-line:#d7e2da;--book-paper:#fffefa;--book-muted:#60756b}
 .booklet{gap:22px}
 .sheet{background:var(--book-paper);border:1px solid #cbd9cf;box-shadow:0 8px 26px rgba(23,61,56,.08)}
@@ -361,7 +362,7 @@ html,body,body *{font-family:VazirLocal,Tahoma,sans-serif}
    return page;
  }
  articles.forEach((a,i)=>book.insertBefore(makePage(a,i),originals[0]));
- const appendixClone=appendix.cloneNode(true);
+ const appendixClone=appendix.cloneNode(true); appendixClone.classList.add('contract-appendix');
  const nextNumber=articles.length+3;
  const appendixNum=appendixClone.querySelector('.sheet-number');
  if(appendixNum)appendixNum.innerHTML='صفحه '+digits(String(nextNumber).padStart(2,'0'))+' <span>گروه تعاون ملک ایرانیان</span>';
