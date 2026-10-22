@@ -258,7 +258,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
  const appendix=appendixSource.cloneNode(true);
  appendix.classList.add('contract-appendix');
  appendix.querySelectorAll(':scope > .article').forEach(n=>n.remove());
- appendix.querySelector('.sheet-header')?.remove();
+
  appendix.querySelector('.contract-heading')?.remove();
  appendix.querySelector('.lead')?.remove();
  appendix.querySelectorAll('.callout').forEach(n=>n.remove());
@@ -272,7 +272,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
    const page=document.createElement('section'); page.className='sheet contract-page';
    page.append(watermark.cloneNode(true),footer.cloneNode(true),frame.cloneNode(true));
    const footerNumber=page.querySelector('.sheet-number');
-   footerNumber.innerHTML='صفحه '+faDigits(index+2)+' <span>گروه تعاون ملک ایرانیان</span>';
+   footerNumber.innerHTML='صفحه '+faDigits(index+1)+' <span>گروه تعاون ملک ایرانیان</span>';
    if(index===0){page.append(heading.cloneNode(true),intro.cloneNode(true));}
    else{
      const bar=document.createElement('div');bar.className='sheet-header';
@@ -288,7 +288,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
  fragment.appendChild(cover);
  articles.forEach((article,index)=>fragment.appendChild(makePage(article,index)));
  const signaturePage=appendix;
- signaturePage.querySelector('.sheet-number').innerHTML='صفحه '+faDigits(articles.length+2)+' <span>گروه تعاون ملک ایرانیان</span>';
+ signaturePage.querySelector('.sheet-number').innerHTML='صفحه '+faDigits(articles.length+1)+' <span>گروه تعاون ملک ایرانیان</span>';
  const signatureHeader=signaturePage.querySelector('.sheet-header');
  if(signatureHeader){signatureHeader.querySelector('strong').textContent='پیوست قرارداد';signatureHeader.querySelector('span').textContent='توافق‌های تکمیلی و امضاها';}
  // Remove the fake QR and unused access-code placeholders; these require a real system.
@@ -308,7 +308,8 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
  // Prevent placeholder runs from overflowing; all displayed numerals use Persian digits.
  const walker=document.createTreeWalker(book,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]).replace(/\.{6,}|…{3,}/g,' ');});
+ nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);});
+ book.querySelectorAll('.contract-page .article').forEach(article=>{const tw=document.createTreeWalker(article,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);ns.forEach(n=>{n.nodeValue=n.nodeValue.replace(/\.{6,}|…{3,}/g,' ');});});
 })();
 </script>
 </body></html>
