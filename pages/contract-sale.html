@@ -46,7 +46,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
 .sheet{isolation:isolate;padding-bottom:82px}
 .sheet-watermark{position:absolute;z-index:0;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;opacity:.055}
 .sheet-watermark img{width:290px;height:290px;object-fit:contain;filter:grayscale(1)}
-.sheet> :not(.sheet-watermark){position:relative;z-index:1}
+.sheet> :not(.sheet-watermark):not(.sheet-footer){position:relative;z-index:1}
 .sheet-footer{position:absolute;z-index:3;bottom:17px;right:28px;left:28px;border:1px solid #d4dfd8;border-radius:9px;background:rgba(255,254,250,.94);padding:7px 9px 8px;box-shadow:0 2px 8px #173d3808}
 .sheet-number{display:flex;justify-content:space-between;align-items:center;color:#087f78;font-size:9px;font-weight:bold;padding:0 2px 5px;margin-bottom:5px;border-bottom:1px solid #e0e8e2}
 .sheet-number span{color:#7b8981;font-weight:normal}
@@ -62,7 +62,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
 .qr-panel{border:1px dashed #b6c9bd;border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fbf7}
 .qr-panel>span{font-size:8px;color:#245c52;font-weight:bold;margin-top:5px}
 .qr-panel>small{font-size:7px;color:#74847a;margin-top:2px}
-.qr-placeholder{width:48px;height:48px;border:5px solid #fff;background-color:#fff;background-image:repeating-conic-gradient(#173d38 0% 25%,#fff 0% 50%);background-size:8px 8px;position:relative;box-shadow:0 0 0 1px #d8e3db}
+.qr-placeholder{width:48px;height:48px;border:5px solid #fff;background-color:#fff;background-image:none;position:relative;box-shadow:0 0 0 1px #d8e3db}
 .qr-placeholder:before,.qr-placeholder:after,.qr-placeholder i{content:"";position:absolute;width:11px;height:11px;background:#fff;border:3px solid #173d38;box-shadow:inset 0 0 0 2px #fff}
 .qr-placeholder:before{top:0;right:0}.qr-placeholder:after{top:0;left:0}.qr-placeholder i:nth-child(1){bottom:0;right:0}
 .qr-placeholder i:nth-child(n+2){display:none}
@@ -106,7 +106,7 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
 <div class="cover-main"><span class="cover-label">دفترچه نمونه قرارداد</span><h2>قرارداد خرید و فروش ملک</h2><p>الگویی روشن برای ثبت توافق فروشنده و خریدار درباره مشخصات ملک، مبلغ معامله، شیوه پرداخت، تحویل، انتقال سند و تعهدات هر طرف.</p><div class="identity-strip">
 <div class="code-panel"><small>کد اختصاصی استعلام</small><strong>پس از ثبت قرارداد</strong><span>کد استعلام:  ــــــــــــــــــــــ</span></div>
 <div class="code-panel"><small>کد اختصاصی مشاهده قرارداد</small><strong>پس از ثبت قرارداد</strong><span>کد مشاهده:  ــــــــــــــــــــــ</span></div>
-<div class="qr-panel"><div class="qr-placeholder" aria-label="محل QR اختصاصی قرارداد"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>QR اختصاصی قرارداد</span><small>پس از ثبت در سامانه</small></div>
+<div class="qr-panel"><div class="qr-placeholder" aria-label="محل QR اختصاصی قرارداد"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>محل QR واقعی</span><small>پس از ثبت در سامانه</small></div>
 </div><div class="cover-rule"></div><div class="cover-meta"><div><b>شماره قرارداد</b>................................................</div><div><b>تاریخ تنظیم</b>........ / ........ / ............</div><div><b>محل تنظیم</b>................................................</div><div><b>وضعیت نسخه</b>پیش‌نویس قابل تکمیل و بررسی</div></div></div>
 <div class="cover-bottom"><span>نسخه پایه ـ قابل تکمیل با توافق‌های اختصاصی</span><span>ویژه چاپ و نگهداری در پرونده معامله</span></div>
 </section>
