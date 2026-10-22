@@ -41,167 +41,99 @@ h2.page-title{font-size:24px;color:var(--book-ink);margin:0 0 8px;line-height:1.
 @page{size:A4;margin:0}
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important;color:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.header,.footer,.mobile-bottom-nav,.mobile-sheet,.back-to-top,.back-top,.to-top,.book-top,.book-note,.no-print{display:none!important}.booklet{display:block;width:auto;margin:0}.sheet{width:210mm;height:297mm;min-height:297mm;box-sizing:border-box;margin:0;padding:16mm 17mm 17mm;border:0;box-shadow:none;overflow:hidden;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet:before{height:2mm}.sheet:after{height:1mm}.cover{padding:20mm 17mm 17mm}.cover-main h2{font-size:30pt}.article{break-inside:avoid}.field-table tr,.signature,.note-area{break-inside:avoid}.cover-art{left:-30mm;top:35mm}.sheet-header{margin-bottom:6mm}.article h3{font-size:11pt}.article p,.article li{font-size:9pt;line-height:1.8}.callout{font-size:8.5pt}.contents li{font-size:10pt;padding:2.5mm 0}.glossary p{font-size:8.5pt}.signature{min-height:25mm}.book-tools{display:none}}
 
-/* طراحی تکمیلی دفترچه */
-.sheet{isolation:isolate;padding-bottom:82px}
-.sheet-watermark{position:absolute;z-index:0;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;opacity:.055}
-.sheet-watermark img{width:290px;height:290px;object-fit:contain;filter:grayscale(1)}
-.sheet> :not(.sheet-watermark):not(.sheet-footer){position:relative;z-index:1}
-.sheet-footer{position:absolute;z-index:3;bottom:17px;right:28px;left:28px;border:1px solid #d4dfd8;border-radius:9px;background:rgba(255,254,250,.94);padding:7px 9px 8px;box-shadow:0 2px 8px #173d3808}
-.sheet-number{display:flex;justify-content:space-between;align-items:center;color:#087f78;font-size:9px;font-weight:bold;padding:0 2px 5px;margin-bottom:5px;border-bottom:1px solid #e0e8e2}
-.sheet-number span{color:#7b8981;font-weight:normal}
-.sign-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.sign-row>div{border:1px solid #dfe7e1;border-radius:5px;padding:5px 6px;min-height:34px;background:#fff}
-.sign-row b{display:block;color:#214d44;font-size:9px;margin-bottom:7px}
-.sign-row span{display:block;border-bottom:1px dotted #9aa99f;color:#7c8982;font-size:7.5px;padding-bottom:3px;white-space:nowrap}
-.identity-strip{display:grid;grid-template-columns:1fr 1fr 104px;gap:8px;margin:18px 0 8px;position:relative;z-index:2}
-.code-panel{border:1px solid #d6e2da;border-radius:8px;padding:9px;background:#ffffffc9;min-width:0}
-.code-panel small{display:block;font-size:9px;color:#6a7d73;margin-bottom:5px}
-.code-panel strong{display:block;font-size:10px;color:#0b746b;margin-bottom:6px}
-.code-panel span{display:block;font-size:9px;color:#364e45;letter-spacing:.3px;white-space:nowrap}
-.qr-panel{border:1px dashed #b6c9bd;border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fbf7}
-.qr-panel>span{font-size:8px;color:#245c52;font-weight:bold;margin-top:5px}
-.qr-panel>small{font-size:7px;color:#74847a;margin-top:2px}
-.qr-placeholder{width:48px;height:48px;border:5px solid #fff;background-color:#fff;background-image:none;position:relative;box-shadow:0 0 0 1px #d8e3db}
-.qr-placeholder:before,.qr-placeholder:after,.qr-placeholder i{content:"";position:absolute;width:11px;height:11px;background:#fff;border:3px solid #173d38;box-shadow:inset 0 0 0 2px #fff}
-.qr-placeholder:before{top:0;right:0}.qr-placeholder:after{top:0;left:0}.qr-placeholder i:nth-child(1){bottom:0;right:0}
-.qr-placeholder i:nth-child(n+2){display:none}
-.cover-main{margin:25px 0}
-.contents{margin:14px 0}.contents li{padding:8px 0;font-size:12px}
-@media(max-width:650px){.identity-strip{grid-template-columns:1fr 1fr}.qr-panel{grid-column:1/-1;flex-direction:row;gap:8px}.sheet-footer{position:relative;bottom:auto;right:auto;left:auto;margin-top:22px}.sheet{padding-bottom:28px}.sheet-watermark{position:absolute}.sign-row{grid-template-columns:1fr 1fr}.sheet-number{font-size:8px}}
-@media print{
-.sheet{padding-bottom:26mm}
-.sheet-watermark{position:absolute;opacity:.055}
-.sheet-watermark img{width:75mm;height:75mm}
-.sheet-footer{position:absolute;bottom:7mm;right:11mm;left:11mm;padding:2mm 2.5mm 2.5mm;border-radius:2mm;box-shadow:none}
-.sheet-number{font-size:7pt;padding-bottom:1mm;margin-bottom:1mm}
-.sign-row{gap:1.5mm}
-.sign-row>div{padding:1.2mm 1.5mm;min-height:8mm;border-radius:1mm}
-.sign-row b{font-size:7pt;margin-bottom:1.5mm}
-.sign-row span{font-size:6pt;padding-bottom:.5mm}
-.identity-strip{grid-template-columns:1fr 1fr 27mm;gap:2mm;margin:4mm 0 2mm}
-.code-panel{padding:2mm;border-radius:1.5mm}
-.code-panel small{font-size:6.5pt;margin-bottom:1mm}
-.code-panel strong{font-size:7pt;margin-bottom:1mm}
-.code-panel span{font-size:6pt}
-.qr-panel{padding:1mm}
-.qr-placeholder{width:13mm;height:13mm;background-size:2mm 2mm;border-width:1mm}
-.qr-placeholder:before,.qr-placeholder:after,.qr-placeholder i{width:3mm;height:3mm;border-width:.7mm}
-.qr-panel>span{font-size:5.5pt;margin-top:.5mm}
-.qr-panel>small{font-size:5pt}
-.cover-main{margin:10mm 0}
-.contents{margin:3mm 0}.contents li{padding:1.6mm 0;font-size:9pt}
-}
 
-
-/* نسخه قرارداد: چاپ رسمی با حاشیه، کادر صفحه و امضاهای خوانا */
-html,body,body *{font-family:VazirLocal,Tahoma,sans-serif}
-.sheet-footer{padding:10px 12px 12px;background:rgba(255,254,250,.97)}
-.sign-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sign-row>div{min-height:66px;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between}
-.sign-row b{font-size:10px;margin-bottom:10px}
-.sign-row span{font-size:9px;white-space:normal;min-height:20px}
-.contract-heading{text-align:center;border:1px solid #d5dfd8;padding:10px 14px 12px;margin:0 0 16px;background:rgba(250,252,248,.92);border-radius:4px}
-.contract-brand{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;color:#49675d;margin-bottom:5px}
-.contract-brand img{width:32px;height:32px;object-fit:contain}
-.contract-title{font-size:22px;font-weight:bold;color:#173d38;line-height:1.7}
-.contract-subtitle{font-size:10px;color:#52675e;margin-top:2px}
-.contract-ref{font-size:10px;color:#3f5d52;margin-top:8px;padding-top:7px;border-top:1px solid #dce5de}
-.contract-frame{position:absolute;inset:8mm;border:1px solid #c9d7ce;pointer-events:none;z-index:2!important}
-.sheet-watermark{opacity:.045}
+/* دفترچه قرارداد؛ یکپارچه‌سازی نهایی */
+.sheet{border:1px solid #d7e1d9;box-shadow:0 8px 28px rgba(22,60,51,.07);border-radius:2px}
+.sheet.contract-page{padding:13mm 14mm 31mm;background:#fffefa}
+.sheet.contract-page:before{height:2mm;background:linear-gradient(90deg,#b49345 0 22%,#087f78 22% 100%)}
+.sheet.contract-page:after{display:none}
+.sheet.contract-page .contract-frame{inset:7mm;border:1px solid #c8d8ce;border-radius:1px;z-index:4}
+.sheet.contract-page .sheet-watermark{opacity:.035}
+.sheet.contract-page .sheet-watermark img{width:72mm;height:72mm}
+.sheet.contract-page .article{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;break-inside:auto}
+.sheet.contract-page .article h3{display:flex;align-items:center;gap:3mm;padding:0 0 3mm;margin:0 0 4mm;border-bottom:1px solid #d8e4dc;color:#173d38;font-size:13pt;line-height:1.7}
+.sheet.contract-page .article h3 span{display:inline-grid;place-items:center;flex:0 0 9mm;min-width:9mm;height:9mm;border-radius:2mm;background:#08766d;color:white;box-shadow:inset 0 -2px #b49345;font-size:10pt}
+.sheet.contract-page .article p,.sheet.contract-page .article li{font-size:9.5pt;line-height:2;color:#293e37;text-align:justify}
+.sheet.contract-page .article p{margin:2mm 0}
+.sheet.contract-page .article ul{padding-right:6mm;margin:2mm 0}
+.sheet.contract-page .field-table{width:100%;table-layout:auto;border-collapse:collapse;border-radius:0;overflow:visible;margin:3mm 0;font-size:8.5pt}
+.sheet.contract-page .field-table th{background:#eaf2ed;color:#214d43}
+.sheet.contract-page .field-table th,.sheet.contract-page .field-table td{border:1px solid #d2dfd6;padding:2mm;line-height:1.7}
+.sheet.contract-page .field-table td{height:8mm}
+.sheet.contract-page .note-area{margin:3mm 0 0;padding:2mm 3mm;border:1px solid #d5e1d8;border-right:2px solid #b49345;border-radius:1mm;background:#fbfcf8;color:#435b50;font-size:8.5pt;line-height:1.8;min-height:0}
+.sheet.contract-page .note-area .writing-line{height:7mm;border-bottom:1px solid #d9e2dc}
+.sheet.contract-page .sheet-header{display:flex;justify-content:space-between;gap:4mm;margin:0 0 5mm;padding:2mm 3mm;border:1px solid #dbe5de;border-radius:1mm;background:#f2f6f2;color:#4c665b;font-size:8.5pt}
+.sheet.contract-page .contract-heading{margin:0 0 4mm;padding:3mm;border:1px solid #cddbd1;border-top:3px solid #087f78;border-radius:1mm;background:#f8faf7}
+.sheet.contract-page .contract-title{font-size:19pt;line-height:1.6;color:#173d38}
+.sheet.contract-page .contract-subtitle,.sheet.contract-page .contract-ref{font-size:8.5pt;line-height:1.8}
+.sheet.contract-page .contract-ref{border-top:1px solid #dce5de;margin-top:2mm;padding-top:2mm}
+.sheet.contract-page .lead{font-size:9pt;line-height:1.9;margin:0 0 3mm;color:#41594f}
+.sheet.contract-page .blank{min-width:24mm;border-bottom:1px solid #8da197;height:1.6em}
+.sheet.contract-page .blank.long{min-width:42mm}
+.sheet.contract-page .blank.xlong{min-width:0;width:100%;display:block;margin:1mm 0 2mm}
+.sheet.contract-page .sheet-footer{right:13mm;left:13mm;bottom:10mm;padding:2mm;border:1px solid #cfdbd2;border-radius:1mm;background:#fffefa;box-shadow:none}
+.sheet.contract-page .sheet-number{font-size:7.5pt;padding:0 1mm 1mm;margin:0 0 1.5mm;border-bottom:1px solid #e1e8e2}
+.sheet.contract-page .sign-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm}
+.sheet.contract-page .sign-row>div{min-height:13mm;padding:1.5mm;border:1px solid #d7e1d9;border-radius:1mm;background:white}
+.sheet.contract-page .sign-row b{font-size:7.5pt;margin-bottom:1mm}
+.sheet.contract-page .sign-row span{font-size:6.5pt;white-space:normal;min-height:4mm}
+.sheet.contract-page .signature-grid{grid-template-columns:1fr 1fr;gap:3mm;margin:4mm 0}
+.sheet.contract-page .signature{border:1px solid #cfdcd3;border-radius:1mm;padding:3mm;min-height:34mm;background:#fff}
+.sheet.contract-page .signature b{font-size:9pt;color:#17483f}
+.sheet.contract-page .signature span{font-size:8pt}
+.sheet.contract-page .signature .sign-space{height:15mm}
+.sheet.contract-page .callout{display:none}
+.sheet.contract-page .contract-appendix-head{margin-top:0}
 @media(max-width:650px){
- .sign-row{grid-template-columns:1fr 1fr}
- .sign-row>div{min-height:58px}
- .contract-title{font-size:18px}
+ .sheet.contract-page{padding:24px 18px 24px}
+ .sheet.contract-page .contract-frame{inset:7px}
+ .sheet.contract-page .article h3{font-size:14px}
+ .sheet.contract-page .article p,.sheet.contract-page .article li{font-size:12px}
+ .sheet.contract-page .field-table{font-size:10px}
+ .sheet.contract-page .sheet-footer{position:relative;inset:auto;margin-top:20px}
+ .sheet.contract-page .sign-row{grid-template-columns:1fr 1fr}
 }
+@page{size:A4;margin:0}
 @media print{
- @page{size:A4;margin:0}
- html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important;font-family:VazirLocal,Tahoma,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body *{visibility:hidden!important}
- .booklet,.booklet .contract-page,.booklet .contract-page *{visibility:visible!important}
+ .booklet,.booklet .sheet.contract-page,.booklet .sheet.contract-page *{visibility:visible!important}
  .book-top,.book-note,.header,.footer,.mobile-bottom-nav,.mobile-sheet,.back-to-top,.back-top,.to-top,.no-print{display:none!important}
  .booklet{display:block!important;width:210mm!important;margin:0!important;padding:0!important}
  .sheet:not(.contract-page){display:none!important}
- .sheet.contract-page{display:block!important;position:relative!important;width:210mm!important;height:297mm!important;min-height:297mm!important;box-sizing:border-box!important;margin:0!important;padding:16mm 17mm 35mm!important;border:0!important;box-shadow:none!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
+ .sheet.contract-page{display:block!important;position:relative!important;width:210mm!important;height:297mm!important;min-height:297mm!important;box-sizing:border-box!important;margin:0!important;padding:13mm 14mm 31mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}
  .sheet.contract-page:last-child{break-after:auto!important;page-break-after:auto!important}
- .sheet.contract-page:before{top:0;right:0;left:0;height:2mm}
- .sheet.contract-page:after{height:1mm}
- .sheet.contract-page .contract-frame{inset:8mm;border:1px solid #b8cbbf;z-index:4!important}
- .sheet.contract-page .sheet-watermark{position:absolute!important;inset:0!important;opacity:.045!important}
- .sheet.contract-page .sheet-watermark img{width:70mm!important;height:70mm!important}
- .sheet.contract-page .sheet-footer{position:absolute!important;display:block!important;bottom:11mm!important;right:13mm!important;left:13mm!important;padding:3mm!important;border:1px solid #c5d6cb!important;border-radius:2mm!important;box-shadow:none!important}
- .sheet.contract-page .sheet-number{font-size:8pt!important;padding-bottom:1.5mm!important;margin-bottom:2mm!important}
- .sheet.contract-page .sign-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2mm!important}
- .sheet.contract-page .sign-row>div{min-height:19mm!important;padding:2mm!important;border:1px solid #cddbd2!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
- .sheet.contract-page .sign-row b{font-size:8.5pt!important;margin-bottom:2mm!important}
- .sheet.contract-page .sign-row span{font-size:7.5pt!important;min-height:5mm!important}
- .sheet.contract-page .contract-heading{margin-bottom:4mm!important;padding:2mm 3mm!important;background:transparent!important}
- .sheet.contract-page .contract-brand{font-size:8pt!important;margin-bottom:0!important}
- .sheet.contract-page .contract-brand img{width:9mm!important;height:9mm!important}
+ .sheet.contract-page:before{height:2mm!important}
+ .sheet.contract-page:after{display:none!important}
+ .sheet.contract-page .contract-frame{inset:7mm!important;border:1px solid #c8d8ce!important}
+ .sheet.contract-page .sheet-watermark{opacity:.035!important}
+ .sheet.contract-page .sheet-watermark img{width:72mm!important;height:72mm!important}
+ .sheet.contract-page .article{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;break-inside:auto!important}
+ .sheet.contract-page .article h3{font-size:12pt!important;margin:0 0 3mm!important;padding-bottom:2.5mm!important;break-after:avoid-page!important}
+ .sheet.contract-page .article h3 span{flex-basis:9mm!important;min-width:9mm!important;height:9mm!important;font-size:10pt!important}
+ .sheet.contract-page .article p,.sheet.contract-page .article li{font-size:9pt!important;line-height:1.85!important;margin:1.5mm 0!important}
+ .sheet.contract-page .field-table{font-size:8pt!important;margin:2mm 0!important}
+ .sheet.contract-page .field-table th,.sheet.contract-page .field-table td{padding:1.5mm!important;line-height:1.6!important}
+ .sheet.contract-page .field-table td{height:7mm!important}
+ .sheet.contract-page .note-area{font-size:8pt!important;padding:1.5mm 2mm!important;margin-top:2mm!important}
+ .sheet.contract-page .note-area .writing-line{height:6mm!important}
+ .sheet.contract-page .sheet-header{font-size:8pt!important;margin-bottom:4mm!important;padding:1.5mm 2.5mm!important}
+ .sheet.contract-page .contract-heading{margin-bottom:3mm!important;padding:2mm 3mm!important}
+ .sheet.contract-page .contract-brand{font-size:8pt!important}
+ .sheet.contract-page .contract-brand img{width:8mm!important;height:8mm!important}
  .sheet.contract-page .contract-title{font-size:17pt!important}
  .sheet.contract-page .contract-subtitle,.sheet.contract-page .contract-ref{font-size:8pt!important}
- .sheet.contract-page .sheet-header{margin-bottom:4mm!important}
- .sheet.contract-page .article{margin-bottom:4mm!important;break-inside:avoid}
- .sheet.contract-page .article h3{font-size:10.5pt!important}
- .sheet.contract-page .article p,.sheet.contract-page .article li{font-size:8.5pt!important;line-height:1.65!important}
- .sheet.contract-page .field-table{font-size:8pt!important;margin:2mm 0!important}
- .sheet.contract-page .field-table th,.sheet.contract-page .field-table td{padding:1.5mm!important}
- .sheet.contract-page .note-area{min-height:12mm!important;padding:2mm!important;margin:2mm 0!important;font-size:7.5pt!important}
- .sheet.contract-page .lead{font-size:9pt!important;margin-bottom:3mm!important}
+ .sheet.contract-page .lead{font-size:8.5pt!important;margin-bottom:2mm!important}
+ .sheet.contract-page .sheet-footer{position:absolute!important;bottom:10mm!important;right:13mm!important;left:13mm!important;padding:2mm!important}
+ .sheet.contract-page .sign-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.5mm!important}
+ .sheet.contract-page .sign-row>div{min-height:13mm!important;padding:1.5mm!important}
+ .sheet.contract-page .sign-row b{font-size:7.5pt!important}
+ .sheet.contract-page .sign-row span{font-size:6.5pt!important}
+ .sheet.contract-page .signature-grid{gap:2mm!important;margin:3mm 0!important}
+ .sheet.contract-page .signature{min-height:30mm!important;padding:2mm!important}
+ .sheet.contract-page .signature .sign-space{height:12mm!important}
  .sheet.contract-page .callout{display:none!important}
- .sheet.contract-page .page-num{display:none!important}
 }
-
-
-/* بازطراحی یکپارچه دفترچه و صفحات رسمی قرارداد */
-@media print{.sheet.contract-page.contract-appendix{break-after:auto!important;page-break-after:auto!important}}
-:root{--book-ink:#173d38;--book-teal:#087f78;--book-gold:#b49345;--book-line:#d7e2da;--book-paper:#fffefa;--book-muted:#60756b}
-.booklet{gap:22px}
-.sheet{background:var(--book-paper);border:1px solid #cbd9cf;box-shadow:0 8px 26px rgba(23,61,56,.08)}
-.sheet.contract-page{border:1px solid #cbd9cf}
-.contract-page .article{border:1px solid #dbe5de;border-radius:8px;background:rgba(255,255,255,.88);padding:15px 17px 13px;margin:0 0 15px;box-shadow:0 2px 7px rgba(23,61,56,.035);break-inside:avoid}
-.contract-page .article h3{display:flex;align-items:center;gap:10px;margin:0 -2px 12px;padding:0 0 10px;border-bottom:1px solid #dce7df;color:#173d38;font-size:16px;line-height:1.9}
-.contract-page .article h3 span{flex:0 0 35px;min-width:35px;height:35px;border-radius:8px;background:#0c766d;color:#fff;box-shadow:0 2px 0 #b49345;font-size:13px}
-.contract-page .article p,.contract-page .article li{font-size:12px;line-height:2.15;text-align:justify}
-.contract-page .article p{margin:9px 0}
-.contract-page .article ul{padding-right:24px}
-.contract-page .article li{padding-right:2px;margin:4px 0}
-.contract-page .field-table{font-size:11px;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:6px}
-.contract-page .field-table th{background:#eaf3ed;color:#17483f;font-weight:700}
-.contract-page .field-table th,.contract-page .field-table td{border-color:#d7e2da;padding:10px 9px;line-height:1.9}
-.contract-page .field-table tr:nth-child(even) td{background:#fbfcfa}
-.contract-page .note-area{border:1px dashed #b7c9bd;border-right:3px solid #b49345;border-radius:6px;background:#fbfaf3;color:#53675d;line-height:2.1;padding:11px 13px;min-height:54px}
-.contract-page .sheet-header{font-size:11px;background:#f1f6f2;border:1px solid #dce6df;border-radius:6px;padding:10px 12px;margin-bottom:15px}
-.contract-page .sheet-header strong{font-size:12px}
-.contract-page .contract-heading{border:1px solid #cddbd1;border-top:4px solid #087f78;border-radius:8px;background:linear-gradient(135deg,#f7faf6,#fffefa);padding:12px 15px;margin-bottom:15px}
-.contract-page .contract-title{font-size:24px;letter-spacing:0}
-.contract-page .lead{color:#405c50;font-size:12px;line-height:2.2}
-.contract-page .identity-strip{margin:12px 0}
-.contract-page .sheet-footer{background:rgba(255,254,250,.98);border-color:#cbd9cf}
-.contract-page .sign-row>div{background:#fff;border-color:#d2dfd6}
-.contract-page .contract-frame{border:1px solid #c4d5ca;border-radius:2px}
-@media(max-width:650px){
- .contract-page .article{padding:12px 11px;margin-bottom:12px}
- .contract-page .article h3{font-size:14px}
- .contract-page .article p,.contract-page .article li{font-size:11.5px}
- .contract-page .field-table{font-size:10px}
-}
-@media print{
- .booklet{width:210mm!important}
- .sheet.contract-page{border:0!important;padding:13mm 14mm 34mm!important;overflow:hidden!important}
- .sheet.contract-page .contract-frame{inset:7mm!important;border:1px solid #b7cbbd!important}
- .contract-page .article{padding:3mm 3.5mm!important;margin:0!important;border:1px solid #d5e0d8!important;border-radius:2mm!important;box-shadow:none!important;background:#fff!important}
- .contract-page .article h3{font-size:11pt!important;margin-bottom:2.5mm!important;padding-bottom:2mm!important;gap:2mm!important}
- .contract-page .article h3 span{min-width:8mm!important;height:8mm!important;flex-basis:8mm!important;border-radius:1.5mm!important;font-size:9pt!important}
- .contract-page .article p,.contract-page .article li{font-size:9pt!important;line-height:1.85!important;margin:1.5mm 0!important}
- .contract-page .field-table{font-size:8pt!important;margin:2mm 0!important}
- .contract-page .field-table th,.contract-page .field-table td{padding:1.6mm!important;line-height:1.65!important}
- .contract-page .note-area{font-size:8pt!important;min-height:12mm!important;padding:2mm!important;margin:2mm 0!important}
- .contract-page .sheet-header{padding:2mm 3mm!important;margin-bottom:3mm!important}
- .contract-page .contract-heading{padding:2mm 3mm!important;margin-bottom:3mm!important}
- .contract-page .contract-title{font-size:17pt!important}
- .contract-page .lead{font-size:9pt!important;margin-bottom:2mm!important}
-}
-
 </style>
 </head>
 <body>
@@ -311,64 +243,72 @@ html,body,body *{font-family:VazirLocal,Tahoma,sans-serif}
 </section>
 </main>
 <script src="../assets/js/site.js"></script><script src="../assets/js/global-ui.js"></script>
-<script>
-(function(){
- const map={'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(function(n){n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(d){return map[d]})});
-})();
-</script>
 
 <script>
-/* صفحه‌بندی خودکار: هر ماده در صفحه مستقل قرار می‌گیرد تا تیترها، جدول‌ها و متن‌ها روی هم نیفتند. */
 (function(){
- const book=document.querySelector('.booklet');
- if(!book)return;
- const originals=Array.from(book.querySelectorAll('.contract-page'));
- if(!originals.length)return;
- const template=originals[0];
- const articles=originals.flatMap(p=>Array.from(p.querySelectorAll(':scope > .article')));
- const appendix=originals[originals.length-1];
- if(!articles.length)return;
- const watermark=template.querySelector('.sheet-watermark');
- const footer=template.querySelector('.sheet-footer');
- const frame=template.querySelector('.contract-frame');
- const heading=template.querySelector('.contract-heading');
- const lead=template.querySelector('.lead');
- const pageNodes=[];
- function digits(v){return String(v).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);}
+ const book=document.querySelector('.booklet'); if(!book)return;
+ const faDigits=v=>String(v).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+ const sheets=[...book.querySelectorAll('.sheet')];
+ const cover=sheets.find(x=>x.classList.contains('cover'));
+ const contractSheets=sheets.filter(x=>x.classList.contains('contract-page'));
+ if(!cover||!contractSheets.length)return;
+ const first=contractSheets[0];
+ const articles=contractSheets.flatMap(p=>[...p.querySelectorAll(':scope > .article')]);
+ const appendixSource=contractSheets[contractSheets.length-1];
+ const appendix=appendixSource.cloneNode(true);
+ appendix.classList.add('contract-appendix');
+ appendix.querySelectorAll(':scope > .article').forEach(n=>n.remove());
+ appendix.querySelector('.sheet-header')?.remove();
+ appendix.querySelector('.contract-heading')?.remove();
+ appendix.querySelector('.lead')?.remove();
+ appendix.querySelectorAll('.callout').forEach(n=>n.remove());
+ const watermark=first.querySelector('.sheet-watermark');
+ const footer=first.querySelector('.sheet-footer');
+ const frame=first.querySelector('.contract-frame');
+ const heading=first.querySelector('.contract-heading');
+ const intro=first.querySelector('.lead');
+ const pages=[];
  function makePage(article,index){
-   const page=document.createElement('section');
-   page.className='sheet contract-page';
-   page.appendChild(watermark.cloneNode(true));
-   page.appendChild(footer.cloneNode(true));
-   page.appendChild(frame.cloneNode(true));
-   const number=index+3;
-   const foot=page.querySelector('.sheet-number');
-   if(foot)foot.innerHTML='صفحه '+digits(String(number).padStart(2,'0'))+' <span>گروه تعاون ملک ایرانیان</span>';
-   if(index===0){
-     page.appendChild(heading.cloneNode(true));
-     page.appendChild(lead.cloneNode(true));
-   }else{
-     const h=document.createElement('div');
-     h.className='sheet-header';
-     const strong=document.createElement('strong');strong.textContent='متن قرارداد';
-     const label=document.createElement('span');label.textContent=article.querySelector('h3')?.textContent||'مواد قرارداد';
-     h.append(strong,label);page.appendChild(h);
+   const page=document.createElement('section'); page.className='sheet contract-page';
+   page.append(watermark.cloneNode(true),footer.cloneNode(true),frame.cloneNode(true));
+   const footerNumber=page.querySelector('.sheet-number');
+   footerNumber.innerHTML='صفحه '+faDigits(index+2)+' <span>گروه تعاون ملک ایرانیان</span>';
+   if(index===0){page.append(heading.cloneNode(true),intro.cloneNode(true));}
+   else{
+     const bar=document.createElement('div');bar.className='sheet-header';
+     const brand=document.createElement('strong');brand.textContent='قرارداد خرید و فروش ملک';
+     const label=document.createElement('span');label.textContent=article.querySelector('h3')?.textContent.replace(/\s+/g,' ').trim()||'مفاد قرارداد';
+     bar.append(brand,label);page.append(bar);
    }
-   page.appendChild(article);
-   pageNodes.push(page);
-   return page;
+   page.append(article);
+   pages.push(page);return page;
  }
- articles.forEach((a,i)=>book.insertBefore(makePage(a,i),originals[0]));
- const appendixClone=appendix.cloneNode(true); appendixClone.classList.add('contract-appendix');
- const nextNumber=articles.length+3;
- const appendixNum=appendixClone.querySelector('.sheet-number');
- if(appendixNum)appendixNum.innerHTML='صفحه '+digits(String(nextNumber).padStart(2,'0'))+' <span>گروه تعاون ملک ایرانیان</span>';
- originals.forEach(p=>p.remove());
- const glossarySheet=book.querySelector('.glossary')?.closest('.sheet'); if(glossarySheet)book.insertBefore(appendixClone,glossarySheet);else book.appendChild(appendixClone);
+ // Keep only the cover and the clean contract sequence; remove guide/glossary/back-cover filler.
+ const fragment=document.createDocumentFragment();
+ fragment.appendChild(cover);
+ articles.forEach((article,index)=>fragment.appendChild(makePage(article,index)));
+ const signaturePage=appendix;
+ signaturePage.querySelector('.sheet-number').innerHTML='صفحه '+faDigits(articles.length+2)+' <span>گروه تعاون ملک ایرانیان</span>';
+ const signatureHeader=signaturePage.querySelector('.sheet-header');
+ if(signatureHeader){signatureHeader.querySelector('strong').textContent='پیوست قرارداد';signatureHeader.querySelector('span').textContent='توافق‌های تکمیلی و امضاها';}
+ // Remove the fake QR and unused access-code placeholders; these require a real system.
+ cover.querySelector('.identity-strip')?.remove();
+ cover.querySelector('.cover-bottom')?.remove();
+ const coverFooter=cover.querySelector('.sheet-footer'); if(coverFooter)coverFooter.remove();
+ fragment.appendChild(signaturePage);
+ book.replaceChildren(fragment);
+ // Replace long dotted filler strings with clean writable rules.
+ book.querySelectorAll('.note-area').forEach(area=>{
+   const label=area.querySelector('b')?.textContent||'توافق تکمیلی';
+   area.replaceChildren();
+   const strong=document.createElement('b');strong.textContent=label;area.appendChild(strong);
+   const count=label.includes('فسخ')?3:2;
+   for(let i=0;i<count;i++){const line=document.createElement('div');line.className='writing-line';area.appendChild(line);}
+ });
+ // Prevent placeholder runs from overflowing; all displayed numerals use Persian digits.
+ const walker=document.createTreeWalker(book,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]).replace(/\.{6,}|…{3,}/g,' ');});
 })();
 </script>
-
 </body></html>
