@@ -49,13 +49,19 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <div class="admin-stat"><span>تعداد درخواست‌ها</span><b id="statLeads">۰</b></div>
 <div class="admin-stat"><span>مجموع توکن درخواستی</span><b id="statTokens">۰</b></div>
 <div class="admin-stat"><span>ارزش اسمی درخواست‌ها</span><b id="statValue">۰</b></div>
-<div class="admin-stat"><span>درآمد کارمزد خدمات برآوردی</span><b id="statFees">۰</b></div>
+<div class="admin-stat"><span>کارمزد علی‌الحساب ثبت‌نام‌ها</span><b id="statFees">۰</b></div>
 </div>
+<div class="admin-card"><h2>برآورد درآمد کارمزد پیش‌ثبت‌نام‌ها</h2><div class="admin-fields">
+<div class="admin-stat"><span>تعداد پیش‌ثبت‌نام‌های ثبت‌شده</span><b id="feeLeadCount">۰</b></div>
+<div class="admin-stat"><span>مجموع توکن‌های درخواست‌شده</span><b id="feeTokenCount">۰</b></div>
+<div class="admin-stat"><span>کارمزد علی‌الحساب ثبت‌نام‌ها</span><b id="feeProvisional">۰ تومان</b></div>
+<div class="admin-stat"><span>درآمد کارمزد در صورت نهایی‌شدن همه درخواست‌ها</span><b id="feeFinalEstimate">۰ تومان</b></div>
+</div><p>این مبلغ از حاصل‌ضرب مجموع توکن‌های پیش‌ثبت‌نام‌شده در کارمزد هر توکن محاسبه می‌شود. رقم فعلی برآورد علی‌الحساب است و فقط در صورت نهایی‌شدن درخواست‌ها تحقق می‌یابد؛ هزینه‌ها و کسورات احتمالی از آن کم نشده‌اند.</p></div>
 <div class="admin-card"><h2>تفکیک مالی هر توکن</h2><div class="admin-fields">
 <div class="admin-stat"><span>قیمت نهایی هر توکن (شامل کارمزد)</span><b id="statBase">۳۰۵ م.ت</b></div>
 <div class="admin-stat"><span>کارمزد خدمات داخلی</span><b id="statFee">۱۵ م.ت</b></div>
 <div class="admin-stat"><span>پیش‌پرداخت نقدی هر توکن (۲۵٪ پایه + کل کارمزد)</span><b id="statFirst">۷۶٫۲۵ م.ت</b></div>
-</div><p>قیمت نهایی اعلامی هر توکن شامل کارمزد خدمات است. کارمزد داخلی فقط برای گزارش‌های مدیریتی تفکیک می‌شود و در صفحه عمومی ردیف جداگانه ندارد؛ درصد پیش‌پرداخت و اقساط بر مبنای همین قیمت نهایی محاسبه می‌شود.</p><div id="lastUpdated" class="admin-foot"></div></div>
+</div><p>قیمت نهایی هر توکن از جمع قیمت پایه و کارمزد خدمات به‌دست می‌آید. پیش‌پرداخت نقدی برابر درصد پیش‌پرداخت از قیمت پایه به‌علاوه کل کارمزد است و اقساط از قیمت پایه محاسبه می‌شوند.</p><div id="lastUpdated" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="settings">
 <div class="admin-card"><h2>تنظیمات عرضه و پرداخت</h2><div class="admin-fields">
@@ -126,6 +132,10 @@ function render(){
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
  $('statValue').textContent=fmt(tokens*settings.price)+' تومان';$('statFees').textContent=fmt(tokens*settings.fee)+' تومان';
+ $('feeLeadCount').textContent=fmt(leads.length);
+ $('feeTokenCount').textContent=fmt(tokens);
+ $('feeProvisional').textContent=fmt(tokens*settings.fee)+' تومان';
+ $('feeFinalEstimate').textContent=fmt(tokens*settings.fee)+' تومان';
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';$('statFee').textContent=fmt(settings.fee/1000000)+' میلیون تومان';
  $('statFirst').textContent=fmt(settings.basePrice*settings.down/100+settings.fee)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
