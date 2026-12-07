@@ -60,6 +60,38 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
  .header .brand small{font-size:9px}
  .header .menu-item>a{padding:8px 10px}
 }
+
+.admin-modal{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:18px}
+.admin-modal.admin-hidden{display:none!important}
+.admin-modal-backdrop{position:absolute;inset:0;background:rgba(20,49,42,.48);backdrop-filter:blur(4px)}
+.admin-modal-panel{position:relative;width:min(820px,100%);max-height:min(90vh,900px);overflow:auto;background:#fff;border:1px solid #dce9e3;border-radius:18px;box-shadow:0 24px 80px #102f2733;padding:18px}
+.admin-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #e8efeb}
+.admin-modal-head h2{margin:0;color:#17483f;font-size:17px}.admin-modal-head small{font-size:10px;color:#829189}
+.admin-modal-close{width:34px;height:34px;border:0;border-radius:10px;background:#f1f6f3;color:#46685d;font-size:22px;cursor:pointer}
+.admin-modal-body{padding:14px 0}.admin-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.admin-detail{padding:10px 12px;border:1px solid #e5eee9;border-radius:10px;background:#fbfdfc;min-width:0}
+.admin-detail span{display:block;color:#809087;font-size:10px}.admin-detail b{display:block;color:#28594c;font-size:12px;overflow-wrap:anywhere}
+.admin-detail.wide{grid-column:1/-1}
+.admin-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid #e8efeb}
+.admin-modal-wide{grid-column:1/-1}.admin-modal-actions textarea{resize:vertical;min-height:75px}
+.admin-modal-footer{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid #e8efeb;margin-top:12px}
+.admin-status{display:inline-flex;padding:4px 8px;border-radius:20px;background:#edf5f0;color:#3c7161;font-size:10px;font-weight:700}
+.contract-preview-panel{width:min(900px,100%)}
+.contract-paper{padding:22px 18px;color:#263d36;line-height:2.1;font-size:12px}
+.contract-paper h1{text-align:center;font-size:19px;color:#17483f;margin:0 0 18px}
+.contract-paper h3{font-size:13px;color:#17675b;margin:16px 0 5px}
+.contract-paper table{width:100%;border-collapse:collapse;margin:10px 0}
+.contract-paper th,.contract-paper td{border:1px solid #dfe9e3;padding:8px;text-align:right;white-space:normal}
+.contract-paper th{background:#eff6f2}
+.contract-signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px;text-align:center}
+.contract-signatures div{border-top:1px solid #9aaba2;padding-top:8px}
+@media(max-width:600px){.admin-modal{padding:8px}.admin-modal-panel{padding:13px;border-radius:14px}.admin-detail-grid,.admin-modal-actions{grid-template-columns:1fr}.admin-detail.wide,.admin-modal-wide{grid-column:auto}.contract-paper{padding:12px 3px;font-size:11px}}
+@media print{
+ body>*:not(#contractPrintRoot){display:none!important}
+ #contractPrintRoot{display:block!important;position:static!important}
+ .contract-paper{max-width:none;padding:0;color:#111}
+ @page{size:A4;margin:16mm}
+}
 </style></head>
 <body>
 <header class="header"><div class="container nav"><a class="brand" href="../../index.html"><span class="brand-mark"><img class="site-brand-logo" src="../../assets/images/logo.png" alt="نشان گروه تعاون ملک ایرانیان"></span><span>گروه تعاون ملک ایرانیان<small>پنل مدیریت پروژه‌ها</small></span></a><nav class="menu" aria-label="دسترسی‌های اصلی پنل"><div class="menu-item"><a href="ronikaye-dardasht.html" aria-current="page">صفحه پروژه رونیکا</a></div><div class="menu-item"><a href="../media/video-gallery.html">گالری فیلم‌ها</a></div></nav></div></header>
@@ -71,8 +103,8 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </div>
 <main id="adminApp" class="admin-wrap admin-hidden">
 <div class="admin-head"><div><h1>مدیریت پروژه رونیکای دردشت</h1><p>تنظیمات عرضه، درآمد خدمات، درخواست‌های ثبت‌شده و پشتیبان اطلاعات</p></div><a class="admin-btn secondary" href="ronikaye-dardasht.html">مشاهده صفحه عمومی</a></div>
-<div class="admin-alert"><b>محدودیت نسخه محلی:</b> اطلاعات در حافظه مرورگر همین دستگاه ذخیره می‌شوند. پاک‌کردن داده‌های مرورگر ممکن است اطلاعات را حذف کند. برای ثبت مرکزی چندکاربره، کنترل دسترسی واقعی و ذخیره در پوشه سرور/هاست، باید API و پایگاه داده سمت سرور راه‌اندازی شود. از این پنل به‌عنوان سامانه امن عملیاتی استفاده نکنید.</div>
-<div class="admin-tabs"><button class="active" data-pane="overview">داشبورد</button><button data-pane="settings">تنظیمات قیمت و پرداخت</button><button data-pane="leads">پیش‌ثبت‌نام‌ها</button><button data-pane="database">مدیریت پایگاه داده</button><button data-pane="security">تنظیم رمز محلی</button></div>
+<div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> اطلاعات این نسخه در مرورگر فعلی نگهداری می‌شود. برای دسترسی چندکاربره و ثبت مرکزی، اتصال عملیاتی پایگاه داده و احراز هویت سروری باید تکمیل شود.</div>
+<div class="admin-tabs"><button class="active" data-pane="overview">داشبورد</button><button data-pane="settings">تنظیمات قیمت و پرداخت</button><button data-pane="leads">پیش‌ثبت‌نام‌ها</button><button data-pane="contracts">مدل قراردادی</button><button data-pane="database">مدیریت پایگاه داده</button><button data-pane="security">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
 <div class="admin-stat"><span>تعداد درخواست‌ها</span><b id="statLeads">۰</b></div>
@@ -103,7 +135,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>مجموع درصد پیش‌پرداخت و اقساط باید ۱۰۰٪ باشد. مبلغ نهایی هر توکن = قیمت پایه + کل کارمزد؛ پیش‌پرداخت = درصد پیش‌پرداخت از قیمت پایه + کل کارمزد؛ اقساط = درصد هر قسط از قیمت پایه.</p><div id="settingsMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="leads">
-<div class="admin-card"><h2>فهرست درخواست‌ها</h2><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>متراژ</th><th>نوع درخواست</th><th>روش ارتباط</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
+<div class="admin-card"><h2>فهرست درخواست‌ها</h2><p>برای مشاهده اطلاعات کامل و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
@@ -123,9 +155,46 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
+<section class="admin-pane" id="contracts">
+<div class="admin-card"><h2>مدل قراردادی پروژه رونیکای دردشت</h2>
+<p>این بخش برای نگهداری الگوی پیش‌قرارداد و ایجاد نسخه اختصاصی برای هر متقاضی است. اطلاعات طرفین، مشخصات دقیق ملک، مستندات مالکیت و شروط حقوقی باید پیش از استفاده نهایی تکمیل و بررسی شوند.</p>
+<div class="admin-fields">
+<label class="field">عنوان سند<input id="contractTitle" value="پیش‌نویس توافق‌نامه خرید توکن متری"></label>
+<label class="field">نام طرف عرضه‌کننده / فروشنده<input id="contractSeller" placeholder="نام کامل شخص حقوقی یا حقیقی"></label>
+<label class="field">شناسه ملی / کد ملی فروشنده<input id="contractSellerId" placeholder="شناسه معتبر"></label>
+<label class="field">نماینده مجاز و سمت<input id="contractRepresentative" placeholder="نام و سمت نماینده"></label>
+<label class="field">نشانی محل تنظیم قرارداد<input id="contractAddress" placeholder="نشانی کامل"></label>
+<label class="field">مرجع حل اختلاف<input id="contractDispute" placeholder="طبق توافق و بررسی حقوقی"></label>
+</div>
+<label class="field" style="margin-top:13px">متن شروط و توضیحات اختصاصی الگو<textarea id="contractTerms" rows="7" style="line-height:2">۱. موضوع توافق، درخواست و تعهدات طرفین درباره خرید تعداد توکن درج‌شده در پیش‌نویس اختصاصی است.
+۲. هر توکن در این طرح معادل یک مترمربع اعلام شده است؛ مشخصات ثبتی، حقوقی و نحوه تخصیص مورد معامله باید در قرارداد نهایی به‌طور دقیق درج شود.
+۳. قیمت پایه هر توکن، کارمزد خدمات و برنامه پرداخت مطابق جدول مالی پیش‌نویس اختصاصی درج می‌شود.
+۴. هرگونه انتقال، واگذاری یا تغییر دارنده تابع ضوابط رسمی و مفاد قرارداد نهایی خواهد بود.
+۵. این پیش‌نویس تا زمان تکمیل مشخصات، بررسی مدارک، تأیید طرفین و امضای نسخه نهایی، به‌تنهایی سند انتقال مالکیت یا دلیل دریافت وجه محسوب نمی‌شود.</textarea></label>
+<button class="admin-btn" id="saveContractTemplate">ذخیره الگوی قراردادی</button><button class="admin-btn secondary" id="previewContractTemplate">پیش‌نمایش الگو</button>
+<div id="contractTemplateMsg" class="admin-foot"></div>
+<div class="admin-alert" style="margin-top:14px">این الگو نمونه اولیه اجرایی است، نه قرارداد حقوقی نهایی. پیش از استفاده برای امضا باید هویت و اختیار طرفین، مستندات مالکیت و تخصیص، ماهیت حقوقی توکن، تعهدات، ضمانت اجرا، شرایط فسخ و مرجع حل اختلاف توسط مسئول حقوقی بررسی و تکمیل شود.</div>
+</div></section>
 <section class="admin-pane" id="security">
 <div class="admin-card"><h2>تغییر رمز محلی پنل</h2><div class="admin-fields"><label class="field">رمز فعلی<input type="password" id="oldPin"></label><label class="field">رمز جدید<input type="password" id="newPin"></label><label class="field">تکرار رمز جدید<input type="password" id="confirmPin"></label></div><button class="admin-btn" id="changePin">تغییر رمز</button><p>رمز محلی فقط برای جلوگیری از ورود اتفاقی در همین مرورگر است؛ جایگزین ورود امن، سطح دسترسی کاربران یا احراز هویت سمت سرور نیست.</p><button class="admin-btn secondary" id="logout">خروج از پنل</button><div id="pinMsg" class="admin-foot"></div></div>
 </section>
+<div id="leadModal" class="admin-modal admin-hidden" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+<div class="admin-modal-backdrop" data-close-lead></div><div class="admin-modal-panel">
+<div class="admin-modal-head"><div><h2 id="leadModalTitle">پرونده پیش‌ثبت‌نام</h2><small id="leadModalCode"></small></div><button type="button" class="admin-modal-close" data-close-lead aria-label="بستن">×</button></div>
+<div id="leadPreviewBody" class="admin-modal-body"></div>
+<div class="admin-modal-actions">
+<label class="field">وضعیت درخواست<select id="leadDecision"><option value="بررسی‌نشده">بررسی‌نشده</option><option value="در حال بررسی">در حال بررسی</option><option value="تأیید اولیه">تأیید اولیه</option><option value="عدم تأیید">عدم تأیید</option></select></label>
+<label class="field">وضعیت قرارداد<select id="leadContractStatus"><option value="تنظیم‌نشده">تنظیم‌نشده</option><option value="پیش‌نویس">پیش‌نویس</option><option value="ارسال برای متقاضی">ارسال برای متقاضی</option><option value="تأیید متقاضی">تأیید متقاضی</option><option value="آماده چاپ و امضا">آماده چاپ و امضا</option><option value="امضاشده">امضاشده</option><option value="لغوشده">لغوشده</option></select></label>
+<label class="field admin-modal-wide">یادداشت و شرح اقدام مدیر<textarea id="leadAdminNote" rows="3" placeholder="نتیجه بررسی، مدارک درخواستی یا اقدام انجام‌شده"></textarea></label>
+</div>
+<div class="admin-modal-footer"><button class="admin-btn" id="saveLeadWorkflow">ثبت اقدام و ذخیره وضعیت</button><button class="admin-btn secondary" id="createLeadContract">ایجاد پیش‌قرارداد</button><button class="admin-btn secondary" id="prepareLeadSms">آماده‌سازی پیامک</button><button class="admin-btn secondary" id="printLeadContract">چاپ پیش‌قرارداد</button></div>
+<div id="leadActionMsg" class="admin-foot"></div>
+</div></div>
+<div id="contractPreviewModal" class="admin-modal admin-hidden" role="dialog" aria-modal="true" aria-labelledby="contractPreviewTitle">
+<div class="admin-modal-backdrop" data-close-contract></div><div class="admin-modal-panel contract-preview-panel">
+<div class="admin-modal-head"><div><h2 id="contractPreviewTitle">پیش‌نمایش پیش‌قرارداد</h2><small>نسخه بررسی و تکمیل اطلاعات</small></div><button type="button" class="admin-modal-close" data-close-contract aria-label="بستن">×</button></div>
+<div id="contractPreviewBody" class="contract-paper"></div><div class="admin-modal-footer"><button class="admin-btn" id="printContractPreview">چاپ / ذخیره PDF</button><button class="admin-btn secondary" data-close-contract>بستن</button></div>
+</div></div>
 <div class="admin-foot">آخرین نسخه تنظیمات و درخواست‌ها در localStorage مرورگر ذخیره می‌شود. برای حفظ اطلاعات، مرتباً پشتیبان JSON بگیرید.</div>
 </main>
 <script>
@@ -168,8 +237,75 @@ function render(){
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';$('statFee').textContent=fmt(settings.fee/1000000)+' میلیون تومان';
  $('statFirst').textContent=fmt(settings.basePrice*settings.down/100+settings.fee)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
- $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+x.id+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td>'+fmt(x.meters)+'</td><td>'+esc(x.request)+'</td><td>'+esc(x.channel||'')+'</td></tr>').join(''):'<tr><td colspan="8" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
+ $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td><span class="admin-status">'+esc(x.decision||'بررسی‌نشده')+'</span></td><td>'+esc(x.contractStatus||'تنظیم‌نشده')+'</td><td><button type="button" class="admin-btn secondary lead-open" data-lead-id="'+esc(x.id)+'" style="margin:0;padding:7px 10px">پیش‌نمایش و اقدامات</button></td></tr>').join(''):'<tr><td colspan="8" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
 }
+
+let activeLeadId=null,activeContractHtml='';
+const CONTRACT_TEMPLATE='taavonmelk_ronika_contract_template_v1',CONTRACTS='taavonmelk_ronika_contracts_v1';
+function openLead(id){
+ const lead=leads.find(x=>String(x.id)===String(id));if(!lead)return;
+ activeLeadId=String(id);
+ $('leadModalCode').textContent=lead.id;
+ $('leadDecision').value=lead.decision||'بررسی‌نشده';
+ $('leadContractStatus').value=lead.contractStatus||'تنظیم‌نشده';
+ $('leadAdminNote').value=lead.adminNote||'';
+ const fields=[['نام و نام خانوادگی',lead.name],['شماره تماس',lead.phone],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
+ $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map((x,i)=>'<div class="admin-detail '+(i===7?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
+ $('leadActionMsg').textContent='';
+ $('leadModal').classList.remove('admin-hidden');
+}
+function closeLead(){$('leadModal').classList.add('admin-hidden');activeLeadId=null;}
+document.addEventListener('click',e=>{
+ const open=e.target.closest('.lead-open');if(open)openLead(open.dataset.leadId);
+ if(e.target.closest('[data-close-lead]'))closeLead();
+ if(e.target.closest('[data-close-contract]'))$('contractPreviewModal').classList.add('admin-hidden');
+});
+$('saveLeadWorkflow').onclick=()=>{
+ const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;
+ lead.decision=$('leadDecision').value;lead.contractStatus=$('leadContractStatus').value;
+ lead.adminNote=$('leadAdminNote').value.trim();lead.updatedAt=new Date().toISOString();
+ lead.history=Array.isArray(lead.history)?lead.history:[];
+ lead.history.push({at:lead.updatedAt,decision:lead.decision,contractStatus:lead.contractStatus,note:lead.adminNote});
+ put(LEADS,leads);render();$('leadActionMsg').textContent='اقدام و وضعیت پرونده در همین مرورگر ذخیره شد.';
+};
+function getTemplate(){
+ return get(CONTRACT_TEMPLATE,{title:'پیش‌نویس توافق‌نامه خرید توکن متری',seller:'',sellerId:'',representative:'',address:'',dispute:'طبق توافق و بررسی حقوقی',terms:$('contractTerms')?.value||''});
+}
+function saveTemplate(){
+ const t={title:$('contractTitle').value.trim(),seller:$('contractSeller').value.trim(),sellerId:$('contractSellerId').value.trim(),representative:$('contractRepresentative').value.trim(),address:$('contractAddress').value.trim(),dispute:$('contractDispute').value.trim(),terms:$('contractTerms').value.trim(),updatedAt:new Date().toISOString()};
+ put(CONTRACT_TEMPLATE,t);$('contractTemplateMsg').textContent='الگوی قراردادی در همین مرورگر ذخیره شد.';
+}
+$('saveContractTemplate').onclick=saveTemplate;
+$('previewContractTemplate').onclick=()=>{saveTemplate();const t=getTemplate();showContract(null,t);};
+function showContract(lead,t){
+ const seller=t.seller||'........................................';
+ const buyer=lead?lead.name:'........................................';
+ const phone=lead?lead.phone:'........................................';
+ const tokens=lead?Number(lead.tokens)||0:0,base=Number(settings.basePrice)||defaults.basePrice,fee=Number(settings.fee)||defaults.fee,down=Number(settings.down)||25;
+ const total=tokens*(base+fee),initial=tokens*(base*down/100+fee);
+ const schedule=Array.isArray(settings.schedule)?settings.schedule:defaults.schedule;
+ const paymentRows='<tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ کل</th></tr><tr><td>پیش‌پرداخت نقدی</td><td>'+esc(settings.due||defaults.due)+'</td><td>—</td><td>'+fmt(initial)+' تومان</td></tr>'+schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+esc(s.date)+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(tokens*base*s.pct/100)+' تومان</td></tr>').join('');
+ const terms=String(t.terms||'').split('\n').map(line=>'<p>'+esc(line)+'</p>').join('');
+ activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||'پیش‌نویس توافق‌نامه خرید توکن متری')+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>۱. مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | شماره تماس: '+esc(phone)+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>۲. موضوع و مشخصات درخواست</h3><p>درخواست خرید '+fmt(tokens)+' توکن، معادل '+fmt(lead?.meters||tokens)+' مترمربع، در پروژه رونیکای دردشت. مشخصات ثبتی، محل دقیق، حقوق قابل انتقال و نحوه تخصیص باید در سند نهایی به‌طور کامل تعیین شود.</p><h3>۳. مبلغ و برنامه پرداخت</h3><p>قیمت پایه هر توکن: '+fmt(base)+' تومان | کارمزد خدمات هر توکن: '+fmt(fee)+' تومان | مبلغ نهایی هر توکن: '+fmt(base+fee)+' تومان.</p><p>مبلغ کل برآوردی این درخواست: '+fmt(total)+' تومان | پیش‌پرداخت نقدی: '+fmt(initial)+' تومان.</p><table>'+paymentRows+'</table><h3>۴. شروط و توضیحات</h3>'+terms+'<h3>۵. حل اختلاف و نشانی ابلاغ</h3><p>مرجع حل اختلاف و شیوه ابلاغ: '+esc(t.dispute||'طبق توافق طرفین و قوانین لازم‌الاجرا')+'</p><p><b>تذکر وضعیت سند:</b> این نسخه پیش‌نویس اولیه برای بررسی و تکمیل است و تا زمان احراز اختیار فروشنده، بررسی مستندات، تکمیل مشخصات حقوقی و امضای نسخه نهایی، به‌تنهایی تعهد قطعی انتقال مالکیت یا رسید پرداخت محسوب نمی‌شود.</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
+ $('contractPreviewBody').innerHTML=activeContractHtml;
+ $('contractPreviewModal').classList.remove('admin-hidden');
+ if(lead){const all=get(CONTRACTS,{});all[lead.id]={html:activeContractHtml,updatedAt:new Date().toISOString(),status:'پیش‌نویس'};put(CONTRACTS,all);lead.contractStatus='پیش‌نویس';lead.contractUpdatedAt=new Date().toISOString();put(LEADS,leads);render();$('leadContractStatus').value='پیش‌نویس';$('leadActionMsg').textContent='پیش‌نویس اختصاصی ایجاد شد و در این مرورگر نگهداری می‌شود.';}
+}
+$('createLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;showContract(lead,getTemplate());};
+$('printLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;showContract(lead,getTemplate());setTimeout(printContract,80);};
+$('printContractPreview').onclick=printContract;
+function printContract(){
+ const w=window.open('','_blank');if(!w){alert('مرورگر بازشدن پنجره چاپ را مسدود کرده است.');return;}
+ w.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پیش‌قرارداد رونیکا</title><style>body{font-family:Tahoma,Arial,sans-serif;color:#222;line-height:2;font-size:12px}h1{text-align:center;font-size:19px}h3{font-size:14px;margin:18px 0 5px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #aaa;padding:7px;text-align:right}.contract-signatures{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:55px;text-align:center}.contract-signatures div{border-top:1px solid #777;padding-top:8px}@page{size:A4;margin:16mm}</style></head><body>'+activeContractHtml+'</body></html>');
+ w.document.close();w.focus();setTimeout(()=>w.print(),350);
+}
+$('prepareLeadSms').onclick=()=>{
+ const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;
+ const text='متقاضی گرامی '+lead.name+'، درخواست پیش‌ثبت‌نام شما برای پروژه رونیکای دردشت بررسی و تأیید اولیه شده است. برای تکمیل فرایند و دریافت اطلاعات ورود، با واحد فروش تماس بگیرید.';
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>$('leadActionMsg').textContent='متن پیامک آماده و کپی شد. ارسال پیامک از این پنل هنوز به سرویس پیامکی متصل نیست.').catch(()=>$('leadActionMsg').textContent=text);}
+ else $('leadActionMsg').textContent=text+' | ارسال واقعی نیازمند اتصال سرویس پیامکی است.';
+};
+
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('saveSettings').onclick=()=>{
  const next={basePrice:Number($('setPrice').value),fee:Number($('setFee').value),down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,schedule:settings.schedule.map((s,i)=>({date:document.querySelector('[data-date="'+i+'"]').value,pct:Number(document.querySelector('[data-pct="'+i+'"]').value)})),updatedAt:new Date().toISOString()};
@@ -229,8 +365,8 @@ $('saveDbConfig').onclick=()=>{
  put(DBPROFILE,profile);$('dbConfigMsg').textContent='مشخصات غیرمحرمانه ذخیره شد. رمز عبور ذخیره نشده و برای استفاده بعدی باید دوباره وارد شود.'; 
 };
 $('clearDbConfig').onclick=()=>{if(confirm('مشخصات اتصال ذخیره‌شده از این مرورگر پاک شود؟')){localStorage.removeItem(DBPROFILE);$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='taavonmelkweb_runik';$('dbUser').value='taavonmelkweb_runik';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='مشخصات اتصال پاک شد.';}};
-$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:2,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),dbProfile:get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'}),exportedAt:new Date().toISOString()},null,2),'application/json');
-$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();put(SETTINGS,d.settings);put(LEADS,d.leads);if(d.dbProfile&&typeof d.dbProfile==='object')put(DBPROFILE,d.dbProfile);render();$('dbMsg').textContent='اطلاعات محلی بازیابی شد؛ رمز دیتابیس در فایل پشتیبان وجود ندارد.';}catch(e){$('dbMsg').textContent='ساختار فایل معتبر نیست.';}};
+$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:3,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),dbProfile:get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'}),contractTemplate:get(CONTRACT_TEMPLATE,{}),contracts:get(CONTRACTS,{}),exportedAt:new Date().toISOString()},null,2),'application/json');
+$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();put(SETTINGS,d.settings);put(LEADS,d.leads);if(d.dbProfile&&typeof d.dbProfile==='object')put(DBPROFILE,d.dbProfile);if(d.contractTemplate)put(CONTRACT_TEMPLATE,d.contractTemplate);if(d.contracts)put(CONTRACTS,d.contracts);render();$('dbMsg').textContent='اطلاعات محلی بازیابی شد؛ رمز دیتابیس در فایل پشتیبان وجود ندارد.';}catch(e){$('dbMsg').textContent='ساختار فایل معتبر نیست.';}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ','نام','تلفن','توکن','متر','درخواست','کانال','توضیحات'],...leads.map(x=>[x.id,x.createdAt,x.name,x.phone,x.tokens,x.meters,x.request,x.channel,x.details])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
 $('clearLeads').onclick=()=>{if(confirm('تمام درخواست‌های ذخیره‌شده در این مرورگر پاک شود؟')){leads=[];put(LEADS,leads);render();}};
 $('changePin').onclick=()=>{const old=localStorage.getItem(PIN)||'',n=$('newPin').value;if($('oldPin').value!==old||n.length<4||n!==$('confirmPin').value){$('pinMsg').textContent='رمز فعلی یا تکرار رمز جدید صحیح نیست.';return;}localStorage.setItem(PIN,n);$('pinMsg').textContent='رمز محلی تغییر کرد.';};
