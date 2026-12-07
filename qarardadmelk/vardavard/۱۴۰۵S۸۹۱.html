@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>قرارداد صلح و واگذاری امتیاز پیش‌فروش — گروه تعاون ملک ایرانیان</title>
+
+<style>
+  @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url('../assets/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');font-weight:800 900;font-display:swap}
+  @font-face{font-family:IranNastaliq;src:url('../assets/fonts/irannastaliq.woff') format('woff');font-weight:400;font-display:swap}
+
+  
+
+/* چیدمان پازلی پیوست؛ عکس‌ها بدون قاب و باکس */
+.attachment-page .page-inner{padding:5mm 7mm 3mm;}
+.attachment-page .page-inner::after{display:none!important;content:none!important;}
+.attachment-page .page-header{margin-bottom:1mm;}
+.attachment-page .attachment-heading{margin:0 0 1mm;padding:1mm 0;font-size:10px;}
+.attachment-page .attachment-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:1mm;flex:1;min-height:0;align-content:stretch;}
+.attachment-page .attachment-item{margin:0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:0!important;background:transparent!important;padding:0!important;}
+.attachment-page .attachment-item img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;}
+.attachment-page .attachment-item figcaption{display:none;}
+.attachment-page[data-page="6"] .attachment-item{grid-column:span 6;grid-row:span 2;}
+.attachment-page[data-page="7"] .attachment-item{grid-column:span 3;grid-row:span 3;}
+@media print{.attachment-page .attachment-grid,.attachment-page .attachment-item{break-inside:avoid;page-break-inside:avoid;}}
+.receipt-certificate{
+    margin-top:10px; padding:8px 10px; border:1.2px solid var(--gold);
+    border-right:4px solid var(--accent); border-radius:6px;
+    background:linear-gradient(180deg,#fffdf8,#fff);
+    font-size:9.5px; line-height:1.55; break-inside:avoid; page-break-inside:avoid;
+  }
+  .receipt-heading{text-align:center;font-size:11px;font-weight:800;color:var(--accent);margin-bottom:4px;}
+  .receipt-certificate p{margin:2px 0;}
+  .receipt-number{direction:ltr;display:inline-block;font-family:monospace;letter-spacing:.2px;font-weight:700;}
+  .receipt-note{font-size:8.5px;color:var(--ink-soft);}
+  .receipt-signatures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:7px;}
+  .receipt-signatures>div{border-top:1px dashed var(--gold);padding-top:4px;display:flex;flex-direction:column;gap:2px;font-size:8.5px;}
+  .receipt-signatures b{color:var(--accent);}
+
+  
+/* لبه تزئینی و گوشه‌های گرد روی خود تصویر، بدون باکس جداگانه */
+.attachment-page .attachment-item img{
+  border:3px double #b08d57!important;
+  border-radius:12px!important;
+  padding:3px!important;
+  background:#fff!important;
+  box-shadow:inset 0 0 0 1px rgba(176,141,87,.28);
+}
+
+
+/* نوار تکرارشونده امضا و اثر انگشت در تمام صفحات نسخه چاپی/PDF */
+.page-endorsement{display:none}
+@media print{
+  .page{position:relative!important}
+  .page-inner{padding-bottom:29mm!important}
+  .page-footer{margin-top:auto!important;margin-bottom:24mm!important}
+  .sig-panel{display:none!important}
+  .page-endorsement{
+    display:grid!important;position:absolute!important;left:7mm!important;right:7mm!important;bottom:3mm!important;
+    height:22mm!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:1mm;padding:1mm 0;background:#fff!important;border-top:1px solid #b08d57;z-index:99;
+    break-inside:avoid;page-break-inside:avoid
+  }
+  .endorsement-person{min-width:0;border:1px solid #d6c29d;border-radius:2px;display:grid;grid-template-columns:17mm minmax(0,1fr) 14mm;align-items:center;gap:1mm;padding:0 1.2mm;font-size:7pt;line-height:1.2;background:#fff}
+  .endorsement-person b{color:#0f4c5c;font-size:7.2pt;white-space:nowrap}
+  .endorsement-sign{border-bottom:1px dotted #555;min-width:0;height:6mm;display:flex;align-items:flex-end;font-size:6.5pt;white-space:nowrap}
+  .endorsement-finger{border:1px dashed #999;border-radius:2px;height:8mm;display:flex;align-items:center;justify-content:center;font-size:5.8pt;color:#555;white-space:nowrap}
+}
+</style>
+
+<style>
+  :root{
+    --ink:#1b2430;
+    --ink-soft:#4a5568;
+    --line:#d8dee9;
+    --gold:#b08d57;
+    --gold-soft:#f3ead9;
+    --bg:#e6ebf2;
+    --paper:#ffffff;
+    --accent:#0f4c5c;
+    --accent-soft:#e7f2f4;
+    --danger:#a33;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Vazirmatn','IRANSans','Tahoma',sans-serif;
+    line-height:1.85;
+    font-size:12.5px;
+  }
+
+  .toolbar{
+    position:fixed; top:12px; left:50%; transform:translateX(-50%);
+    z-index:100; display:flex; gap:10px;
+    padding:10px 16px; background:rgba(27,36,48,.94);
+    border-radius:40px; box-shadow:0 6px 24px rgba(0,0,0,.25);
+    backdrop-filter:blur(8px);
+  }
+  .toolbar button{
+    font-family:inherit; font-size:12.5px; font-weight:700;
+    padding:9px 22px; border-radius:30px; border:1px solid var(--gold);
+    background:var(--gold); color:#1b2430; cursor:pointer; transition:.2s;
+  }
+  .toolbar button:hover{ background:#c9a56c; }
+
+  .page{
+    width:210mm; height:297mm;
+    margin:24px auto; background:var(--paper);
+    box-shadow:0 18px 50px rgba(20,30,45,.18);
+    position:relative; display:flex; flex-direction:column;
+    overflow:hidden;
+    page-break-after:always; break-after:page;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  .page:last-of-type{ page-break-after:auto; break-after:auto; }
+
+  .page::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url('../assets/images/logo.png') center 54% / 105mm auto no-repeat;opacity:.045;}
+  .page-inner{
+    display:flex; flex-direction:column; height:100%;
+    padding:10mm 12mm 6mm; position:relative; z-index:1;
+  }
+
+  /* ==== قاب تزئینی دوتایی برای صفحات داخلی ==== */
+  .page:not(.cover) .page-inner::before {
+    content: "";
+    position: absolute;
+    inset: 5mm;
+    border: 1.5px solid rgba(176,141,87,.55);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow:
+      inset 0 0 0 3px #fff,
+      inset 0 0 0 4px rgba(176,141,87,.18);
+  }
+  .page:not(.cover) .page-inner::after {
+    content: "";
+    position: absolute;
+    inset: 6mm;
+    border: 0.8px solid rgba(176,141,87,.25);
+    border-radius: 7px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ==== هدر و لوگو ==== */
+  .page-header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-bottom:8px; border-bottom:2px double var(--gold);
+    margin-bottom:10px; gap:10px;
+    position:relative; z-index:2;
+  }
+  .page-header .brand{
+    display:flex; align-items:center; gap:8px;
+    font-weight:800; font-size:11.5px; color:var(--accent);
+    white-space:nowrap;
+  }
+   .page-header .brand span,.company-name-cover{font-family:IranNastaliq,Vazirmatn,sans-serif;font-weight:400;}
+  .page-header .brand span{font-size:17px; line-height:1.7;}
+  .company-name-cover{font-size:29px; line-height:1.9; margin-bottom:5px;}
+  .page-header .brand .logo{
+    width:44px; height:44px; max-width:44px; max-height:44px;
+    object-fit:contain; padding:3px; flex:0 0 auto;
+    background:linear-gradient(145deg,#fffdf8,#f4ead7);
+    border:1px solid rgba(176,141,87,.45); border-radius:8px;
+    box-shadow:0 2px 7px rgba(27,36,48,.08);
+  }
+  .page-header .doc-title{
+    font-weight:800; font-size:12.5px; color:var(--ink);
+    text-align:center; flex:1;
+  }
+  .page-header .doc-title small{
+    display:block; font-size:9.5px; color:var(--ink-soft);
+    font-weight:500; margin-top:2px;
+  }
+  .page-header .meta{
+    font-size:10px; color:var(--ink-soft);
+    text-align:left; line-height:1.6; white-space:nowrap;
+  }
+  .page-header .meta b{ color:var(--accent); }
+
+  /* ==== محتوا ==== */
+  .page-content{
+    flex:0 0 auto; overflow:visible;
+    font-size:11.5px; text-align:justify;
+    position:relative; z-index:2;
+    padding: 0 2mm;
+  }
+  .page-content p{ margin:0 0 1px; line-height:1.43; }
+  /* تنظیمات فشرده برای صفحات داخلی و چاپ A4 */
+  .page[data-page="3"] .page-content{font-size:11px;}
+  .page[data-page="3"] .page-content p{line-height:1.43;margin-bottom:1px;}
+  .page[data-page="3"] .page-content h3{font-size:11px;padding:2px 7px;margin:2px 0 1px;}
+  .page[data-page="3"] .page-content ol li{line-height:1.43;margin-bottom:1px;}
+  .page[data-page="4"] .page-content{font-size:11.5px;}
+  .page[data-page="4"] .page-content p{line-height:1.43;margin-bottom:1px;}
+  .page[data-page="4"] .page-content h3{margin:2px 0 1px;padding:3px 7px;}
+  .page:not(.cover) .page-inner{background:linear-gradient(135deg,rgba(243,234,217,.16),transparent 24%,transparent 76%,rgba(231,242,244,.2));}
+  .page:not(.cover) .page-inner::before{border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 4px rgba(176,141,87,.12);}
+  .page-content h3{background:linear-gradient(90deg,rgba(231,242,244,.96),rgba(243,234,217,.26) 72%,transparent);border-right-width:4px;}
+  .page-footer{border-top:1px solid rgba(176,141,87,.35);}
+  .page-content h3{
+    font-size:12px; color:var(--accent); font-weight:800;
+    background:linear-gradient(90deg, var(--accent-soft), transparent);
+    border-right:3px solid var(--accent);
+    border-radius:0 4px 4px 0;
+    padding:4px 8px; margin:4px 0 3px;
+    display:flex; align-items:center; gap:6px;
+    box-shadow: 0 1px 2px rgba(15,76,92,0.06);
+  }
+  .page-content h3 .no{
+    background:var(--accent); color:#fff; font-size:9.5px;
+    padding:1px 8px; border-radius:12px; font-weight:700;
+  }
+  .page-content ol{ margin:1px 0 3px; padding-right:20px; }
+  .page-content ol li{ margin-bottom:1px; line-height:1.55; }
+  .page-content .clause{ font-weight:700; color:var(--accent); }
+  .page-content .fill{
+    border-bottom:1.5px dotted #8c98a8;
+    display:inline-block; min-width:85px;
+  }
+  .page-content .fill.sm{ min-width:50px; }
+  .page-content .fill.lg{ min-width:140px; }
+
+  .note{
+    background:linear-gradient(180deg,#fbf8f2,#fdfcf9);
+    border:1px dashed var(--gold);
+    border-radius:5px; padding:6px 10px; font-size:10.5px;
+    margin:6px 0; text-align:justify;
+  }
+  .note b{ color:#7a5c22; }
+  .warn{
+    background:linear-gradient(180deg,#fdf3f3,#fefafa);
+    border:1px dashed #c96a6a;
+    border-radius:5px; padding:6px 10px; font-size:10.5px;
+    margin:6px 0;
+  }
+  .warn b{ color:var(--danger); }
+  .preamble{
+    background:linear-gradient(180deg,#fbf8f2,#fff);
+    border:1px solid var(--gold-soft);
+    border-right:3px solid var(--gold);
+    border-radius:5px; padding:8px 12px;
+    font-size:10.8px; text-align:justify; margin-bottom:8px;
+    line-height: 1.95;
+  }
+
+  /* ==== باکس امضا پایین هر صفحه ==== */
+  .sig-panel{
+    margin-top:4px; margin-bottom:3mm;
+    border:0; border-radius:0; padding:2px 0;
+    background:transparent;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(176,141,87,.06);
+  }
+  .sig-panel::before{content:none;}
+  .sig-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sig-person{
+    border:1px solid rgba(176,141,87,.48); border-radius:6px;
+    background:rgba(255,255,255,.9); padding:5px 4px;
+    text-align:center; font-size:8.5px; line-height:1.35;
+    min-height:66px; display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+  }
+  .sig-role{
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 0.2px;
+  }
+  .sig-name{
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 8.5px;
+    margin: 1px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sig-id{
+    font-size: 7.5px;
+    color: var(--ink-soft);
+    font-family: monospace;
+    letter-spacing: 0.3px;
+    direction: ltr;
+    display: inline-block;
+  }
+  .sig-line{display:none !important;}
+  .sig-date{
+    font-size: 7px;
+    color: #8b929b;
+  }
+
+  .sig-panel{
+    margin-top:auto; margin-bottom:2px; padding-top:4px;
+    border-top:1px solid rgba(176,141,87,.48);
+    position:relative; z-index:2; flex:0 0 auto;
+  }
+  .sig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+  .sig-person{
+    min-height:112px; padding:10px 5px; border:1px solid rgba(176,141,87,.55);
+    border-radius:5px; background:rgba(255,255,255,.96); text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:9.5px; line-height:1.5; break-inside:avoid; page-break-inside:avoid;
+  }
+  .sig-role{font-size:10px;font-weight:800;color:var(--accent);}
+  .sig-name{font-size:9px;font-weight:700;color:var(--ink);white-space:normal;}
+  .sig-national-id{font-size:8.5px;font-weight:600;color:var(--ink-soft);margin-top:3px;direction:rtl;}
+  .sig-line{display:block!important;font-size:8.5px;color:var(--ink-soft);margin-top:10px;min-height:16px;}
+  @media print { .sig-panel,.sig-grid,.sig-person{break-inside:avoid;page-break-inside:avoid;} }
+
+  /* ==== فوتر صفحه ==== */
+  .page-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--gold-soft);
+    font-size: 8.5px;
+    color: var(--ink-soft);
+    z-index: 2;
+    position: relative;
+  }
+  .page-footer .fw-site{
+    display: flex; align-items: center; gap: 4px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .page-footer .fw-site .dot{
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .page-footer .fw-left{
+    display: flex; align-items: center; gap: 10px;
+  }
+  .page-footer .fw-copy{
+    color: var(--ink-soft);
+    font-size: 8.5px;
+    border: 1px dashed #c8d0db;
+    border-radius: 10px;
+    padding: 1px 8px;
+  }
+  .page-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .page-badge b{ font-size: 10px; }
+
+  /* ==== جلد ==== */
+  .page.cover .page-inner{ padding:0; }
+  .cover-frame{
+    flex:1; margin:8mm; border:2px solid var(--gold);
+    border-radius:10px; padding:12mm 12mm 8mm;
+    position:relative; display:flex; flex-direction:column;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(176,141,87,.09),transparent 42%),
+      linear-gradient(180deg,#fffdf8 0%,#fff 40%,#fdfaf3 100%);
+  }
+  .cover-frame::before{
+    content:""; position:absolute; inset:6px;
+    border:1px solid rgba(176,141,87,.4);
+    border-radius:7px; pointer-events:none;
+  }
+  .cover-frame::after{
+    content:""; position:absolute; inset:12px;
+    border:1px solid rgba(176,141,87,.12);
+    border-radius:5px; pointer-events:none;
+  }
+  .cover-top,.cover-meta,.cover-parties,.cover-subject,.cover-stamp-area,.cover-footer-note{
+    position:relative; z-index:1;
+  }
+  .cover-top{ text-align:center; margin-bottom:6mm; }
+  .cover-logo{
+    display:block; width:118px; height:96px; max-width:42%; object-fit:contain;
+    padding:0; margin:0 auto 8px; background:transparent;
+    border:0; border-radius:0; box-shadow:none;
+  }
+  .company-name-cover {
+    font-family:IranNastaliq,Vazirmatn,sans-serif; font-size:29px; line-height:1.9; font-weight:400; color:var(--accent);
+    letter-spacing: 0; margin-bottom: 12px;
+    text-shadow:0 1px 0 #fff;
+  }
+  .cover-seal{
+    width:60px; height:60px; margin:0 auto 8px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #d9b878, #a57b3e 70%);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:22px; font-weight:900;
+    box-shadow:0 0 0 4px #fff, 0 0 0 6px var(--gold-soft), 0 8px 18px rgba(176,141,87,.35);
+  }
+  .cover-label{
+    font-size:10px; letter-spacing:3px; color:var(--gold);
+    font-weight:700; margin-bottom:4px;
+  }
+  .cover-title{
+    font-size:22px; font-weight:900; color:var(--accent);
+    line-height:1.45; margin:4px 0 6px;
+  }
+  .cover-sub{ font-size:12px; color:var(--ink-soft); font-weight:500; }
+  .cover-divider{
+    height:2px; width:80px; margin:10px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .cover-meta{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px 24px;
+    margin:5mm 0; padding:8px 16px;
+    background:rgba(243,234,217,.4);
+    border:1px solid var(--gold-soft); border-radius:6px;
+    font-size:11px;
+  }
+  .cover-meta .item{ display:flex; justify-content:space-between; gap:6px; }
+  .cover-meta .item span:first-child{ color:var(--ink-soft); }
+  .cover-meta .item span:last-child{ font-weight:700; color:var(--accent); }
+
+  .cover-parties{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin:3mm 0;
+  }
+  .cover-party{
+    border:1px solid var(--line); border-radius:6px; padding:8px 12px;
+    background:#fff;
+  }
+  .cover-party .role{
+    font-size:10.5px; font-weight:700; padding-bottom:4px;
+    border-bottom:1px dashed var(--line); margin-bottom:4px;
+  }
+  .cover-party.seller .role{ color:#0f4c5c; }
+  .cover-party.buyer  .role{ color:#7a5c22; }
+  .cover-party .row{ font-size:10.5px; margin-bottom:2px; }
+  .cover-party .row b{ color:var(--ink); }
+
+  .cover-subject{
+    background: linear-gradient(180deg, #fdfaf3, #fff);
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 10.5px;
+    margin: 3mm 0;
+  }
+  .cover-subject b{ color: var(--accent); }
+
+  /* باکس خالی مهر و استعلام */
+  .cover-stamp-area {
+    margin-top: auto;
+    padding-top: 6mm;
+    display: flex;
+    justify-content: center;
+    gap: 8mm;
+  }
+  .stamp-box {
+    width: 55mm;
+    height: 24mm;
+    border: 1.5px dashed var(--gold);
+    border-radius: 6px;
+    background: rgba(243, 234, 217, 0.15);
+  }
+  .cover-footer-note {
+    text-align: center;
+    font-size: 9px;
+    color: var(--ink-soft);
+    padding-top: 4mm;
+    border-top: 1px dashed var(--gold-soft);
+    margin-top: 4mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-footer-note .site {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .cover-footer-note .copy-num {
+    border: 1px dashed #c8d0db;
+    border-radius: 10px;
+    padding: 1px 10px;
+    font-size: 9px;
+  }
+
+  .receipt-certificate{
+    margin-top:10px; padding:8px 10px; border:1.2px solid var(--gold);
+    border-right:4px solid var(--accent); border-radius:6px;
+    background:linear-gradient(180deg,#fffdf8,#fff);
+    font-size:9.5px; line-height:1.55; break-inside:avoid; page-break-inside:avoid;
+  }
+  .receipt-heading{text-align:center;font-size:11px;font-weight:800;color:var(--accent);margin-bottom:4px;}
+  .receipt-certificate p{margin:2px 0;}
+  .receipt-number{direction:ltr;display:inline-block;font-family:monospace;letter-spacing:.2px;font-weight:700;}
+  .receipt-note{font-size:8.5px;color:var(--ink-soft);}
+  .receipt-signatures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:7px;}
+  .receipt-signatures>div{border-top:1px dashed var(--gold);padding-top:4px;display:flex;flex-direction:column;gap:2px;font-size:8.5px;}
+  .receipt-signatures b{color:var(--accent);}
+
+  /* ==== صفحه امضای نهایی ==== */
+  .final-sig-title{
+    text-align:center; margin-top:2px; margin-bottom:6px;
+    padding-bottom:6px; border-bottom:2px solid var(--gold-soft);
+    font-size:13px; font-weight:800; color:var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .final-sig{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  }
+  .final-sig .box{
+    border:1.5px solid var(--line); border-radius:8px;
+    padding:10px 14px 55px; position:relative;
+    background:#fdfdfe; min-height:120px;
+  }
+  .final-sig .box.seller{ border-color:#0f4c5c; background:linear-gradient(180deg,#f9fdfe,#fff); }
+  .final-sig .box.buyer{ border-color:#b08d57; background:linear-gradient(180deg,#fffcf5,#fff); }
+  .final-sig .box .role{
+    font-size:11.5px; font-weight:800;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:5px; margin-bottom:6px;
+  }
+  .final-sig .box.seller .role{ color:#0f4c5c; }
+  .final-sig .box.buyer .role{ color:#7a5c22; }
+  .final-sig .box p{
+    margin:0 0 4px; font-size:10.5px; color:var(--ink-soft);
+  }
+  .final-sig .box p b{ color:var(--ink); }
+  .final-sig .box .stamp{
+    position:absolute; left:12px; bottom:10px;
+    width:58px; height:58px;
+    border:1.5px dashed #c8d0db; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:8px; color:#aab3c0; text-align:center; line-height:1.3;
+    background: #fff;
+  }
+  .witnesses-final{
+    margin-top:12px; display:grid;
+    grid-template-columns:1fr 1fr; gap:12px;
+  }
+  .witnesses-final .box{
+    border:1px solid var(--line); border-radius:8px;
+    padding:9px 14px 45px; background:#fdfdfe; min-height:85px;
+    position: relative;
+  }
+  .witnesses-final .role{
+    font-size:11px; font-weight:700; color:var(--ink-soft);
+    border-bottom:1px dashed var(--line);
+    padding-bottom:4px; margin-bottom:5px;
+  }
+  .witnesses-final p{
+    margin:0 0 3px; font-size:10px; color:var(--ink-soft);
+  }
+
+
+  /* پیوست‌های تصویری: قاب ظریف و چیدمان فشرده */
+  .attachment-page .page-inner{padding:7mm 9mm 5mm;}
+  .attachment-page .page-header{margin-bottom:3mm;}
+  .attachment-title{margin:1mm 0 2mm;padding:5px 9px;text-align:center;color:var(--accent);font-size:13px;font-weight:800;border:1px solid rgba(176,141,87,.55);border-right:4px solid var(--accent);border-radius:4px;background:linear-gradient(90deg,#fffdf8,#e7f2f4);}
+  .attachment-subtitle{text-align:center;color:var(--ink-soft);font-size:8.5px;margin:0 0 3mm;}
+  .attachment-photo{position:relative;border:1px solid #b08d57;border-radius:7px;background:linear-gradient(145deg,#fffdf8,#fff 55%,#f3eee3);padding:4px;box-shadow:0 2px 0 rgba(176,141,87,.20),0 3px 10px rgba(27,36,48,.08);break-inside:avoid;page-break-inside:avoid;min-width:0;min-height:0;overflow:hidden;}
+  .attachment-photo:before{content:"";position:absolute;inset:3px;border:1px solid rgba(176,141,87,.24);border-radius:4px;pointer-events:none;}
+  .attachment-photo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:4px;min-height:0;}
+  .attachment-caption{position:relative;z-index:1;font-size:8px;font-weight:700;color:var(--accent);text-align:center;padding:4px 2px 1px;}
+  .cheque-frame{width:100%;height:205mm;padding:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fffdf8,#fff 55%,#f7f3ea);}
+  .cheque-frame img{max-height:100%;max-width:100%;object-fit:contain;}
+  .building-grid-three{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:4mm;flex:1;min-height:0;}
+  .building-grid-three .attachment-photo{display:flex;flex-direction:column;}
+  .building-grid-three .attachment-photo img{flex:1;}
+  .building-grid-two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;height:190mm;align-content:center;}
+  .building-grid-two .attachment-photo{height:125mm;display:flex;flex-direction:column;}
+  .building-grid-two .attachment-photo img{flex:1;}
+  .municipal-stack{display:grid;grid-template-rows:1fr 1fr;gap:4mm;flex:1;min-height:0;}
+  .municipal-stack .attachment-photo{display:flex;flex-direction:column;min-height:0;padding:4px;}
+  .municipal-stack .attachment-photo img{flex:1;}
+  .attachment-page .page-footer{margin-top:3mm;padding-top:3px;}
+  @media print{.attachment-page .page-inner{height:100%;}.attachment-photo,.attachment-title,.municipal-stack{break-inside:avoid;page-break-inside:avoid;}}
+
+
+  /* ==== چاپ دقیق A4 ==== */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    html, body {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      font-size: 11px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body { display: block !important; }
+    .toolbar { display: none !important; }
+    .page {
+      display: flex !important;
+      position: relative !important;
+      width: 210mm !important;
+      min-width: 210mm !important;
+      max-width: 210mm !important;
+      height: 297mm !important;
+      min-height: 297mm !important;
+      max-height: 297mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-after: page !important;
+      page-break-after: always !important;
+    }
+    .page:last-of-type {
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
+    .page-inner {
+      width: 210mm !important;
+      height: 297mm !important;
+      min-height: 297mm !important;
+      max-height: 297mm !important;
+      margin: 0 !important;
+      padding: 10mm 12mm 6mm !important;
+      flex: 0 0 297mm !important;
+      overflow: visible !important;
+    }
+    .page-content {
+      min-height: 0 !important;
+      overflow: visible !important;
+      flex: 0 0 auto !important;
+    }
+    .page-footer { margin-top: 3px !important; }
+    .page-content p, .page-content li { orphans: 2; widows: 2; }
+    .page-content h3 { break-after: avoid; page-break-after: avoid; }
+    .page-header, .page-footer, .final-sig, .witnesses-final, .final-official-area {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .page::before { opacity: .035; background-size: 95mm auto; }
+    /* جلد در چاپ هم همان چیدمان دو ستونه نمایشگر را حفظ کند */
+    .page.cover .cover-meta { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; }
+    .page.cover .cover-parties { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; }
+    .page.cover .cover-party { min-width:0; }
+    .page.cover .cover-meta .item { min-width:0; }
+    .page:not(.cover) .page-inner::before { inset: 4mm; }
+    .page:not(.cover) .page-inner::after { inset: 5mm; }
+  }
+
+  @media (max-width:820px){
+    .page{ width:96vw; height:auto; min-height:calc(96vw * 1.414); }
+    .cover-meta{ grid-template-columns:1fr; }
+    .cover-parties{ grid-template-columns:1fr; }
+    .sig-grid{ grid-template-columns:1fr 1fr; gap:8px; }
+    .official-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨️ چاپ دفترچه (A۴)</button>
+</div>
+
+<!-- ═══════════ صفحه ۱ — جلد ═══════════ -->
+<div class="page cover" data-page="1">
+  <div class="page-inner">
+    <div class="cover-frame">
+      <div class="cover-top">
+        <img src="../assets/images/logo.png" alt="Logo" class="cover-logo">
+        <div class="company-name-cover">گروه تعاون ملک ایرانیان</div>
+        <div class="cover-label">سند صلح و واگذاری — دفترچه قرارداد</div>
+        <h1 class="cover-title">قرارداد صلح حقوق و<br>واگذاری امتیاز پیش‌فروش</h1>
+        <div class="cover-divider"></div>
+        <div class="cover-sub">
+          پروژه مسکونی اساتید وردآورد<br>
+          تعاونی مسکن شماره ۲ کارکنان نهاد نمایندگی مقام معظم رهبری در دانشگاه‌ها
+        </div>
+      </div>
+
+      <div class="cover-meta">
+        <div class="item"><span>شماره سند:</span><span>۱۴۰۵S۸۹۱</span></div>
+        <div class="item"><span>شناسه یکتای استعلام:</span><span>VDV-۱۴۰۵-۷K۴M-۹۲QX</span></div>
+        <div class="item"><span>تاریخ تنظیم:</span><span>۱۴۰۵/۰۷/۲۹</span></div>
+        <div class="item"><span>تعداد صفحات:</span><span>۷ صفحه (۵ صفحه قرارداد + ۲ صفحه پیوست)</span></div>
+        <div class="item"><span>شماره نسخه:</span><span>......... از ۳</span></div>
+      </div>
+
+      <div class="cover-parties">
+        <div class="cover-party seller">
+          <div class="role">مصالح</div>
+          <div class="row">نام: <b>مهدی بازیار</b></div>
+          <div class="row">کد ملی: <b>۴۵۴۰۰۰۹۳۴۶</b></div>
+        </div>
+        <div class="cover-party buyer">
+          <div class="role">متصالح</div>
+          <div class="row">نام: <b>سید محمدرضا معافی مدنی</b></div>
+          <div class="row">کد ملی: <b>۰۳۷۰۰۸۹۹۰۱</b></div>
+        </div>
+      </div>
+
+      <div class="cover-subject">
+        موضوع: واگذاری <b>شش‌دانگ</b> امتیاز یک واحد مسکونی در پروژه اساتید وردآورد
+      </div>
+
+      <!-- جای خالی مهر -->
+      <div class="cover-stamp-area">
+        <div class="stamp-box"></div>
+        <div class="stamp-box"></div>
+      </div>
+
+      <div class="cover-footer-note">
+        <span class="site">گروه تعاون ملک ایرانیان — taavonmelk.ir</span>
+        <span class="copy-num">نسخه ......... از ۳</span>
+      </div>
+    </div>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+<!-- ═══════════ صفحه ۲ — مقدمه + مواد ۱ تا ۴ ═══════════ -->
+<div class="page" data-page="2">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <span>گروه تعاون ملک ایرانیان</span>
+      </div>
+      <div class="doc-title">
+        قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش
+        <small>شماره سند: ۱۴۰۵S۸۹۱ · شناسه یکتا: VDV-۱۴۰۵-۷K۴M-۹۲QX</small>
+      </div>
+      <div class="meta">تاریخ: ۱۴۰۵/۰۷/۲۹</div>
+    </header>
+
+    <div class="page-content">
+      <div class="preamble">
+        نظر به اینکه <b>آقای مهدی بازیار فرزند شیخ علی به شماره ملی ۴۵۴۰۰۰۹۳۴۶</b> (که از این پس
+        <b>«مصالح»</b> یا <b>«مصالح»</b> نامیده می‌شود) مالک و ذی‌حق امتیاز شش‌دانگ یک واحد
+        مسکونی در پروژه اساتید وردآورد می‌باشد، و نظر به اینکه
+        <b>آقای سید محمدرضا معافی مدنی فرزند سید محمد تقی به شماره ملی ۰۳۷۰۰۸۹۹۰۱</b>
+        (که از این پس <b>«متصالح»</b> یا <b>«متصالح»</b> نامیده می‌شود) متقاضی تحصیل این
+        امتیاز است، طرفین با علم و آگاهی کامل و با رعایت <b>ماده ۱۰ قانون مدنی</b>،
+        <b>قانون پیش‌فروش ساختمان مصوب ۱۳۸۹ (اصلاحی ۱۴۰۱)</b> و <b>آیین‌نامه اجرایی آن</b>،
+        این قرارداد صلح را با شرایط و مواعد ذیل منعقد و امضا می‌نمایند.
+      </div>
+
+      <h3><span class="no">ماده ۱</span> طرفین قرارداد</h3>
+      <p>
+        <span class="clause">۱-۱. مصالح:</span> آقای مهدی بازیار فرزند شیخ علی،
+        شماره ملی <b>۴۵۴۰۰۰۹۳۴۶</b>، تاریخ تولد ۱۳۶۸/۰۶/۰۲،
+        نشانی: تهران، میدان انقلاب، خیابان کارگر جنوبی، خیابان آذربایجان، کوچه امانی،
+        پلاک ۲، واحد ۴، طبقه ۴ شمالی، کد پستی: ۱۳۱۸۸۹۶۱۶۹،
+        تلفن همراه: <b>۰۹۱۲۴۷۸۸۴۶۴</b>.
+      </p>
+      <p>
+        <span class="clause">۱-۲. متصالح:</span> آقای سید محمدرضا معافی مدنی فرزند
+        سید محمد تقی، شماره ملی <b>۰۳۷۰۰۸۹۹۰۱</b>،
+        نشانی: استان قم، ۴۵ متری عمار یاسر، کوچه یک، پلاک ۴۵،
+        تلفن همراه: <b>۰۹۳۸۱۴۴۸۷۷۱</b>.
+      </p>
+      <p>
+        <span class="clause">۱-۳. شهود:</span>
+        شاهد اول: <b>آقای نوذر ارشدی</b> به شماره ملی <b>۲۴۹۱۶۸۰۸۲۳</b>، تلفن: ۰۹۳۹۴۳۸۴۲۴۱؛
+        شاهد دوم: <b>خانم سارا یعقوبی پور فرد</b> به شماره ملی <b>۴۱۲۰۱۵۱۷۲۷</b>، تلفن: ۰۹۰۱۴۸۰۳۳۱۵.
+      </p>
+
+      <h3><span class="no">ماده ۲</span> موضوع صلح (مورد معامله)</h3>
+      <p>
+        <span class="clause">۲-۱.</span> موضوع این قرارداد عبارت است از <b>صلح و واگذاری
+        کلیه حقوق، امتیازات، منافع و تعهدات قابل انتقال</b> متعلق به مصالح، ناشی از
+        پیش‌فروش/پیش‌خرید <b>شش‌دانگ واحد مسکونی</b> در پروژه مسکونی <b>اساتید وردآورد</b>
+        با مشخصات ذیل:
+      </p>
+      <ol>
+        <li><b>تعاونی مرجع:</b> تعاونی مسکن شماره ۲ کارکنان نهاد نمایندگی مقام معظم رهبری در دانشگاه‌ها به شماره ثبت ۵۸۹۸۵۵.</li>
+        <li><b>نشانی پروژه:</b> شهر تهران، منطقه ۲۱، محله ورداورد، بلوار اصلی، نبش بزرگراه تهران-کرج.</li>
+        <li><b>پلاک ثبتی:</b> اصلی ۱۲۲۹۵، فرعی ۲، قطعه ۱۴۹۳۸۸۹۹۱۳.</li>
+        <li><b>مشخصات پروانه شهرداری:</b> شماره پرونده ۲۱۰۰۷۳۷۳۴، شماره پروانه ۲۱۰۰۱۴۶۱۱، تاریخ صدور ۱۴۰۵/۰۲/۳۰.</li>
+        <li><b>وضعیت فعلی پروژه:</b> در حال تکمیل کارگاه و بتن‌ریزی پی ساختمان.</li>
+      </ol>
+      <p>
+        <span class="clause">۲-۲.</span> تاریخ عقد این قرارداد <b>۱۴۰۵/۰۷/۲۹</b> می‌باشد.
+        کلیه حقوق و تعهدات مصالح نسبت به واحد مذکور از تاریخ این قرارداد به متصالح منتقل می‌گردد.
+      </p>
+      <p>
+        <span class="clause">۲-۳.</span> طرفین اعلام و اقرار می‌نمایند که تا تاریخ تنظیم این قرارداد،
+        بابت پروژه و واحد موضوع صلح، هیچ‌گونه بدهی یا تعهد مالی معوقی وجود ندارد. همچنین با توجه به
+        ترتیبات تهاتر میان تعاونی و پیمانکار سازنده، در زمان تنظیم قرارداد هزینه اضافی دیگری برای
+        این واحد اعلام یا مطالبه نشده است. با این حال، چنانچه پس از تاریخ این قرارداد، به هر علت،
+        تعاونی مطالبات مالی جدیدی مرتبط با پروژه یا واحد موضوع صلح اعلام نماید، پرداخت آن بر عهده
+        متصالح خواهد بود.
+      </p>
+    
+      <h3><span class="no">ماده ۳</span> وجه‌الصلح (بهای معامله)</h3>
+      <p>
+        <span class="clause">۳-۱.</span> بهای کل صلح موضوع این قرارداد، مبلغ
+        <b>۷۲,۰۰۰,۰۰۰,۰۰۰ ریال</b> معادل <b>هفت میلیارد و دویست میلیون تومان</b> وجه رایج
+        است که مطابق اقرار مصالح، دریافت و پرداخت شده است.
+      </p>
+      <p>
+        <span class="clause">۳-۲.</span> طرفین اقرار می‌نمایند که وجه‌الصلح به قیمت روز
+        و با رضایت کامل تعیین شده و <b>کلیه خیارات</b>، علی‌الخصوص <b>خیار غبن فاحش</b>،
+        از مصالح ساقط گردیده و وی حق هیچ‌گونه ادعا یا اعتراضی نسبت به آن را نخواهد داشت.
+      </p>
+      <div class="note">
+        <b>تبصره:</b> مبلغ وجه‌الصلح در صورت اختلاف بین عدد و حروف، <b>عدد حروفی</b>
+        (هفت میلیارد و دویست میلیون تومان) ملاک عمل خواهد بود.
+      </div>
+
+
+    </div>
+
+    <!-- پنل امضا -->
+    <div class="sig-panel" aria-label="محل امضا و تأیید طرفین و شهود">
+      <div class="sig-grid">
+        <div class="sig-person"><div class="sig-role">مصالح</div><div class="sig-name">مهدی بازیار</div><div class="sig-national-id">کد ملی: ۴۵۴۰۰۰۹۳۴۶</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">متصالح</div><div class="sig-name">سید محمدرضا معافی مدنی</div><div class="sig-national-id">کد ملی: ۰۳۷۰۰۸۹۹۰۱</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد اول</div><div class="sig-name">نوذر ارشدی</div><div class="sig-national-id">کد ملی: ۲۴۹۱۶۸۰۸۲۳</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد دوم</div><div class="sig-name">سارا یعقوبی پور فرد</div><div class="sig-national-id">کد ملی: ۴۱۲۰۱۵۱۷۲۷</div><div class="sig-line">امضا: ........................</div></div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span class="fw-site"><span class="dot"></span> taavonmelk.ir</span>
+      <span class="fw-left">
+        <span class="fw-copy">نسخه ......... از ۳</span>
+        <span class="page-badge"><b>۲</b> از <b>۷</b></span>
+      </span>
+    </footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+<!-- ═══════════ صفحه ۳ — مواد ۴ تا ۷ ═══════════ -->
+<div class="page" data-page="3">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <span>گروه تعاون ملک ایرانیان</span>
+      </div>
+      <div class="doc-title">
+        قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش
+        <small>شماره سند: ۱۴۰۵S۸۹۱ · شناسه یکتا: VDV-۱۴۰۵-۷K۴M-۹۲QX</small>
+      </div>
+      <div class="meta">تاریخ: ۱۴۰۵/۰۷/۲۹</div>
+    </header>
+
+    <div class="page-content">
+      <h3><span class="no">ماده ۴</span> طریقه انتقال و پرداخت</h3>
+      <p>
+        <span class="clause">۴-۱.</span> با توافق و اعتماد متقابل طرفین مقرر گردید عین مبلغ ثمن معامله، طی یک فقره
+        <b>چک صیادی</b> با مشخصات زیر در وجه مصالح، <b>مهدی بازیار</b>، صادر و تحویل گردد:
+        <br><b>شماره سریال چک:</b> <b style="direction:ltr;display:inline-block;font-family:monospace;letter-spacing:0.3px;">۷۲۳۱۰۳۰۱۹۵۱۶۴۸۵۸</b>
+        <br><b>در وجه:</b> مهدی بازیار
+        <br><b>تاریخ سررسید:</b> یکشنبه، سوم آبان‌ماه یک‌هزار و چهارصد و پنج (<b>۰۳/۰۸/۱۴۰۵</b>).
+        <br>در صورت نیاز به تغییر تاریخ سررسید یا انجام اقدام در تاریخی دیگر، موضوع با توافق طرفین امکان‌پذیر خواهد بود.
+      </p>
+      <p>
+        <span class="clause">۴-۲.</span> تحویل چک به‌تنهایی به‌منزله وصول وجه‌الصلح نیست و تعهد پرداخت پس از وصول و پاس‌شدن چک ایفا‌شده محسوب می‌گردد؛ پس از آن، مصالح نسبت به وجه‌الصلح دریافتی مطالبه‌ای نخواهد داشت.
+      </p>
+
+
+      <h3><span class="no">ماده ۵</span> شرایط قرارداد صلح</h3>
+      <p>
+        <span class="clause">۵-۱.</span> مصالح به موجب این صلح‌نامه، کلیه حقوق ناشی از
+        مالکیت خود را به متصالح صلح نموده و هیچ‌گونه ادعایی در این خصوص نخواهد داشت.
+      </p>
+      <p>
+        <span class="clause">۵-۲.</span> چنانچه در این قرارداد امکانات وام و خدمات مالی
+        حمایتی و کمکی به منظور تأمین مسکن متصالح از طرف تعاونی مربوطه در نظر گرفته شود،
+        این حق برای متصالح محفوظ بوده و در صورت توافق جداگانه امکان انتقال به متصالح را دارد.
+      </p>
+      <p>
+        <span class="clause">۵-۳.</span> کلیه حقوق و امتیازات قابل انتقال ناشی از قرارداد مربوط به واحد موضوع صلح
+        به متصالح واگذار می‌گردد. از این پس، مصالح تنها نماینده پیگیری و انجام
+        امورات اداری از طرف متصالح می‌باشد تا زمانی که دفتر فروش و نقل و انتقال رسمی از
+        طرف تعاونی ایجاد و به نام متصالح زده شود.
+      </p>
+    
+      <p>
+        <span class="clause">۵-۴.</span> مصالح متعهد است در اولین فرصت ممکن از تاریخ
+        قطعیت خرید این صلح‌نامه، اقدام به <b>اعطای مالکیت رسمی و وکالت بلاعزل</b> به
+        متصالح با اختیارات تام برای نقل و انتقال امتیاز مورد معامله نماید. این اختیارات
+        شامل انجام هرگونه عمل حقوقی و بانکی و هر نوع معامله تحت هر عنوان نسبت به مورد
+        صلح‌نامه و اموال آن، به نام هر شخصی (حتی خود مصالح) و به هر مبلغ می‌باشد.
+      </p>
+      <p>
+        <span class="clause">۵-۵.</span> مصالح اعلام و اقرار می‌نماید که <b>جزو اشخاص
+        ممنوع‌المعامله نمی‌باشد</b> و در صورتی که خلاف آن هویدا شود، به صورت
+        <b>تضامنی</b> مسئولیت جبران خسارت را بر عهده خواهد داشت.
+      </p>
+      <p>
+        <span class="clause">۵-۶.</span> مصالح متعهد است در صورت نیاز و درخواست متصالح،
+        حداکثر در مدت <b>۲ روز کاری</b> از زمانی که متصالح اعلام نماید، تمامی همکاری
+        لازم به منظور واگذاری مفاد صلح‌نامه به اشخاص دیگری که متصالح اعلام می‌دارد،
+        اقدام نماید.
+      </p>
+      <p>
+        <span class="clause">۵-۷.</span> مصالح متعهد می‌گردد چنانچه قبل از انتقال مالکیت
+        تمام و کمال مفاد صلح‌نامه به متصالح <b>فوت</b> کند، اختیار قرارداد به متصالح
+        واگذار گردد و <b>ورثه مصالح حق هیچ‌گونه اعتراضی را ندارند</b>.
+      </p>
+      <p>
+        <span class="clause">۵-۸.</span> مصالح متعهد می‌گردد چنانچه متصالح قبل از انتقال
+        مالکیت تمام و کمال مفاد صلح‌نامه (به انضمام هر نفع انتفاعی مادی و معنوی) <b>فوت</b>
+        کند، اختیار هرگونه عمل حقوقی و بانکی و هر نوع معامله تحت هر عنوان نسبت به مورد
+        صلح‌نامه، به <b>همسر متصالح متوفی</b> و در صورت عدم وجود همسر یا فوت ایشان به
+        <b>ورثه</b> منتقل گردیده و در قبال آن هیچ ادعا و اعتراضی نداشته باشد.
+      </p>
+      <p>
+        <span class="clause">۵-۹.</span> مصالح متعهد می‌گردد در صورتی که تعاونی مسکن
+        شماره ۲ نهاد نمایندگی مقام معظم رهبری در دانشگاه‌ها به هر دلیلی از انجام تعهدات
+        خود تخطی کند و نیاز به طرح دعوا از جانب مصالح باشد، <b>متصالح وکیل تام‌الاختیار
+        جهت طرح دعوا</b> را از جانب مصالح دارا می‌باشد.
+      </p>
+
+      <h3><span class="no">ماده ۶</span> تضامین و وجه التزام</h3>
+      <p>
+        <span class="clause">۶-۱.</span> در صورت <b>نقض تعهدات اساسی</b> هر یک از طرفین
+        (از جمله کشف معامله معارض توسط مصالح یا عدم پرداخت وجه‌الصلح توسط متصالح)،
+        طرف ناقض متعهد به پرداخت <b>معادل ۲۰٪ (بیست درصد) از کل وجه‌الصلح</b> به‌عنوان
+        <b>وجه التزام</b> به طرف غیرناقض خواهد بود، علاوه بر استرداد وجوه دریافتی و
+        جبران خسارات مازاد.
+      </p>
+      <p>
+        <span class="clause">۶-۲.</span> در صورت <b>فوت مصالح</b> پیش از تنظیم سند رسمی،
+        کلیه تعهدات و حقوق ناشی از این قرارداد به وراث قانونی وی منتقل شده و وراث مکلف
+        به ایفای تعهدات متوفی می‌باشند و حق اعتراض یا ادعا نسبت به مفاد این قرارداد را
+        نخواهند داشت.
+      </p>
+        <h3><span class="no">ماده ۷</span> حل اختلاف</h3>
+      <p>
+        <span class="clause">۷-۱.</span> هرگاه در اجرا، تعبیر یا تفسیر هر یک از مواد این
+        قرارداد صلح اختلافی حادث گردد، مصالح و متصالح مکلف هستند بدواً موضوع را از طریق
+        <b>مذاکرات مسالمت‌آمیز</b> حل و فصل نمایند.
+      </p>
+      <p>
+        <span class="clause">۷-۲.</span> در صورتی که مذاکرات ظرف مدت <b>یک هفته کاری</b>
+        از تاریخ حدوث اختلاف منتج به حل اختلاف نگردید، یا طرف دیگر حداکثر ظرف مدت
+        <b>۵ روز</b> از تاریخ دعوت، حاضر به مذاکره نگردد، موضوع به <b>مراجع قضایی صالح</b>
+        (دادگاه عمومی حقوقی محل وقوع ملک یا محل اقامت خوانده) ارجاع و مطرح می‌گردد.
+      </p>
+    </div>
+    <div class="sig-panel" aria-label="محل امضا و تأیید طرفین و شهود">
+      <div class="sig-grid">
+        <div class="sig-person"><div class="sig-role">مصالح</div><div class="sig-name">مهدی بازیار</div><div class="sig-national-id">کد ملی: ۴۵۴۰۰۰۹۳۴۶</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">متصالح</div><div class="sig-name">سید محمدرضا معافی مدنی</div><div class="sig-national-id">کد ملی: ۰۳۷۰۰۸۹۹۰۱</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد اول</div><div class="sig-name">نوذر ارشدی</div><div class="sig-national-id">کد ملی: ۲۴۹۱۶۸۰۸۲۳</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد دوم</div><div class="sig-name">سارا یعقوبی پور فرد</div><div class="sig-national-id">کد ملی: ۴۱۲۰۱۵۱۷۲۷</div><div class="sig-line">امضا: ........................</div></div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span class="fw-site"><span class="dot"></span> taavonmelk.ir</span>
+      <span class="fw-left">
+        <span class="fw-copy">نسخه ......... از ۳</span>
+        <span class="page-badge"><b>۳</b> از <b>۷</b></span>
+      </span>
+    </footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+<!-- ═══════════ صفحه ۴ — مواد ۸ و ۹ ═══════════ -->
+<div class="page" data-page="4">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <span>گروه تعاون ملک ایرانیان</span>
+      </div>
+      <div class="doc-title">
+        قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش
+        <small>شماره سند: ۱۴۰۵S۸۹۱ · شناسه یکتا: VDV-۱۴۰۵-۷K۴M-۹۲QX</small>
+      </div>
+      <div class="meta">تاریخ: ۱۴۰۵/۰۷/۲۹</div>
+    </header>
+
+    <div class="page-content">
+      <h3><span class="no">ماده ۸</span> فورس ماژور (حوادث قهریه)</h3>
+      <p>
+        <span class="clause">۸-۱.</span> هیچ‌یک از طرفین در قبال <b>عدم اجرا یا تأخیر
+        در اجرای تعهدات</b> ناشی از <b>حوادث قهریه</b> (مانند جنگ، زلزله، سیل، آتش‌سوزی،
+        اعتصاب سراسری، انقلاب، تصمیمات حاکمیتی غیرقابل پیش‌بینی و امثال آن) که خارج از
+        کنترل متعارف طرف بوده و مانع اجرای تعهد گردد، مسئولیتی نخواهد داشت.
+      </p>
+      <p>
+        <span class="clause">۸-۲.</span> طرفی که با حادثه قهریه مواجه شده، مکلف است
+        <b>ظرف ۱۰ روز</b> از تاریخ وقوع، مراتب را <b>کتباً</b> به طرف دیگر اطلاع دهد.
+        در صورت تداوم حادثه قهریه بیش از <b>۳ ماه</b>، طرفین مکلف به مذاکره برای تعدیل
+        یا خاتمه قرارداد خواهند بود.
+      </p>
+
+      <h3><span class="no">ماده ۹</span> نسخ قرارداد و اعتبار آن</h3>
+      <p>
+        <span class="clause">۹-۱.</span> این قرارداد صلح مطابق مقررات و قوانین کشور
+        جمهوری اسلامی ایران در <b>۹ ماده و ۳ تبصره</b>، در <b>۳ نسخه متحدالمتن</b> که
+        همه نسخه‌ها دارای <b>اعتبار واحد</b> می‌باشند، تنظیم، امضا و مبادله گردید و
+        برای طرفین <b>لازم‌الاجرا</b> است.
+      </p>
+      <p>
+        <span class="clause">۹-۲.</span> این قرارداد فی‌مابین مصالح و متصالح در کمال
+        <b>صحّت عقل و سلامت و اراده و بدون اجبار و اکراه</b> تنظیم گردیده است.
+      </p>
+      <p>
+        <span class="clause">۹-۳.</span> کلیه <b>معاملات و قراردادهای مغایر</b> با متن
+        این صلح‌نامه بین مصالح با افراد دیگر، <b>باطل و بی‌اعتبار</b> بوده و فاقد اثر
+        است. مصالح تعهد نموده و اقرار می‌نماید که هیچ‌گونه معامله و عقد تملیکی مغایر
+        این صلح‌نامه منعقد ننموده است. در صورت وجود هرگونه عقد قبل یا بعد از این قرارداد،
+        عقد مذکور بی‌اعتبار است و متصالح حق هرگونه شکایت را علیه مصالح دارد و مصالح
+        می‌بایست <b>تمام مبلغ قرارداد را به روز محاسبه کرده و به متصالح پرداخت نماید</b>.
+      </p>
+      <div class="note">
+        <b>تبصره نهایی:</b> کلیه مشخصات دست‌نویس، امضاها، اثر انگشت و شماره‌های درج‌شده
+        به‌صورت دستی در متن این قرارداد و پیوست‌های آن، مورد تایید و پذیرش طرفین است.
+      </div>
+    </div>
+    <div class="sig-panel" aria-label="محل امضا و تأیید طرفین و شهود">
+      <div class="sig-grid">
+        <div class="sig-person"><div class="sig-role">مصالح</div><div class="sig-name">مهدی بازیار</div><div class="sig-national-id">کد ملی: ۴۵۴۰۰۰۹۳۴۶</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">متصالح</div><div class="sig-name">سید محمدرضا معافی مدنی</div><div class="sig-national-id">کد ملی: ۰۳۷۰۰۸۹۹۰۱</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد اول</div><div class="sig-name">نوذر ارشدی</div><div class="sig-national-id">کد ملی: ۲۴۹۱۶۸۰۸۲۳</div><div class="sig-line">امضا: ........................</div></div>
+        <div class="sig-person"><div class="sig-role">شاهد دوم</div><div class="sig-name">سارا یعقوبی پور فرد</div><div class="sig-national-id">کد ملی: ۴۱۲۰۱۵۱۷۲۷</div><div class="sig-line">امضا: ........................</div></div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span class="fw-site"><span class="dot"></span> taavonmelk.ir</span>
+      <span class="fw-left">
+        <span class="fw-copy">نسخه ......... از ۳</span>
+        <span class="page-badge"><b>۴</b> از <b>۷</b></span>
+      </span>
+    </footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+<!-- ═══════════ صفحه ۵ — امضای نهایی ═══════════ -->
+<div class="page" data-page="5">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="Logo" class="logo">
+        <span>گروه تعاون ملک ایرانیان</span>
+      </div>
+      <div class="doc-title">
+        قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش
+        <small>شماره سند: ۱۴۰۵S۸۹۱ · شناسه یکتا: VDV-۱۴۰۵-۷K۴M-۹۲QX</small>
+      </div>
+      <div class="meta">تاریخ: ۱۴۰۵/۰۷/۲۹</div>
+    </header>
+
+    <div class="page-content">
+      <div class="final-sig-title">امضا و تعهد نهایی طرفین</div>
+
+      <div class="final-sig">
+        <div class="box seller">
+          <div class="role">مصالح</div>
+          <p><b>نام و نام خانوادگی:</b> مهدی بازیار</p>
+          <p><b>فرزند:</b> شیخ علی</p>
+          <p><b>شماره ملی:</b> ۴۵۴۰۰۰۹۳۴۶</p>
+          <p><b>تاریخ:</b> ................................</p>
+          <div class="stamp">محل مهر و<br>اثر انگشت</div>
+        </div>
+        <div class="box buyer">
+          <div class="role">متصالح</div>
+          <p><b>نام و نام خانوادگی:</b> سید محمدرضا معافی مدنی</p>
+          <p><b>فرزند:</b> سید محمد تقی</p>
+          <p><b>شماره ملی:</b> ۰۳۷۰۰۸۹۹۰۱</p>
+          <p><b>تاریخ:</b> ................................</p>
+          <div class="stamp">محل مهر و<br>اثر انگشت</div>
+        </div>
+      </div>
+
+      <div class="witnesses-final">
+        <div class="box">
+          <div class="role">شاهد اول</div>
+          <p><b>نام و نام خانوادگی:</b> نوذر ارشدی</p>
+          <p><b>شماره ملی:</b> ۲۴۹۱۶۸۰۸۲۳</p>
+          <p><b>امضا:</b> ................................</p>
+        </div>
+        <div class="box">
+          <div class="role">شاهد دوم</div>
+          <p><b>نام و نام خانوادگی:</b> سارا یعقوبی پور فرد</p>
+          <p><b>شماره ملی:</b> ۴۱۲۰۱۵۱۷۲۷</p>
+          <p><b>امضا:</b> ................................</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:10px; text-align:center; font-size:10px;">
+        این سند در <b>۳ نسخه متحدالمتن</b> تنظیم و هر نسخه دارای <b>اعتبار یکسان</b> است.
+      </div>
+
+<section class="receipt-certificate" aria-label="گواهی دریافت چک">
+        <div class="receipt-heading">گواهی دریافت چک صیادی</div>
+        <p>اینجانب <b>مهدی بازیار</b>، دریافت یک فقره چک صیادی بابت ثمن معامله موضوع این قرارداد را با مشخصات زیر تأیید می‌نمایم:</p>
+        <p><b>شماره سریال چک:</b> <span class="receipt-number">۷۲۳۱۰۳۰۱۹۵۱۶۴۸۵۸</span>　 <b>در وجه:</b> مهدی بازیار</p>
+        <p><b>تاریخ سررسید:</b> یکشنبه، سوم آبان‌ماه یک‌هزار و چهارصد و پنج (۰۳/۰۸/۱۴۰۵).</p>
+        <p class="receipt-note">امضای این گواهی صرفاً تأیید دریافت چک است و به‌منزله وصول وجه آن نیست؛ وصول و تسویه مطابق بند ۴-۲ قرارداد خواهد بود.</p>
+        <div class="receipt-signatures">
+          <div><b>امضا و اثر انگشت دریافت‌کننده (مصالح)</b><span>نام: مهدی بازیار</span><span>تاریخ: ........................</span></div>
+          <div><b>امضای تحویل‌دهنده (متصالح)</b><span>نام: سید محمدرضا معافی مدنی</span><span>تاریخ: ........................</span></div>
+        </div>
+      </section>
+    </div>
+    <footer class="page-footer">
+      <span class="fw-site"><span class="dot"></span> taavonmelk.ir</span>
+      <span class="fw-left"><span class="fw-copy">نسخه ......... از ۳</span><span class="page-badge"><b>۵</b> از <b>۷</b></span></span>
+    </footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+
+
+<!-- پیوست تصویری 1 از ۲ -->
+<div class="page attachment-page" data-page="6">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand"><img src="../assets/images/logo.png" alt="لوگو" class="logo"><span>گروه تعاون ملک ایرانیان</span></div>
+      <div class="doc-title">قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش<small>شماره سند: ۱۴۰۵S۸۹۱ · پیوست تصویری</small></div>
+      <div class="meta">پیوست 1 از ۲</div>
+    </header>
+    <div class="attachment-heading">چک و تصاویر ساختمان</div>
+    <div class="attachment-grid">
+      <figure class="attachment-item"><img src="../assets/attach/چک.jpg" alt="چک صیادی"><figcaption>چک صیادی</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/نما.jpg" alt="نمای ساختمان ۱"><figcaption>نمای ساختمان ۱</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/نما2.jpg" alt="نمای ساختمان ۲"><figcaption>نمای ساختمان ۲</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/نما3.jpg" alt="نمای ساختمان ۳"><figcaption>نمای ساختمان ۳</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/نما4.jpg" alt="نمای ساختمان ۴"><figcaption>نمای ساختمان ۴</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/نما5.jpg" alt="نمای ساختمان ۵"><figcaption>نمای ساختمان ۵</figcaption></figure>
+    </div>
+    <footer class="page-footer"><span class="fw-site"><span class="dot"></span> taavonmelk.ir</span><span class="fw-left"><span class="fw-copy">پیوست قرارداد</span><span class="page-badge"><b>۶</b> از <b>۷</b></span></span></footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+
+<!-- پیوست تصویری 2 از ۲ -->
+<div class="page attachment-page" data-page="7">
+  <div class="page-inner">
+    <header class="page-header">
+      <div class="brand"><img src="../assets/images/logo.png" alt="لوگو" class="logo"><span>گروه تعاون ملک ایرانیان</span></div>
+      <div class="doc-title">قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش<small>شماره سند: ۱۴۰۵S۸۹۱ · پیوست تصویری</small></div>
+      <div class="meta">پیوست 2 از ۲</div>
+    </header>
+    <div class="attachment-heading">مدارک شهرداری و موقعیت مکانی</div>
+    <div class="attachment-grid">
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری1.jpg" alt="مدرک شهرداری ۱"><figcaption>مدرک شهرداری ۱</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری2.jpg" alt="مدرک شهرداری ۲"><figcaption>مدرک شهرداری ۲</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری3.jpg" alt="مدرک شهرداری ۳"><figcaption>مدرک شهرداری ۳</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری4.jpg" alt="مدرک شهرداری ۴"><figcaption>مدرک شهرداری ۴</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری5.jpg" alt="مدرک شهرداری ۵"><figcaption>مدرک شهرداری ۵</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/شهرداری6.jpg" alt="مدرک شهرداری ۶"><figcaption>مدرک شهرداری ۶</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/لوکیشن.png" alt="موقعیت مکانی"><figcaption>موقعیت مکانی</figcaption></figure>
+      <figure class="attachment-item"><img src="../assets/attach/لوکیشن2.png" alt="موقعیت مکانی ۲"><figcaption>موقعیت مکانی ۲</figcaption></figure>
+    </div>
+    <footer class="page-footer"><span class="fw-site"><span class="dot"></span> taavonmelk.ir</span><span class="fw-left"><span class="fw-copy">پیوست قرارداد</span><span class="page-badge"><b>۷</b> از <b>۷</b></span></span></footer>
+  </div>
+<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
+  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
+</div>
+</div>
+</body>
+</html>

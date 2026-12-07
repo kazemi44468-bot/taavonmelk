@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b35"><title>پنل مدیریت قراردادها | گروه تعاون ملک ایرانیان</title>
+<link rel="icon" href="assets/images/logo.png"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+<header class="site-header admin-header"><img class="brand-logo" src="assets/images/logo.png" alt=""><div class="brand-copy"><strong>پنل مدیریت قراردادهای ملکی</strong><span>گروه تعاون ملک ایرانیان</span></div><a class="btn btn-light" href="index.html">بازگشت به صفحه ثبت قرارداد</a></header>
+<main class="admin-wrap">
+<section id="loginView" class="login-card">
+  <div class="login-brand"><span class="login-symbol">م</span><h1>ورود به مدیریت</h1><p>برای مشاهده و بررسی پرونده‌های قرارداد وارد شوید.</p></div>
+  <form id="loginForm"><label>نام کاربری<input id="loginUser" autocomplete="username" value="admin" required></label><label>رمز عبور<input id="loginPass" type="password" autocomplete="current-password" required></label><button class="btn btn-gold" type="submit">ورود به پنل</button><p id="loginError" class="error-text" role="alert"></p></form>
+  <small>حساب اولیه: admin / 124000 — پس از ورود، رمز را تغییر دهید.</small>
+</section>
+<section id="dashboardView" hidden>
+  <div class="admin-welcome"><div><span class="eyebrow">مرکز کنترل و نظارت</span><h1>مدیریت پرونده‌های قرارداد</h1><p>بررسی درخواست‌ها، تکمیل اطلاعات، زمان‌بندی امضا و تهیه نسخه نهایی</p></div><button id="logoutBtn" class="btn btn-outline">خروج از حساب</button></div>
+  <div class="admin-stats" id="stats"></div>
+  <nav class="admin-tabs" aria-label="بخش‌های مدیریت">
+    <button class="active" data-tab="overview">نمای کلی</button><button data-tab="contracts">پرونده قراردادها</button><button data-tab="vardavard">قرارداد نمونه وردآورد</button><button data-tab="account">حساب مدیریت</button><button data-tab="database">پایگاه داده و پشتیبان</button>
+  </nav>
+  <section class="admin-panel overview-panel" id="tab-overview">
+    <div class="panel-heading"><div><h2>نمای کلی مدیریت</h2><p>خلاصه وضعیت پرونده‌ها و دسترسی سریع به ابزارهای اصلی</p></div><span class="manager-live">سامانه مدیریت محلی</span></div>
+    <div class="overview-grid">
+      <article class="overview-card overview-feature"><span class="eyebrow">سند مرجع پروژه</span><h3>پروژه اساتید وردآورد</h3><p>قرارداد نمونه شماره <b>۱۴۰۵S۸۹۱</b> در بخش اسناد مرجع نگهداری شده است.</p><a class="btn btn-gold" href="vardavard/۱۴۰۵S۸۹۱.html" target="_blank" rel="noopener">مشاهده قرارداد نمونه</a></article>
+      <article class="overview-card"><span>آخرین پرونده ثبت‌شده</span><strong id="overviewRecent">هنوز پرونده‌ای ثبت نشده است.</strong><small id="overviewRecentMeta">پس از ثبت قرارداد، خلاصه آن نمایش داده می‌شود.</small></article>
+      <article class="overview-card"><span>نیازمند اقدام مدیر</span><strong id="overviewPending">۰ پرونده</strong><small>پرونده‌های ارسال‌شده برای بررسی</small></article>
+    </div>
+    <div class="quick-actions"><h3>دسترسی سریع</h3><button class="quick-action" data-open-tab="contracts">بررسی پرونده‌ها <span>مشاهده فهرست و جست‌وجو</span></button><a class="quick-action" href="vardavard/۱۴۰۵S۸۹۱.html" target="_blank" rel="noopener">بازکردن سند وردآورد <span>نمایش نسخه کامل و چاپ</span></a><button class="quick-action" data-open-tab="database">پشتیبان‌گیری و بازیابی <span>مدیریت نسخه‌های پشتیبان</span></button><button class="quick-action" data-open-tab="account">تنظیمات حساب مدیر <span>تغییر نام کاربری و رمز عبور</span></button></div>
+  </section>
+  <section class="admin-panel" id="tab-vardavard" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">سند مرجع و نمونه قرارداد</span><h2>پروژه اساتید وردآورد</h2><p>شماره سند: ۱۴۰۵S۸۹۱ · نسخه موجود در مخزن پروژه</p></div><a class="btn btn-gold" href="vardavard/۱۴۰۵S۸۹۱.html" target="_blank" rel="noopener">بازکردن نسخه کامل</a></div>
+    <div class="template-summary"><div><b>قرارداد صلح و واگذاری امتیاز</b><p>این سند به‌عنوان نمونه مرجع در پنل مدیر در دسترس است. نسخه کامل در صفحه مستقل باز می‌شود تا امکان مشاهده، چاپ و ذخیره PDF فراهم باشد.</p><ul><li>نمایش متن کامل قرارداد و پیوست‌ها</li><li>قابلیت چاپ و ذخیره به‌صورت PDF از صفحه سند</li><li>دسترسی سریع از نمای کلی پنل مدیریت</li></ul></div><div class="template-actions"><a class="btn btn-gold" href="vardavard/۱۴۰۵S۸۹۱.html" target="_blank" rel="noopener">مشاهده و چاپ قرارداد</a><a class="btn btn-outline" href="vardavard/۱۴۰۵S۸۹۱.html" download>دریافت فایل HTML قرارداد</a></div></div>
+    <div class="template-preview"><iframe title="پیش‌نمایش قرارداد نمونه وردآورد" src="vardavard/۱۴۰۵S۸۹۱.html" loading="lazy"></iframe></div>
+  </section>
+  <section class="admin-panel" id="tab-contracts" hidden>
+    <div class="panel-heading"><div><h2>فهرست قراردادها</h2><p>پرونده‌های ثبت‌شده در حافظه محلی این مرورگر</p></div><div class="list-tools"><input id="searchContracts" placeholder="جست‌وجو نام، کد یا موبایل"><select id="filterStatus"><option value="">همه وضعیت‌ها</option><option value="draft">پیش‌نویس</option><option value="submitted">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">نیازمند اصلاح / ردشده</option></select></div></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>کد پرونده</th><th>فروشنده</th><th>خریدار</th><th>شماره تماس</th><th>تاریخ ثبت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="contractRows"><tr><td colspan="7">هنوز پرونده‌ای در این مرورگر ثبت نشده است.</td></tr></tbody></table></div>
+    <div class="empty-hint" id="emptyHint">با ثبت اولین قرارداد در صفحه اصلی، پرونده در این فهرست نمایش داده می‌شود.</div>
+  </section>
+  <section class="admin-panel" id="tab-account" hidden>
+    <div class="panel-heading"><div><h2>تنظیمات حساب مدیریت</h2><p>نام کاربری و رمز ورود اولیه را تغییر دهید.</p></div></div>
+    <form id="accountForm" class="settings-grid"><label>نام کاربری فعلی<input id="accountUsername" disabled></label><label>نام کاربری جدید<input id="newUsername" autocomplete="username" required></label><label>رمز عبور فعلی<input id="currentPassword" type="password" required></label><label>رمز عبور جدید<input id="newPassword" type="password" minlength="6" required></label><label>تکرار رمز جدید<input id="repeatPassword" type="password" minlength="6" required></label><button class="btn btn-gold" type="submit">ذخیره تغییرات حساب</button></form><p id="accountMessage" class="inline-message"></p>
+  </section>
+  <section class="admin-panel" id="tab-database" hidden>
+    <div class="panel-heading"><div><h2>مدیریت پایگاه داده و پشتیبان‌گیری</h2><p>ذخیره‌سازی محلی، دریافت نسخه پشتیبان و بازیابی اطلاعات</p></div></div>
+    <div class="database-cards">
+      <article class="database-card"><h3>پشتیبان‌گیری محلی</h3><p>خروجی کامل پرونده‌ها و فایل‌های پیوست از پایگاه داده همین مرورگر تهیه کنید.</p><button id="exportBackup" class="btn btn-gold">دریافت نسخه پشتیبان</button></article>
+      <article class="database-card"><h3>بازیابی اطلاعات</h3><p>فایل پشتیبان JSON که قبلاً از همین سامانه گرفته‌اید وارد کنید.</p><input id="importBackupFile" type="file" accept="application/json,.json"><button id="importBackup" class="btn btn-outline">بررسی و واردکردن پشتیبان</button></article>
+    </div>
+    <div class="local-db-status"><strong>پایگاه داده فعال:</strong> IndexedDB محلی مرورگر <span id="dbCount"></span><p>اطلاعات این نسخه بین مرورگرها یا دستگاه‌های مختلف همگام نمی‌شود. پاک‌کردن داده‌های سایت یا تغییر مرورگر ممکن است دسترسی به پرونده‌ها را از بین ببرد؛ نسخه پشتیبان منظم تهیه کنید.</p></div>
+    <div class="remote-config"><h3>مشخصات پایگاه داده</h3>
+      <p>مشخصات اتصال را در فرم زیر وارد و ذخیره کنید. همچنین می‌توانید فایل پشتیبان اطلاعات را دریافت کرده و در پوشه پروژه نگهداری کنید.</p>
+      <form id="connectionForm" class="settings-grid">
+        <label>نوع پایگاه داده<select id="databaseType"><option value="mysql">MySQL</option><option value="postgresql">PostgreSQL</option><option value="mariadb">MariaDB</option><option value="sqlite">SQLite</option><option value="other">سایر</option></select></label>
+        <label>آدرس میزبان / Host<input id="databaseHost" placeholder="localhost یا آدرس سرور"></label>
+        <label>درگاه / Port<input id="databasePort" inputmode="numeric" placeholder="3306 یا 5432"></label>
+        <label>نام پایگاه داده<input id="databaseName" placeholder="نام دیتابیس"></label>
+        <label>نام کاربری<input id="databaseUser" autocomplete="off" placeholder="نام کاربری دیتابیس"></label>
+        <label>رمز عبور<input id="databasePassword" type="password" autocomplete="new-password" placeholder="رمز عبور دیتابیس"></label>
+        <label class="wide">رشته اتصال (اختیاری)<input id="databaseConnection" placeholder="در صورت نیاز رشته اتصال را وارد کنید"></label>
+        <label class="wide">نشانی API (در صورت وجود)<input id="apiEndpoint" placeholder="https://your-domain/api"></label>
+        <button class="btn btn-gold" type="submit">ذخیره مشخصات</button><button class="btn btn-outline" type="button" id="saveConfigFile">ذخیره فایل در پوشه پروژه</button><label>بازیابی فایل تنظیمات<input id="loadConfigFile" type="file" accept="application/json,.json"></label>
+      </form><p id="connectionMessage" class="inline-message"></p>
+    </div>
+  </section>
+</section>
+</main>
+<dialog id="recordDialog" class="record-dialog"><div class="dialog-head"><h2 id="recordDialogTitle">پیش‌نمایش پرونده</h2><button id="closeRecord" class="close-btn">×</button></div><div id="recordPreview"></div><div class="record-actions" id="recordActions"></div></dialog>
+<script src="assets/js/admin.js"></script>
+</body></html>
