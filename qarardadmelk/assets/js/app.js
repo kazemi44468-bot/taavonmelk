@@ -55,7 +55,7 @@
       const national=String(fields[g.national]||'').trim(),name=String(fields[g.name]||'').trim();
       if(!national||!name)continue;
       let person=peopleBank.find(p=>String(p.national||'').replace(/\s/g,'')===national.replace(/\s/g,''));
-      const value={id:person?.id||crypto.randomUUID(),name,national,role:g.role,updatedAt:new Date().toISOString()};
+      const roles=Array.isArray(person?.roles)?person.roles.slice():(person?.role?[person.role]:[]);if(!roles.includes(g.role))roles.push(g.role);const value={id:person?.id||crypto.randomUUID(),name,national,roles,updatedAt:new Date().toISOString()};
       ['father','register','birth','phone','address'].forEach(k=>{if(g[k]&&fields[g[k]])value[k]=String(fields[g[k]]).trim()});
       if(person)Object.assign(person,Object.fromEntries(Object.entries(value).filter(([k,v])=>v!==''&&v!==undefined)));
       else{person=value;peopleBank.push(person)}
