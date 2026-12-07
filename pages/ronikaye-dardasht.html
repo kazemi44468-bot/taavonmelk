@@ -123,10 +123,10 @@
 <aside class="ronika-sidebar" aria-label="بخش‌های پروژه">
  <div class="ronika-sidebar-title"><b>راهنمای پروژه رونیکای دردشت</b><small>انتخاب بخش موردنظر</small></div>
  <button class="ronika-tab active" data-tab="intro"><span class="ronika-tab-index">۰۱</span> کاتالوگ جامع</button>
- <button class="ronika-tab" data-tab="calculator"><span class="ronika-tab-index">۰۳</span> محاسبه‌گر نظام پرداختی</button>
- <button class="ronika-tab" data-tab="register"><span class="ronika-tab-index">۰۴</span> پیش‌ثبت‌نام و درخواست</button>
- <button class="ronika-tab" data-tab="transfer"><span class="ronika-tab-index">۰۵</span> نقل و انتقال</button>
- <button class="ronika-tab" data-tab="contact"><span class="ronika-tab-index">۰۶</span> تماس</button>
+ <button class="ronika-tab" data-tab="calculator"><span class="ronika-tab-index">۰۲</span> محاسبه‌گر نظام پرداختی</button>
+ <button class="ronika-tab" data-tab="register"><span class="ronika-tab-index">۰۳</span> پیش‌ثبت‌نام و درخواست</button>
+ <button class="ronika-tab" data-tab="transfer"><span class="ronika-tab-index">۰۴</span> نقل و انتقال</button>
+ <button class="ronika-tab" data-tab="contact"><span class="ronika-tab-index">۰۵</span> تماس</button>
 </aside>
 <div class="ronika-content">
 <section class="ronika-pane active" id="pane-intro">
@@ -180,7 +180,7 @@
   <label class="ronika-field">روش ارتباط ترجیحی<select name="channel"><option>تماس تلفنی</option><option>پیام‌رسان بله</option><option>پیام‌رسان ایتا</option></select></label>
   <label class="ronika-field wide">توضیحات تکمیلی<textarea name="details" rows="3" placeholder="زمان مناسب تماس یا توضیحات دیگر"></textarea></label>
  </div><div class="ronika-contact"><button class="btn btn-primary" type="submit">ثبت و ارسال درخواست</button><a class="btn btn-soft" href="#pane-contact" data-open-tab="contact">اطلاعات تماس و پیام‌رسان‌ها</a></div>
- <p class="ronika-note">با ارسال فرم، پیام درخواست در پیام‌رسان انتخابی باز می‌شود. در نسخه فعلی، اطلاعات در حافظه همین مرورگر نیز نگهداری می‌شود؛ برای ثبت مرکزی و مشاهده درخواست‌ها در همه دستگاه‌ها، اتصال سرور لازم است.</p></form></div>
+ <p class="ronika-note">درخواست در حافظه همین مرورگر ثبت می‌شود و در صورت انتخاب بله یا ایتا، صفحه پیام‌رسان برای ارتباط با واحد فروش باز خواهد شد. ثبت مرکزی و مشاهده درخواست‌ها در همه دستگاه‌ها به اتصال سرور نیاز دارد.</p></form></div>
 </section>
 <section class="ronika-pane" id="pane-transfer">
  <div class="ronika-pane-head"><h2>نقل و انتقال و ثبت به نام</h2><p>اطلاع‌رسانی وضعیت فعال‌سازی فرایند انتقال توکن</p></div>
@@ -223,7 +223,7 @@ function calc(){
  $('outTokens').textContent=fmt(count);
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>پیش‌پرداخت نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
+ $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(total*s.pct/100)+' تومان</td></tr>').join('');
 }
 $('tokenCount').addEventListener('input',calc);calc();
