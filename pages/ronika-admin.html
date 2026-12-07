@@ -72,19 +72,19 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
-<p>اطلاعات میزبان، پورت، نام دیتابیس و کاربر در همین مرورگر ذخیره می‌شوند تا قابل ویرایش باشند. رمز عبور عمداً ذخیره نمی‌شود و فقط تا زمان بازبودن همین صفحه در حافظه موقت می‌ماند.</p>
+<p>تنظیمات اتصال مطابق اطلاعات هاست شما تکمیل شده است. رمز عبور را خودتان وارد کنید؛ رمز در مرورگر، فایل پشتیبان یا مخزن ذخیره نخواهد شد.</p>
 <div class="admin-fields">
-<label class="field">نوع پایگاه داده<select id="dbDriver"><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option></select></label>
-<label class="field">میزبان / Host<input id="dbHost" type="text" placeholder="localhost" autocomplete="off"></label>
+<label class="field">نوع پایگاه داده<select id="dbDriver"><option value="mariadb" selected>MariaDB</option><option value="mysql">MySQL</option></select></label>
+<label class="field">میزبان / Host<input id="dbHost" type="text" value="localhost" autocomplete="off"></label>
 <label class="field">پورت<input id="dbPort" type="number" min="1" max="65535" value="3306"></label>
-<label class="field">نام پایگاه داده<input id="dbName" type="text" placeholder="نام دیتابیس" autocomplete="off"></label>
-<label class="field">نام کاربری دیتابیس<input id="dbUser" type="text" placeholder="نام کاربری" autocomplete="off"></label>
-<label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="برای هر نشست جداگانه وارد شود" autocomplete="new-password"></label>
-<label class="field">کدگذاری اتصال<select id="dbCharset"><option value="utf8mb4">utf8mb4</option></select></label>
+<label class="field">نام پایگاه داده<input id="dbName" type="text" value="taavonmelkweb_runik" autocomplete="off"></label>
+<label class="field">نام کاربری دیتابیس<input id="dbUser" type="text" value="taavonmelkweb_runik" autocomplete="off"></label>
+<label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="رمز هاست را وارد کنید" autocomplete="new-password"></label>
+<label class="field">کدگذاری اتصال<select id="dbCharset"><option value="utf8mb4" selected>utf8mb4</option></select></label>
 </div>
-<button class="admin-btn" id="saveDbConfig">ذخیره / ویرایش مشخصات</button><button class="admin-btn secondary" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
+<button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی</button><button class="admin-btn secondary" id="saveDbConfig">ذخیره / ویرایش مشخصات</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
-<div class="admin-alert" style="margin-top:14px">وضعیت اتصال: برقرار نشده. این سایت روی GitHub Pages به‌صورت ایستا اجرا می‌شود و مرورگر نمی‌تواند مستقیماً به MySQL متصل شود. این فرم فقط برای ثبت مشخصات و آماده‌سازی انتقال به API امن است؛ رمز عبور در مرورگر یا فایل پشتیبان ذخیره نمی‌شود.</div>
+<div class="admin-alert" style="margin-top:14px">اتصال واقعی از طریق PHP سمت سرور و افزونه mysqli انجام می‌شود. برای آزمون اتصال، رمز را وارد کنید و «آزمون اتصال واقعی» را بزنید. رمز فقط برای همان درخواست ارسال می‌شود و ذخیره نمی‌شود. برای استفاده دائمی از API پایگاه داده، فایل پیکربندی محرمانه باید روی هاست و خارج از دسترس عمومی قرار گیرد.</div>
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
@@ -117,8 +117,8 @@ document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{docume
 function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  $('setPrice').value=settings.price;$('setFee').value=settings.fee;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
- const db=get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'});
- $('dbDriver').value=db.driver||'mysql';$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'';$('dbUser').value=db.user||'';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
+ const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
+ $('dbDriver').value=db.driver||'mariadb';$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
  $('scheduleEditor').innerHTML=settings.schedule.map((s,i)=>'<tr><td>'+fmt(i+1)+'</td><td><input data-date="'+i+'" value="'+s.date+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:150px"></td><td><input data-pct="'+i+'" type="number" min="0" max="100" step=".5" value="'+s.pct+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:75px"></td></tr>').join('');
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
@@ -137,12 +137,25 @@ $('saveSettings').onclick=()=>{
 };
 $('resetSettings').onclick=()=>{settings={...defaults,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
 $('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
+$('testDbConnection').onclick=async()=>{
+ const payload={driver:$('dbDriver').value,host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim(),password:$('dbPassword').value,charset:$('dbCharset').value};
+ if(!payload.password){$('dbConfigMsg').textContent='ابتدا رمز عبور دیتابیس را وارد کنید.';return;}
+ if(payload.host!=='localhost'||payload.name!=='taavonmelkweb_runik'||payload.user!=='taavonmelkweb_runik'){$('dbConfigMsg').textContent='مقادیر میزبان، نام دیتابیس و نام کاربری را مطابق اطلاعات هاست بررسی کنید.';return;}
+ $('testDbConnection').disabled=true;$('testDbConnection').textContent='در حال آزمون اتصال...';$('dbConfigMsg').textContent='در حال برقراری ارتباط با MariaDB از طریق PHP هاست...';
+ try{
+  const response=await fetch('../api/health.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin'});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.message||'اتصال برقرار نشد.');
+  $('dbConfigMsg').textContent='اتصال واقعی برقرار شد؛ نسخه سرور: '+(result.serverVersion||'MariaDB')+'؛ کدگذاری اتصال: '+(result.charset||'utf8mb4')+'.';
+ }catch(error){$('dbConfigMsg').textContent='اتصال برقرار نشد: '+(error.message||'خطای ارتباط با API')+'؛ بررسی کنید فایل PHP روی هاست اجرا می‌شود و رمز صحیح است.';}
+ finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی';}
+ };
 $('saveDbConfig').onclick=()=>{
  const profile={driver:$('dbDriver').value,host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim(),charset:$('dbCharset').value,updatedAt:new Date().toISOString()};
  if(!profile.host||!profile.name||!profile.user||profile.port<1||profile.port>65535){$('dbConfigMsg').textContent='میزبان، پورت معتبر، نام دیتابیس و نام کاربری را کامل کنید.';return;}
  put(DBPROFILE,profile);$('dbConfigMsg').textContent='مشخصات غیرمحرمانه ذخیره شد. رمز عبور ذخیره نشده و برای استفاده بعدی باید دوباره وارد شود.'; 
 };
-$('clearDbConfig').onclick=()=>{if(confirm('مشخصات اتصال ذخیره‌شده از این مرورگر پاک شود؟')){localStorage.removeItem(DBPROFILE);$('dbDriver').value='mysql';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='مشخصات اتصال پاک شد.';}};
+$('clearDbConfig').onclick=()=>{if(confirm('مشخصات اتصال ذخیره‌شده از این مرورگر پاک شود؟')){localStorage.removeItem(DBPROFILE);$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='taavonmelkweb_runik';$('dbUser').value='taavonmelkweb_runik';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='مشخصات اتصال پاک شد.';}};
 $('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:2,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),dbProfile:get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'}),exportedAt:new Date().toISOString()},null,2),'application/json');
 $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();put(SETTINGS,d.settings);put(LEADS,d.leads);if(d.dbProfile&&typeof d.dbProfile==='object')put(DBPROFILE,d.dbProfile);render();$('dbMsg').textContent='اطلاعات محلی بازیابی شد؛ رمز دیتابیس در فایل پشتیبان وجود ندارد.';}catch(e){$('dbMsg').textContent='ساختار فایل معتبر نیست.';}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ','نام','تلفن','توکن','متر','درخواست','کانال','توضیحات'],...leads.map(x=>[x.id,x.createdAt,x.name,x.phone,x.tokens,x.meters,x.request,x.channel,x.details])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
