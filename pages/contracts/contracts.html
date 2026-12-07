@@ -162,9 +162,23 @@ async function updateStoredStatus(contract,status){
   db.close();contract.dbRecord.status=map[status]||'draft';
 }
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function showTab(tab){document.querySelectorAll('.cc-side-item[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.cc-section').forEach(s=>s.classList.toggle('active',s.id==='section-'+tab));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.cc-side-item[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+function showTab(tab){
+  const target=document.getElementById('section-'+tab);
+  const content=document.querySelector('.cc-content');
+  if(!target||!target.classList.contains('cc-section'))return;
+  document.querySelectorAll('.cc-side-item[data-tab]').forEach(item=>{
+    const active=item.dataset.tab===tab;
+    item.classList.toggle('active',active);
+    if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.cc-content > .cc-section').forEach(section=>section.classList.toggle('active',section===target));
+  const header=document.querySelector('.cc-header');
+  const offset=(header?.getBoundingClientRect().height||0)+12;
+  const top=window.scrollY+(content?.getBoundingClientRect().top||target.getBoundingClientRect().top)-offset;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+document.querySelectorAll('.cc-side-item[data-tab]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.tab)}));
+document.querySelectorAll('[data-go]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.go)}));
 async function savePersonRecord(person){
   const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
   await new Promise((resolve,reject)=>{const tx=db.transaction('people','readwrite');tx.objectStore('people').put(person);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();
