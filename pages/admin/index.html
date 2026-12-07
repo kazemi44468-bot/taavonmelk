@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8f7">
+<title>داشبورد مدیریت | گروه تعاون ملک ایرانیان</title>
+<link rel="icon" href="../../assets/images/logo.png" type="image/png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+@font-face{font-family:VazirmatnLocal;src:url('../../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:VazirmatnLocal;src:url('../../assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:VazirmatnLocal;src:url('../../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#24483f;--teal:#168477;--teal2:#eaf5f1;--gold:#b49345;--line:#dfe9e4;--muted:#71827b;--bg:#f4f8f6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:VazirmatnLocal,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.admin-shell{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:17px 16px;border-bottom:1px solid #edf2ef;text-decoration:none;color:var(--ink)}
+.brand img{width:43px;height:43px;object-fit:contain}.brand strong{display:block;font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.side-caption{font-size:9px;color:#93a19b;padding:15px 17px 6px;font-weight:700}
+.nav-list{display:grid;gap:3px;padding:0 9px 12px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:8px;padding:10px 11px;background:transparent;color:#5a7067;text-align:right;font:inherit;font-size:10px;cursor:pointer}
+.nav-btn:hover{background:#f5faf7;border-color:#e4eee8}.nav-btn.active{background:#e8f4ef;border-color:#d4e8df;color:#17675b;font-weight:700;box-shadow:inset -3px 0 #168477}
+.nav-mark{width:7px;height:7px;border-radius:50%;background:#a7b9b0;flex:none}.nav-btn.active .nav-mark{background:#168477}
+.side-bottom{margin-top:auto;padding:12px;border-top:1px solid #edf2ef}.side-bottom button,.side-bottom a{width:100%;display:block;text-align:center;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#5c7168;text-decoration:none;font:inherit;font-size:10px;margin-top:6px;cursor:pointer}
+.main{min-width:0}.topbar{height:65px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 23px;position:sticky;top:0;z-index:10}
+.top-title{font-size:12px;font-weight:700}.top-title small{display:block;color:var(--muted);font-size:9px;font-weight:400;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:7px}.top-actions button,.top-actions a{border:1px solid var(--line);background:#fff;color:#48645a;padding:7px 10px;border-radius:7px;text-decoration:none;font:inherit;font-size:10px;cursor:pointer}
+.user-pill{background:#eef6f2;border:1px solid #dcebe3;border-radius:20px;padding:6px 10px;font-size:9px;color:#347165}
+.content{padding:21px 23px 36px;max-width:1600px;margin:auto}.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.welcome h1{font-size:21px;margin:2px 0 5px;color:#214b42}.welcome p{font-size:10px;color:var(--muted);line-height:1.9;margin:0}.eyebrow{font-size:9px;color:var(--teal);font-weight:700}
+.action-row{display:flex;gap:7px;flex-wrap:wrap}.action{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:8px 11px;text-decoration:none;font:inherit;font-size:10px;cursor:pointer}.action.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 13px}.stat span{font-size:9px;color:var(--muted);display:block}.stat strong{font-size:21px;color:#236458;display:block;margin-top:4px}.stat small{font-size:8px;color:#94a19b}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:11px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;margin-bottom:11px}
+.panel-head{padding:12px 14px;border-bottom:1px solid #edf2ef;display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-head h2{font-size:12px;margin:0}.panel-head small{font-size:9px;color:var(--muted)}
+.panel-body{padding:13px}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.module{border:1px solid var(--line);border-radius:8px;padding:11px;background:#fff;text-align:right;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.module:hover{background:#f8fbf9;border-color:#b9d8ce}.module b{display:block;font-size:10px}.module span{display:block;color:var(--muted);font-size:9px;line-height:1.8;margin-top:4px}
+.module .module-tag{display:inline-block;background:#edf5f1;color:#387468;border-radius:20px;padding:2px 7px;font-size:8px;margin-top:7px}
+.module .module-tag.pending{background:#fbf4e7;color:#866a2f}
+.list{display:grid;gap:0}.list-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eef2f0;font-size:9px}.list-item:last-child{border:0}.muted{color:var(--muted)}
+.status{font-size:8px;border-radius:20px;padding:3px 7px;background:#edf5f1;color:#397366;white-space:nowrap}.status.warn{background:#fbf4e7;color:#866a2f}.status.off{background:#f2f4f3;color:#76847e}
+.note{font-size:9px;color:var(--muted);line-height:1.9;margin:9px 0 0}.notice{padding:10px 12px;background:#fff9ed;border:1px solid #eee1c3;color:#79663a;border-radius:8px;font-size:9px;line-height:1.9;margin-bottom:12px}
+.workspace{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.workspace.active{display:block}.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line)}
+.workspace-head strong{font-size:11px}.workspace-head button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 9px;font:inherit;font-size:9px;color:#587168;cursor:pointer}
+.workspace iframe{display:block;width:100%;height:calc(100vh - 125px);min-height:650px;border:0;background:#f8faf9}
+#homeView{display:block}#homeView.hidden{display:none}
+.activity{max-height:225px;overflow:auto}
+.activity-item{padding:8px 0;border-bottom:1px solid #edf2ef;font-size:9px;line-height:1.8}.activity-item:last-child{border:0}
+@media(max-width:980px){.admin-shell{grid-template-columns:220px minmax(0,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.admin-shell{display:block}.sidebar{position:relative;height:auto;min-height:0;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:10px 13px}.side-caption{padding:9px 13px 5px}.nav-list{display:flex;overflow:auto;padding:0 8px 9px;gap:5px}.nav-btn{width:auto;white-space:nowrap;flex:none;padding:8px 10px}.nav-mark{width:6px;height:6px}.side-bottom{display:flex;gap:6px;padding:8px}.side-bottom button,.side-bottom a{margin:0}.topbar{height:55px;padding:0 12px}.content{padding:14px 11px 26px}.welcome{display:block}.welcome .action-row{margin-top:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:1fr}.workspace iframe{height:78vh;min-height:580px}.user-pill{display:none}}
+@media(max-width:400px){.top-actions a{display:none}.welcome h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="admin-shell">
+<aside class="sidebar">
+<a class="brand" href="../../index.html"><img src="../../assets/images/logo.png" alt=""><span><strong>گروه تعاون ملک ایرانیان</strong><small>مرکز راهبری و مدیریت</small></span></a>
+<div class="side-caption">داشبورد و راهبری</div>
+<nav class="nav-list" aria-label="منوی مدیریت">
+<button class="nav-btn active" data-view="home"><i class="nav-mark"></i>نمای کلی مدیریت</button>
+<button class="nav-btn" data-src="contracts.html" data-title="مدیریت قراردادها"><i class="nav-mark"></i>مدیریت قراردادها</button>
+<button class="nav-btn" data-src="../../qarardadmelk/admin.html" data-title="پرونده‌ها و گردش قرارداد"><i class="nav-mark"></i>پرونده‌ها و گردش قرارداد</button>
+<button class="nav-btn" data-src="../projects/ronika-admin.html" data-title="مدیریت پروژه رونیکا"><i class="nav-mark"></i>مدیریت پروژه رونیکا</button>
+<button class="nav-btn" data-src="../market/requests.html" data-title="مرکز عرضه و تقاضا"><i class="nav-mark"></i>مرکز عرضه و تقاضا</button>
+<button class="nav-btn" data-src="../projects/projects.html" data-title="پروژه‌ها و تعاونی‌ها"><i class="nav-mark"></i>پروژه‌ها و تعاونی‌ها</button>
+<button class="nav-btn" data-src="../investment/investment.html" data-title="سرمایه‌گذاری"><i class="nav-mark"></i>سرمایه‌گذاری</button>
+<button class="nav-btn" data-src="../assurance/inquiry.html" data-title="استعلام و اطمینان"><i class="nav-mark"></i>استعلام و اطمینان</button>
+<button class="nav-btn" data-src="../account/login.html" data-title="حساب‌های کاربری"><i class="nav-mark"></i>حساب‌های کاربری</button>
+<button class="nav-btn" data-view="system"><i class="nav-mark"></i>زیرساخت و پشتیبان</button>
+</nav>
+<div class="side-bottom"><button id="backupBtn">دریافت پشتیبان</button><button id="logoutBtn">خروج مدیر</button><a href="../../index.html">مشاهده سایت</a></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="top-title">داشبورد مدیریتی یکپارچه<small id="topSubtitle">گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها</small></div><div class="top-actions"><span class="user-pill" id="userName">مدیر سامانه</span><button id="refreshBtn">به‌روزرسانی</button><a href="../../index.html">سایت عمومی</a></div></header>
+<main class="content">
+<div id="homeView">
+<div class="welcome"><div><span class="eyebrow">مرکز راهبری</span><h1>داشبورد مدیریت گروه تعاون ملک ایرانیان</h1><p>نمای یکپارچه زیرسامانه‌ها، پرونده‌ها، درخواست‌ها و دسترسی‌های مدیریتی</p></div><div class="action-row"><button class="action primary" data-open="contracts.html" data-title="مدیریت قراردادها">ورود به مدیریت قراردادها</button><button class="action" data-open="../projects/ronika-admin.html" data-title="مدیریت پروژه رونیکا">مدیریت رونیکا</button></div></div>
+<div class="notice"><b>وضعیت سامانه:</b> این داشبورد، درگاه یکپارچه ابزارهای موجود است. بخش‌هایی که هنوز پنل مدیریتی مستقل یا اتصال سروری ندارند، با وضعیت «نیازمند تکمیل» مشخص شده‌اند؛ داده‌های فعلی بعضی زیرسامانه‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>
+<div class="stats">
+<div class="stat"><span>پرونده‌های قرارداد</span><strong id="statContracts">۰</strong><small>بانک محلی قراردادها</small></div>
+<div class="stat"><span>اشخاص ثبت‌شده</span><strong id="statPeople">۰</strong><small>بانک اشخاص قرارداد</small></div>
+<div class="stat"><span>درخواست‌های رونیکا</span><strong id="statLeads">۰</strong><small>پیش‌ثبت‌نام‌های محلی</small></div>
+<div class="stat"><span>الگوهای قراردادی</span><strong id="statTemplates">۰</strong><small>بانک الگوهای همین مرورگر</small></div>
+</div>
+<div class="grid">
+<section>
+<div class="panel"><div class="panel-head"><h2>دسترسی سریع به زیرسامانه‌ها</h2><small>ماژول‌های موجود در مخزن</small></div><div class="panel-body"><div class="module-grid">
+<button class="module" data-open="contracts.html" data-title="مدیریت قراردادها"><b>مدیریت قراردادها و بانک الگوها</b><span>آرشیو، بانک اشخاص، الگوهای مادر، گزارش و تنظیمات مرکز قراردادها</span><small class="module-tag">موجود · محلی</small></button>
+<button class="module" data-open="../../qarardadmelk/admin.html" data-title="پرونده‌ها و گردش قرارداد"><b>پرونده‌ها و گردش قرارداد</b><span>بررسی پرونده، وضعیت تأیید، اصلاح، زمان‌بندی امضا و پشتیبان قراردادها</span><small class="module-tag">موجود · محلی</small></button>
+<button class="module" data-open="../projects/ronika-admin.html" data-title="مدیریت پروژه رونیکا"><b>مدیریت پروژه رونیکای دردشت</b><span>قیمت و شرایط پرداخت، پیش‌ثبت‌نام، مدل قراردادی و پشتیبان اطلاعات پروژه</span><small class="module-tag">موجود · محلی</small></button>
+<button class="module" data-open="../market/requests.html" data-title="مرکز عرضه و تقاضا"><b>مرکز عرضه و تقاضا</b><span>ورود به فرم‌های ثبت عرضه و تقاضا؛ پنل بررسی و گردش کار مدیریتی هنوز موجود نیست</span><small class="module-tag pending">نیازمند تکمیل پنل</small></button>
+<button class="module" data-open="../projects/projects.html" data-title="پروژه‌ها و تعاونی‌ها"><b>مدیریت پروژه‌ها و تعاونی‌ها</b><span>فهرست عمومی پروژه‌ها و خدمات تعاونی؛ ابزار ثبت و کنترل مدیریتی یکپارچه هنوز ساخته نشده</span><small class="module-tag pending">نیازمند تکمیل پنل</small></button>
+<button class="module" data-open="../investment/investment.html" data-title="سرمایه‌گذاری"><b>سرمایه‌گذاری و فرصت‌ها</b><span>صفحه معرفی فرصت‌ها؛ مدیریت عرضه، تخصیص و گزارش مالی مرکزی هنوز متصل نیست</span><small class="module-tag pending">نیازمند تکمیل پنل</small></button>
+<button class="module" data-open="../assurance/inquiry.html" data-title="استعلام و اطمینان"><b>استعلام، اعتبارسنجی و تضمین</b><span>فرم‌های عمومی استعلام و اطمینان؛ مرجع داده زنده و گردش بررسی مدیران وجود ندارد</span><small class="module-tag pending">نیازمند تکمیل پنل</small></button>
+<button class="module" data-open="../account/login.html" data-title="حساب‌های کاربری"><b>حساب‌های کاربری</b><span>ورود و ثبت‌نام دمو؛ مدیریت کاربران، نقش‌ها و سطح دسترسی مرکزی هنوز پیاده‌سازی نشده</span><small class="module-tag pending">نیازمند تکمیل پنل</small></button>
+</div></div></div>
+<div class="panel"><div class="panel-head"><h2>آخرین پرونده‌های قرارداد</h2><small>بر اساس بانک محلی</small></div><div class="panel-body"><div id="recentContracts" class="list"><div class="list-item muted">در حال دریافت اطلاعات…</div></div></div></div>
+</section>
+<aside>
+<div class="panel"><div class="panel-head"><h2>وضعیت زیرسامانه‌ها</h2></div><div class="panel-body"><div class="list">
+<div class="list-item"><span>مدیریت قراردادها</span><span class="status">فعال · محلی</span></div>
+<div class="list-item"><span>پرونده‌های قرارداد</span><span class="status">فعال · محلی</span></div>
+<div class="list-item"><span>مدیریت رونیکا</span><span class="status">فعال · محلی</span></div>
+<div class="list-item"><span>عرضه و تقاضا</span><span class="status warn">بدون آرشیو مرکزی</span></div>
+<div class="list-item"><span>پروژه‌ها و تعاونی‌ها</span><span class="status warn">بدون پنل مدیر</span></div>
+<div class="list-item"><span>استعلام و تضمین</span><span class="status warn">بدون منبع زنده</span></div>
+<div class="list-item"><span>کاربران و نقش‌ها</span><span class="status warn">دمو / ناقص</span></div>
+<div class="list-item"><span>پایگاه داده مرکزی</span><span class="status off">اتصال عملیاتی نشده</span></div>
+</div><p class="note">وضعیت‌ها بر اساس کد موجود در مخزن ثبت شده‌اند، نه صرفاً عنوان صفحات.</p></div></div>
+<div class="panel"><div class="panel-head"><h2>فعالیت‌های این نشست</h2><small>ثبت در مرورگر فعلی</small></div><div class="panel-body"><div class="activity" id="activityLog"><div class="activity-item muted">هنوز فعالیتی ثبت نشده است.</div></div></div></div>
+<div class="panel"><div class="panel-head"><h2>اقدامات پیشنهادی برای تکمیل</h2></div><div class="panel-body"><div class="list">
+<div class="list-item"><span>۱. اتصال عرضه و تقاضا به آرشیو مرکزی</span><span class="status warn">اولویت بالا</span></div>
+<div class="list-item"><span>۲. مدیریت پروژه‌ها و تعاونی‌ها</span><span class="status warn">اولویت بالا</span></div>
+<div class="list-item"><span>۳. مدیریت کاربران و نقش‌ها</span><span class="status warn">ضروری</span></div>
+<div class="list-item"><span>۴. API و پایگاه داده مشترک</span><span class="status warn">زیرساخت</span></div>
+<div class="list-item"><span>۵. اعلان‌ها و ثبت رویدادها</span><span class="status off">مرحله بعد</span></div>
+</div></div></div>
+</aside>
+</div>
+</div>
+<section id="systemView" style="display:none">
+<div class="welcome"><div><span class="eyebrow">زیرساخت و پشتیبان</span><h1>مدیریت زیرساخت و داده</h1><p>پشتیبان‌گیری و بررسی وضعیت اتصال اجزای فعلی</p></div></div>
+<div class="grid">
+<div class="panel"><div class="panel-head"><h2>پشتیبان‌گیری اطلاعات محلی</h2></div><div class="panel-body">
+<p class="note">پشتیبان شامل پرونده‌ها، اشخاص، تنظیمات غیرمحرمانه و داده‌های محلی رونیکا و بانک الگوهای قراردادی است. اطلاعات ورود مدیر و رمزهای عبور در فایل پشتیبان قرار نمی‌گیرد.</p>
+<button class="action primary" id="backupBtn2">ساخت فایل پشتیبان</button>
+<label class="action" style="display:inline-block;cursor:pointer">بازیابی فایل پشتیبان<input id="restoreFile" type="file" accept="application/json" style="display:none"></label>
+<div id="backupMessage" class="note"></div>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>بررسی API</h2><small id="apiStatus">در انتظار بررسی</small></div><div class="panel-body"><p class="note">این بررسی فقط پاسخ سلامت API را کنترل می‌کند؛ اتصال کامل پایگاه داده و انتقال همه داده‌ها هنوز پیاده‌سازی نشده است.</p><button class="action" id="checkApi">بررسی وضعیت API</button><div id="apiMessage" class="note"></div></div></div>
+</div>
+</section>
+<div class="workspace" id="workspace"><div class="workspace-head"><strong id="workspaceTitle">زیرسامانه</strong><button id="closeWorkspace">بازگشت به داشبورد</button></div><iframe id="moduleFrame" title="زیرسامانه مدیریتی" loading="lazy"></iframe></div>
+</main>
+</div>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),fa=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0);
+if(sessionStorage.getItem('taavonmelk_admin_session')!=='1'){location.replace('../../qarardadmelk/admin.html?central=1');return;}
+$('userName').textContent=sessionStorage.getItem('taavonmelk_admin_user')||'مدیر سامانه';
+const DB='qarardad_local_v1',LOG='taavonmelk_admin_activity_v1';
+function log(msg){let a=[];try{a=JSON.parse(localStorage.getItem(LOG)||'[]')}catch{}a.unshift({msg,at:new Date().toLocaleString('fa-IR')});localStorage.setItem(LOG,JSON.stringify(a.slice(0,30)));renderLog()}
+function renderLog(){let a=[];try{a=JSON.parse(localStorage.getItem(LOG)||'[]')}catch{}$('activityLog').innerHTML=a.length?a.slice(0,12).map(x=>'<div class="activity-item"><b>'+String(x.msg).replace(/[&<>"]/g,'')+'</b><br><span class="muted">'+x.at+'</span></div>').join(''):'<div class="activity-item muted">هنوز فعالیتی ثبت نشده است.</div>'}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function loadStats(){try{const db=await openDB();const read=name=>new Promise((res,rej)=>{if(!db.objectStoreNames.contains(name))return res([]);const tx=db.transaction(name,'readonly'),r=tx.objectStore(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)});const contracts=await read('contracts'),people=await read('people');db.close();$('statContracts').textContent=fa(contracts.length);$('statPeople').textContent=fa(people.length);$('recentContracts').innerHTML=contracts.sort((a,b)=>(b.updatedAt||b.createdAt||'').localeCompare(a.updatedAt||a.createdAt||'')).slice(0,6).map(r=>'<div class="list-item"><span><b>'+String(r.code||r.id||'پرونده').replace(/[&<>"]/g,'')+'</b><br><span class="muted">'+String(r.fields?.sellerName||r.fields?.partyA||r.title||'قرارداد').replace(/[&<>"]/g,'')+'</span></span><span class="status">'+String(({draft:'پیش‌نویس',submitted:'در انتظار بررسی',approved:'تأییدشده',rejected:'نیازمند اصلاح'})[r.status]||r.status||'ثبت‌شده')+'</span></div>').join('')||'<div class="list-item muted">پرونده‌ای ثبت نشده است.</div>'}catch(e){$('statContracts').textContent='—';$('statPeople').textContent='—';$('recentContracts').textContent='بانک اطلاعاتی مرورگر در دسترس نیست.'}
+let leads=[];try{leads=JSON.parse(localStorage.getItem('taavonmelk_ronika_leads_v1')||'[]')}catch{}$('statLeads').textContent=fa(leads.length);
+let templates=[];try{templates=JSON.parse(localStorage.getItem('qarardad_contract_templates_v1')||'[]')}catch{}$('statTemplates').textContent=fa(templates.length);
+}
+function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('systemView').style.display=view==='system'?'block':'none';$('workspace').classList.remove('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('topSubtitle').textContent=view==='system'?'زیرساخت، پشتیبان و وضعیت API':'گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها'}
+function openModule(src,title){$('homeView').classList.add('hidden');$('systemView').style.display='none';$('workspace').classList.add('active');$('workspaceTitle').textContent=title;$('moduleFrame').src=src;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.title===title));$('topSubtitle').textContent=title;log('ورود به '+title)}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.src)openModule(b.dataset.src,b.dataset.title);else showView(b.dataset.view||'home')}));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.open,b.dataset.title)));
+$('closeWorkspace').onclick=()=>{ $('moduleFrame').src='about:blank';showView('home')};
+$('refreshBtn').onclick=()=>{loadStats();log('به‌روزرسانی نمای مدیریتی')};
+$('logoutBtn').onclick=()=>{sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');sessionStorage.removeItem('qarardad_admin_session');location.replace('../../index.html')};
+async function blobToBase64(blob){return new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)})}
+async function packRecord(r){const c={...r,attachments:[]};for(const a of r.attachments||[])c.attachments.push({...a,blob:undefined,base64:a.blob?await blobToBase64(a.blob):null});return c}
+async function makeBackup(){const data={format:'taavonmelk-admin-backup-v1',createdAt:new Date().toISOString(),localStorage:{},contracts:[],people:[]};['taavonmelk_ronika_settings_v1','taavonmelk_ronika_leads_v1','taavonmelk_ronika_contract_template_v1','taavonmelk_ronika_contracts_v1','qarardad_contract_templates_v1','taavonmelk_admin_activity_v1'].forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)data.localStorage[k]=v}catch{}});const db=await openDB();for(const name of ['contracts','people']){if(!db.objectStoreNames.contains(name))continue;const arr=await new Promise((res,rej)=>{const r=db.transaction(name,'readonly').objectStore(name).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)});if(name==='contracts'){for(const r of arr)data.contracts.push(await packRecord(r))}else data.people=arr}db.close();const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='پشتیبان-مدیریت-تعاون-ملک-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('backupMessage').textContent='فایل پشتیبان آماده شد.';log('تهیه نسخه پشتیبان')}
+$('backupBtn').onclick=makeBackup;$('backupBtn2').onclick=makeBackup;
+$('restoreFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='taavonmelk-admin-backup-v1')throw new Error('قالب پشتیبان معتبر نیست');if(!confirm('بازیابی انجام شود؟ پرونده‌های هم‌شماره بازنویسی خواهند شد.'))return;for(const [k,v] of Object.entries(d.localStorage||{}))localStorage.setItem(k,v);const db=await openDB();for(const [name,items] of [['contracts',d.contracts||[]],['people',d.people||[]]]){if(!db.objectStoreNames.contains(name))continue;for(const item of items){if(name==='contracts')for(const a of item.attachments||[]){if(a.base64){const raw=atob(a.base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);a.blob=new Blob([bytes],{type:a.type||'application/octet-stream'});delete a.base64}}db.transaction(name,'readwrite').objectStore(name).put(item)}}db.close();$('backupMessage').textContent='بازیابی داده‌ها انجام شد.';loadStats();log('بازیابی نسخه پشتیبان')}catch(err){$('backupMessage').textContent='بازیابی ناموفق: '+err.message}e.target.value=''});
+$('checkApi').onclick=async()=>{const el=$('apiMessage');el.textContent='در حال بررسی…';try{const u=new URL('../../api/health.php',location.href);const r=await fetch(u,{cache:'no-store'});const d=await r.json();$('apiStatus').textContent=r.ok?'پاسخ دریافت شد':'خطا';el.textContent='پاسخ API: '+(d.status||r.status)+' · این بررسی به‌تنهایی به معنای اتصال کامل داده‌ها نیست.'}catch(e){$('apiStatus').textContent='در دسترس نیست';el.textContent='API در این محیط پاسخ نداد؛ GitHub Pages اجرای PHP را پشتیبانی نمی‌کند.'}};
+renderLog();loadStats();
+})();
+</script>
+</body></html>
