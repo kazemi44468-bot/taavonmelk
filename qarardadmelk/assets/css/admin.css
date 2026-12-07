@@ -20,3 +20,6 @@
 .template-summary b{color:#173b35}.template-summary p,.template-summary li{font-size:11px;color:#68766e;line-height:1.9}.template-summary ul{margin:7px 0;padding-right:18px}.template-actions{display:flex;flex-direction:column;gap:8px;min-width:180px}.template-preview{border:1px solid #dce4df;border-radius:10px;overflow:hidden;background:#eef2ee}.template-preview iframe{display:block;width:100%;height:760px;border:0;background:white}
 @media(max-width:850px){.overview-grid{grid-template-columns:1fr 1fr}.overview-feature{grid-column:1/-1}.template-summary{align-items:stretch;flex-direction:column}.template-actions{flex-direction:row;flex-wrap:wrap}}
 @media(max-width:600px){.overview-grid{grid-template-columns:1fr}.overview-feature{grid-column:auto}.quick-action{display:flex;width:100%;margin-left:0}.template-preview iframe{height:620px}}
+
+/* Admin interface links are never underlined. */
+a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
