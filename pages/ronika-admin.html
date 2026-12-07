@@ -116,6 +116,9 @@ $('loginBtn').onclick=login;$('pinInput').addEventListener('keydown',e=>{if(e.ke
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
 function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
+ if(!(Number(settings.basePrice)>0)) settings.basePrice=Math.max(0,Number(settings.price||defaults.price)-Number(settings.fee||0));
+ settings.price=Number(settings.basePrice)+Number(settings.fee||0);
+ put(SETTINGS,settings);
  $('setPrice').value=settings.basePrice;$('setFee').value=settings.fee;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
  $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
