@@ -146,6 +146,7 @@
     }else if(templateFrame){templateFrame.src='about:blank'}
   }
   templateSelect?.addEventListener('change',applyContractTemplate);
+  const requestedTemplate=new URLSearchParams(location.search).get('template');if(requestedTemplate&&templateSelect&&Array.from(templateSelect.options).some(o=>o.value===requestedTemplate))templateSelect.value=requestedTemplate;
   document.querySelectorAll('[data-select-template]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();if(templateSelect){templateSelect.value=card.dataset.selectTemplate;applyContractTemplate()}}));
   window.addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data?.type==='contract-template-back'){if(templateSelect){templateSelect.value='purchase';applyContractTemplate()}}if(e.data?.type==='contract-template-saved'){const s=$('#saveStatus');if(s)s.textContent='قرارداد الگو با شناسه '+e.data.code+' در بانک قراردادها ذخیره شد.'}});
   renderBarcode(getVal('contractNo')||getVal('docNo')||'پیش‌نویس');
