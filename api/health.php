@@ -17,18 +17,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(405, ['ok' => false, 'message' => 'فقط درخواست POST مجاز است.']);
 }
 
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+// تشخیص HTTPS در هاست مستقیم و پشت پراکسی‌های رایج (cPanel، Cloudflare و reverse proxy)
+$forwardedProto = strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+$cfVisitor = json_decode((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), true);
+$isHttps = (
+    (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || (string)($_SERVER['SERVER_PORT'] ?? '') === '443'
+    || strtolower((string)($_SERVER['REQUEST_SCHEME'] ?? '')) === 'https'
+    || $forwardedProto === 'https'
+    || strtolower((string)($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+    || strtolower((string)($_SERVER['HTTP_FRONT_END_HTTPS'] ?? '')) === 'on'
+    || (is_array($cfVisitor) && strtolower((string)($cfVisitor['scheme'] ?? '')) === 'https')
+);
 if (!$isHttps) {
-    respond(400, ['ok' => false, 'message' => 'برای ارسال امن رمز دیتابیس، پنل را فقط با HTTPS باز کنید.']);
+    respond(400, ['ok' => false, 'code' => 'HTTPS_REQUIRED', 'message' => 'ارتباط امن تشخیص داده نشد. پنل را با نشانی https:// دامنه خود باز کنید؛ اگر نشانی HTTPS است، تنظیم SSL یا پراکسی هاست باید بررسی شود.']);
 }
 
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
 if ($origin !== '') {
-    $originHost = (string)(parse_url($origin, PHP_URL_HOST) ?? '');
-    $requestHost = (string)($_SERVER['HTTP_HOST'] ?? '');
-    if ($originHost === '' || strcasecmp($originHost, $requestHost) !== 0) {
-        respond(403, ['ok' => false, 'message' => 'مبدأ درخواست مجاز نیست.']);
+    $originHost = strtolower((string)(parse_url($origin, PHP_URL_HOST) ?? ''));
+    $requestHost = strtolower((string)(parse_url('//' . (string)($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST) ?? ''));
+    if ($originHost === '' || $requestHost === '' || !hash_equals($requestHost, $originHost)) {
+        respond(403, ['ok' => false, 'code' => 'ORIGIN_MISMATCH', 'message' => 'مبدأ درخواست با دامنه هاست یکسان نیست. پنل و API باید روی یک دامنه باشند.']);
     }
 }
 
