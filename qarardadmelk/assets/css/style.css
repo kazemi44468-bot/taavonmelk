@@ -167,3 +167,6 @@ body{background:#edf1ed url('../images/bac2.png') center top/cover fixed!importa
  .print-sign-line{height:6mm;display:flex;align-items:flex-end;border-bottom:.4pt dotted #555;font-size:6.5pt;white-space:nowrap}
  .print-finger{height:8mm;border:1px dashed #999;border-radius:1mm;display:flex;align-items:center;justify-content:center;color:#555;font-size:6pt;white-space:nowrap}
 }
+
+/* Links remain clean and un-underlined throughout the site. */
+a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
