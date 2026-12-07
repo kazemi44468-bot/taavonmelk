@@ -205,10 +205,11 @@ if(!(Number(settings.basePrice)>0)) settings.basePrice=Math.max(0,Number(setting
 settings.price=Number(settings.basePrice)+Number(settings.fee||0);
 put(SETTINGS,settings);
 function login(){
- if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ sessionStorage.setItem('taavonmelk_admin_session','1');sessionStorage.setItem('taavonmelk_admin_user','مدیر پروژه رونیکا');$('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();return; }
+ if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();return; }
  const entered=$('pinInput').value,stored=localStorage.getItem(PIN);
  if(!stored){if(entered.length<4){$('loginMsg').textContent='برای اولین ورود، رمزی حداقل ۴ رقمی انتخاب کنید.';return;}localStorage.setItem(PIN,entered);}
  else if(entered!==stored){$('loginMsg').textContent='رمز واردشده صحیح نیست.';return;}
+ sessionStorage.setItem('taavonmelk_admin_session','1');sessionStorage.setItem('taavonmelk_admin_user','مدیر پروژه رونیکا');
  $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();
 }
 if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }
