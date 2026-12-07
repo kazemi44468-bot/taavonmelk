@@ -17,6 +17,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(405, ['ok' => false, 'message' => 'فقط درخواست POST مجاز است.']);
 }
 
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+if (!$isHttps) {
+    respond(400, ['ok' => false, 'message' => 'برای ارسال امن رمز دیتابیس، پنل را فقط با HTTPS باز کنید.']);
+}
+
+$origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+if ($origin !== '') {
+    $originHost = (string)(parse_url($origin, PHP_URL_HOST) ?? '');
+    $requestHost = (string)($_SERVER['HTTP_HOST'] ?? '');
+    if ($originHost === '' || strcasecmp($originHost, $requestHost) !== 0) {
+        respond(403, ['ok' => false, 'message' => 'مبدأ درخواست مجاز نیست.']);
+    }
+}
+
 $contentType = strtolower((string)($_SERVER['CONTENT_TYPE'] ?? ''));
 if (strpos($contentType, 'application/json') === false) {
     respond(415, ['ok' => false, 'message' => 'نوع درخواست معتبر نیست.']);
