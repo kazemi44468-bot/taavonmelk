@@ -162,13 +162,15 @@ $('checkDbHost').onclick=async()=>{
   }
   const response=await fetch(dbHealthUrl.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
   const raw=await response.text();
-  let result={};try{result=JSON.parse(raw)}catch(e){}
-  if(response.status===405||response.ok){
-   $('dbConfigMsg').textContent='PHP روی هاست اجرا می‌شود و مسیر API پاسخ می‌دهد. اکنون رمز دیتابیس را وارد و آزمون اتصال واقعی را اجرا کنید.';
+  let result=null;try{result=JSON.parse(raw)}catch(e){}
+  if(response.status===405&&result&&result.ok===false&&result.message){
+   $('dbConfigMsg').textContent='آمادگی اولیه تأیید شد: PHP فعال است و API پاسخ معتبر می‌دهد. اکنون رمز دیتابیس را وارد و آزمون اتصال واقعی را اجرا کنید.';
   }else if(response.status===404){
    $('dbConfigMsg').textContent='فایل API در مسیر مورد انتظار پیدا نشد: '+dbHealthUrl.pathname+'؛ پوشه api باید کنار پوشه pages قرار داشته باشد.';
+  }else if(!result){
+   $('dbConfigMsg').textContent='پاسخ API قابل شناسایی نیست؛ احتمالاً PHP اجرا نمی‌شود یا سرور به‌جای JSON یک صفحه HTML برمی‌گرداند. اجرای PHP و مسیر فایل health.php را بررسی کنید.';
   }else{
-   $('dbConfigMsg').textContent=result.message||('پاسخ هاست دریافت شد (HTTP '+response.status+'). فایل PHP، مجوزها و تنظیمات هاست را بررسی کنید.');
+   $('dbConfigMsg').textContent=result.message||('پاسخ هاست دریافت شد (HTTP '+response.status+'). فایل PHP و تنظیمات هاست را بررسی کنید.');
   }
  }catch(error){
   $('dbConfigMsg').textContent='ارتباط با API برقرار نشد. بررسی کنید پوشه api در کنار pages بارگذاری شده و دامنه با HTTPS در دسترس است. جزئیات: '+(error.message||'خطای شبکه');
@@ -185,8 +187,9 @@ $('testDbConnection').onclick=async()=>{
  $('testDbConnection').disabled=true;$('testDbConnection').textContent='در حال آزمون اتصال...';$('dbConfigMsg').textContent='در حال برقراری ارتباط با MariaDB از طریق PHP هاست...';
  try{
   const response=await fetch(dbHealthUrl.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
-  const result=await response.json();
-  if(!response.ok||!result.ok)throw new Error(result.message||'اتصال برقرار نشد.');
+  const raw=await response.text();
+  let result;try{result=JSON.parse(raw)}catch(e){throw new Error('پاسخ API معتبر نیست؛ اجرای PHP و مسیر api/health.php را بررسی کنید.');}
+  if(!response.ok||!result.ok)throw new Error(result.message||('پاسخ ناموفق سرور (HTTP '+response.status+').'));
   $('dbConfigMsg').textContent='اتصال واقعی برقرار شد؛ نسخه سرور: '+(result.serverVersion||'MariaDB')+'؛ کدگذاری اتصال: '+(result.charset||'utf8mb4')+'.';
  }catch(error){$('dbConfigMsg').textContent='اتصال برقرار نشد: '+(error.message||'خطای ارتباط با API');}
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی';}
