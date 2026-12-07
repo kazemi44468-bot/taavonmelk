@@ -571,7 +571,7 @@ function templateStarterHtml(title,project){return '<!doctype html><html lang="f
 const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1',DBPROFILE='taavonmelk_ronika_db_profile_v1';
 const defaults={basePrice:290000000,price:305000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
-const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
+const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let settings=get(SETTINGS,defaults),leads=get(LEADS,[]),dbPasswordDraft='';
@@ -589,7 +589,7 @@ function login(){
 }
 if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }window.addEventListener('central-admin-authenticated',()=>{$('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render()});
 $('loginBtn').onclick=login;$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
+document.querySelectorAll('#module-ronika .admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#module-ronika .admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#module-ronika .admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
 function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  if(!(Number(settings.basePrice)>0)) settings.basePrice=Math.max(0,Number(settings.price||defaults.price)-Number(settings.fee||0));
@@ -779,7 +779,7 @@ renderLog();loadStats();
 <script>
 
 (function(){
-if(sessionStorage.getItem('taavonmelk_admin_session')!=='1'){location.replace('index.html');return;}document.documentElement.classList.add('admin-embedded');
+document.documentElement.classList.add('admin-embedded');
 const $=id=>document.getElementById(id);
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 const normId=n=>String(n||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
