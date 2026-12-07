@@ -1,5 +1,5 @@
 (()=>{'use strict';
-if(!new URLSearchParams(location.search).has('embedded')){location.replace('../pages/admin/index.html');return;}
+if(!new URLSearchParams(location.search).has('embedded')){location.replace('../pages/admin/index.html');return;}document.documentElement.classList.add('admin-embedded');
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const DB='qarardad_local_v1',VERSION=2;let currentUser=null,records=[],activeRecord=null;
 const labels={sellerName:'نام فروشنده',sellerPhone:'موبایل فروشنده',sellerId:'کد ملی فروشنده',buyerName:'نام خریدار',buyerPhone:'موبایل خریدار',buyerId:'کد ملی خریدار',contractNo:'شماره قرارداد',contractDate:'تاریخ قرارداد',docPlace:'محل تنظیم',propertyAddress:'نشانی ملک',unitNo:'شماره واحد',priceNumber:'مبلغ قرارداد',paymentSum:'جمع پرداخت‌ها',witnessOne:'شاهد اول',witnessOnePhone:'موبایل شاهد اول',witnessTwo:'شاهد دوم',witnessTwoPhone:'موبایل شاهد دوم'};
