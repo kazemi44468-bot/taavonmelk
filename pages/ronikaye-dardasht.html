@@ -251,7 +251,6 @@ leadForm.addEventListener('submit',e=>{
   const key='taavonmelk_ronika_leads_v1';
   const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(lead);localStorage.setItem(key,JSON.stringify(all));
  }catch(err){}
- const msg='پیش‌ثبت‌نام پروژه رونیکای دردشت\nنام: '+lead.name+'\nشماره تماس: '+lead.phone+'\nتعداد توکن: '+lead.tokens+'\nمتراژ: '+lead.meters+' مترمربع\nدرخواست: '+lead.request+'\nروش ارتباط: '+lead.channel+'\nتوضیحات: '+(lead.details||'—');
  let url='';
  if(lead.channel==='پیام‌رسان بله')url='https://ble.ir/09394384241';
  if(lead.channel==='پیام‌رسان ایتا')url='https://eitaa.com/09394384241';
