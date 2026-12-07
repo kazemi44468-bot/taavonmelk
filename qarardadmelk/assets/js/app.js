@@ -129,6 +129,24 @@
   ['contractNo','docNo'].forEach(name=>{const el=$('[name="'+name+'"]');if(el){el.readOnly=true;el.placeholder='کد یکتا هنگام ذخیره به‌صورت خودکار تخصیص می‌یابد'}});
   const code39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnnn','I':'nnwnnwwnnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn','*':'nwnnwnwnn'};
   function renderBarcode(code){const host=$('#contractBarcode');if(!host)return;const value='*'+code.toUpperCase().replace(/[^A-Z0-9. $/+%-]/g,'-')+'*';let x=4,rects='';for(const ch of value){const pat=code39[ch]||code39['-'];for(let i=0;i<pat.length;i++){const w=pat[i]==='w'?3:1;if(i%2===0)rects+='<rect x="'+x+'" y="1" width="'+w+'" height="30" fill="#172e27"/>';x+=w}x+=1}host.innerHTML='<svg viewBox="0 0 '+(x+4)+' 42" role="img" aria-label="بارکد '+code+'">'+rects+'<text x="'+((x+4)/2)+'" y="40" text-anchor="middle" font-size="8" fill="#172e27">'+code+'</text></svg>'}
+  const templateSelect=$('#contractTemplateSelect');
+  const templateWorkspace=$('#templateWorkspace'),templateFrame=$('#contractTemplateFrame');
+  const standardWorkspace=$('.workspace'),workflowActions=$('.workflow-actions'),bottomActions=$('.bottom-actions');
+  function applyContractTemplate(){
+    const selected=templateSelect?.value||'purchase';
+    const useProjectTemplate=selected==='vardavard';
+    if(templateWorkspace)templateWorkspace.hidden=!useProjectTemplate;
+    if(standardWorkspace)standardWorkspace.hidden=useProjectTemplate;
+    if(workflowActions)workflowActions.hidden=useProjectTemplate;
+    if(bottomActions)bottomActions.hidden=useProjectTemplate;
+    if(useProjectTemplate){
+      const project=$('[name="contractProject"]');if(project)project.value='اساتید وردآورد';
+      if(templateFrame&& !templateFrame.src.includes('asatid-vardavard.html?draft=1&embed=1'))templateFrame.src='templates/asatid-vardavard.html?draft=1&embed=1';
+      templateWorkspace?.scrollIntoView({behavior:'smooth',block:'start'});
+    }else if(templateFrame){templateFrame.src='about:blank'}
+  }
+  templateSelect?.addEventListener('change',applyContractTemplate);
+  window.addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data?.type==='contract-template-back'){if(templateSelect){templateSelect.value='purchase';applyContractTemplate()}}if(e.data?.type==='contract-template-saved'){const s=$('#saveStatus');if(s)s.textContent='قرارداد الگو با شناسه '+e.data.code+' در بانک قراردادها ذخیره شد.'}});
   renderBarcode(getVal('contractNo')||getVal('docNo')||'پیش‌نویس');
   async function save(status){const btn=status==='submitted'?$('#submitContract'):$('#saveDraft');if(btn)btn.disabled=true;const statusEl=$('#saveStatus');try{const now=new Date().toISOString();const code=await contractCode();const record={id:window.currentContractId||crypto.randomUUID(),code,status,fields:collectFields(),attachments,createdAt:window.currentCreatedAt||now,updatedAt:now,submittedAt:status==='submitted'?now:null,history:[{status,at:now,by:'متقاضی'}]};await savePeopleFromFields(record.fields);await put('contracts',record);window.currentContractId=record.id;window.currentCreatedAt=record.createdAt;if(statusEl)statusEl.textContent=status==='submitted'?'درخواست با موفقیت در حافظه محلی این مرورگر ثبت شد. شماره پیگیری: '+record.code:'پیش‌نویس در همین مرورگر ذخیره شد. شماره پرونده: '+record.code}catch(e){console.error(e);if(statusEl)statusEl.textContent='ذخیره انجام نشد؛ فضای ذخیره‌سازی مرورگر یا مجوز آن را بررسی کنید.';alert('ذخیره اطلاعات ناموفق بود: '+e.message)}finally{if(btn)btn.disabled=false}}
   $('#saveDraft')?.addEventListener('click',()=>save('draft'));
@@ -137,5 +155,5 @@
   window.addEventListener('beforeprint',()=>$$('input[required]').forEach(el=>el.classList.toggle('print-missing',!el.value.trim())));
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox]):not([type=radio])')&&!e.target.closest('.payment-table'))e.preventDefault()});
   async function loadExisting(){const params=new URLSearchParams(location.search),id=params.get('record');if(!id)return;try{const r=await get('contracts',id);if(!r)return;window.currentContractId=r.id;window.currentCreatedAt=r.createdAt;window.currentContractCode=r.code||null;const fields=r.fields||{};$$('input,textarea,select').forEach(el=>{if(!el.name||fields[el.name]===undefined)return;const v=fields[el.name];if(el.type==='checkbox'||el.type==='radio'){el.checked=Array.isArray(v)?v.includes(el.value):v===el.value}else if(Array.isArray(v)){const peers=$$('[name="'+el.name+'"]');el.value=v[peers.indexOf(el)]??''}else el.value=v});attachments=Array.isArray(r.attachments)?r.attachments:[];renderAttachments();if($('#saveStatus'))$('#saveStatus').textContent='پرونده '+r.code+' برای بازبینی بارگذاری شد.';renderBarcode(r.code||'');if(params.get('view')==='1'){ $$('input,textarea,select,button').forEach(el=>{if(!el.matches('#printTop,#printBottom,#showGuide,#closeGuide,#guidePrint'))el.disabled=true}); ['saveDraft','submitContract','clearForm'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true}); const title=$('.intro h1');if(title)title.textContent='نمایش پرونده قرارداد';}if(params.get('print')==='1')setTimeout(()=>window.print(),900)}catch(e){console.error('بارگذاری پرونده ناموفق بود',e)}}
-  renumber();updateSum();renderAttachments();loadPeopleBank();loadExisting();
+  renumber();updateSum();renderAttachments();loadPeopleBank();loadExisting().then(()=>{if(templateSelect&&templateSelect.value==='vardavard')applyContractTemplate()});
 })();
