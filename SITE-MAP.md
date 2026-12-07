@@ -6,18 +6,18 @@
 - `index.html`
 
 ## ۲. بازار
-- مرکز بازار → `pages/market.html`
-- خرید ملک → `pages/buy.html`
-- فروش و عرضه → `pages/sell.html`
-- املاک → `pages/properties.html`
-- ثبت عرضه / تقاضا → `pages/requests.html` (یک صفحه دو بخشی با تب خرید/سرمایه‌گذاری و عرضه/فروش)
+- مرکز بازار → `pages/market/market.html`
+- خرید ملک → `pages/market/buy.html`
+- فروش و عرضه → `pages/market/sell.html`
+- املاک → `pages/market/properties.html`
+- ثبت عرضه / تقاضا → `pages/market/requests.html` (یک صفحه دو بخشی با تب خرید/سرمایه‌گذاری و عرضه/فروش)
 
 ## ۳. پروژه‌ها
-- پروژه‌های تعاونی → `pages/projects.html`
-- تعاونی‌ها → `pages/cooperatives.html`
+- پروژه‌های تعاونی → `pages/projects/projects.html`
+- تعاونی‌ها → `pages/projects/cooperatives.html`
 
 ## ۴. سرمایه‌گذاری
-- فرصت‌های سرمایه‌گذاری → `pages/investment.html`
+- فرصت‌های سرمایه‌گذاری → `pages/investment/investment.html`
 - خرید متری → بخش `#meter` از صفحه سرمایه‌گذاری
 - سهام و سهم ملکی → بخش `#share` از صفحه سرمایه‌گذاری
 - توکن ملکی → بخش `#token` از صفحه سرمایه‌گذاری
@@ -26,36 +26,36 @@
 > این چهار مورد باید در خود صفحه سرمایه‌گذاری بخش محتوایی مشخص و قابل دسترسی داشته باشند؛ لینک بدون محتوای مقصد مجاز نیست.
 
 ## ۵. قرارداد و اطمینان
-- مرکز قراردادها → `pages/contracts.html`
-- اعتبارسنجی → `pages/verification.html`
-- تضمین معامله → `pages/guarantee.html`
-- مدیریت اطمینان → `pages/trust.html`
+- مرکز قراردادها → `pages/contracts/contracts.html`
+- اعتبارسنجی → `pages/assurance/verification.html`
+- تضمین معامله → `pages/assurance/guarantee.html`
+- مدیریت اطمینان → `pages/assurance/trust.html`
 
 ## ۶. استعلام
-- مرکز استعلام → `pages/inquiry.html`
-- استعلام قرارداد → `pages/inquiry.html#contract`
-- استعلام ملک → `pages/inquiry.html#property`
-- استعلام پروژه → `pages/inquiry.html#project`
-- استعلام تعاونی → `pages/inquiry.html#cooperative`
+- مرکز استعلام → `pages/assurance/inquiry.html`
+- استعلام قرارداد → `pages/assurance/inquiry.html#contract`
+- استعلام ملک → `pages/assurance/inquiry.html#property`
+- استعلام پروژه → `pages/assurance/inquiry.html#project`
+- استعلام تعاونی → `pages/assurance/inquiry.html#cooperative`
 
 ## ۷. تعاونی‌ها
-- خدمات اختصاصی تعاونی‌ها → `pages/cooperatives.html`
-- پروژه‌ها → `pages/projects.html`
-- همکاری و شبکه → `pages/network.html`
+- خدمات اختصاصی تعاونی‌ها → `pages/projects/cooperatives.html`
+- پروژه‌ها → `pages/projects/projects.html`
+- همکاری و شبکه → `pages/company/network.html`
 
 ## ۸. حقوقی
-- خدمات حقوقی → `pages/legal.html`
+- خدمات حقوقی → `pages/company/legal.html`
 
 ## ۹. شبکه تخصصی
-- شبکه تخصصی → `pages/network.html`
+- شبکه تخصصی → `pages/company/network.html`
 
 ## ۱۰. دانش
-- مرکز دانش → `pages/knowledge.html`
+- مرکز دانش → `pages/knowledge/knowledge.html`
 
 ## ۱۱. صفحات عمومی
-- درباره ما → `pages/about.html`
-- تماس با ما → `pages/contact.html`
-- ورود / ثبت‌نام → `pages/login.html`
+- درباره ما → `pages/company/about.html`
+- تماس با ما → `pages/company/contact.html`
+- ورود / ثبت‌نام → `pages/account/login.html`
 
 ## ساختار فشرده منوی بالایی
 - خانه
@@ -79,6 +79,21 @@
 ## قواعد ساختار
 1. منوی بالای همه صفحات از `assets/js/site.js` ساخته می‌شود.
 2. هیچ آیتم منویی نباید به صفحه ناموجود یا محتوای خالی لینک شود.
-3. ثبت عرضه و ثبت تقاضا یک مقصد واحد دارد و از `pages/requests.html` استفاده می‌کند.
+3. ثبت عرضه و ثبت تقاضا یک مقصد واحد دارد و از `pages/market/requests.html` استفاده می‌کند.
 4. هویت خدماتی تعاون ملک بر مدیریت یکپارچه خرید، فروش، پروژه، تعاونی، قرارداد و اطمینان معامله استوار است.
 5. استعلام یک بخش رسمی و مستقل سایت است و باید در توسعه‌های بعدی گسترش یابد.
+
+
+## ساختار پوشه‌ای صفحات
+
+- `pages/market/` — بازار، خرید، فروش و ثبت عرضه/تقاضا
+- `pages/projects/` — پروژه‌ها، تعاونی‌ها و پنل رونیکای دردشت
+- `pages/investment/` — فرصت‌های سرمایه‌گذاری
+- `pages/contracts/` — مرکز قراردادها و نمونه قرارداد فروش
+- `pages/assurance/` — استعلام، اعتبارسنجی، تضمین و مدیریت اطمینان
+- `pages/knowledge/` — مرکز دانش و راهنماها
+- `pages/account/` — ورود و ثبت‌نام
+- `pages/company/` — معرفی گروه، خدمات، حقوقی و شبکه تخصصی
+- `pages/media/` — گالری تصاویر و فیلم‌ها
+
+مسیرهای قبلی در `pages/*.html` به‌عنوان مسیرهای سازگار نگهداری شده‌اند و به صفحات دسته‌بندی‌شده هدایت می‌شوند.
