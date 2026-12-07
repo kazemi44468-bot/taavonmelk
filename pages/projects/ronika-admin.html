@@ -193,6 +193,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </main>
 <script>
 (()=>{
+if(!new URLSearchParams(location.search).has('embedded')){location.replace('../admin/index.html');return;}
 const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1',DBPROFILE='taavonmelk_ronika_db_profile_v1';
 const defaults={basePrice:290000000,price:305000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
