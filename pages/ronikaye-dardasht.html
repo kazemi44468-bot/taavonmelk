@@ -159,15 +159,15 @@
 </section>
 
 <section class="ronika-pane" id="pane-calculator">
- <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p>قیمت قطعی هر توکن ۲۹۰ میلیون تومان؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
+ <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p id="priceSummary">قیمت نهایی هر توکن ۳۰۵ میلیون تومان، شامل کارمزد؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
  <div class="ronika-calculator"><div class="ronika-calc-grid">
   <label class="ronika-field">تعداد توکن (مترمربع)<input id="tokenCount" type="number" min="1" step="1" value="1" inputmode="numeric"><small>هر توکن برابر یک مترمربع است.</small></label>
-  <label class="ronika-field">قیمت هر توکن<input id="tokenPrice" type="text" value="۲۹۰٬۰۰۰٬۰۰۰ تومان" readonly></label>
+  <label class="ronika-field">قیمت هر توکن<input id="tokenPrice" type="text" value="۳۰۵٬۰۰۰٬۰۰۰ تومان" readonly></label>
  </div>
  <div class="ronika-results">
   <div class="ronika-result"><span>تعداد مترمربع</span><b id="outTokens">۱</b></div>
-  <div class="ronika-result"><span>مبلغ کل قرارداد</span><b id="outTotal">۲۹۰ میلیون تومان</b></div>
-  <div class="ronika-result"><span>مبلغ مرحله نخست</span><b id="outInitial">۸۷٫۵ میلیون تومان</b></div>
+  <div class="ronika-result"><span>مبلغ کل قرارداد</span><b id="outTotal">۳۰۵ میلیون تومان</b></div>
+  <div class="ronika-result"><span>مبلغ مرحله نخست</span><b id="outInitial">۷۶٫۲۵ میلیون تومان</b></div>
  </div>
  <div class="ronika-customer-total">مبلغ نمایش‌داده‌شده، مبلغ پیش‌پرداخت نقدی برای تعداد توکن انتخابی است.</div>
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
@@ -237,6 +237,8 @@ function calc(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1));
  const total=count*price, initial=total*down/100;
  $('outTokens').textContent=fmt(count);
+ $('tokenPrice').value=fmt(price)+' تومان';
+ $('priceSummary').textContent='قیمت نهایی هر توکن '+fmt(price)+' تومان، شامل کارمزد؛ پیش‌پرداخت نقدی تا '+(cfg.due||'۳۰ آذر ۱۴۰۵')+' و هفت قسط شش‌ماهه';
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
  $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
