@@ -1114,7 +1114,7 @@
 
 <script>
 (function(){
-const params=new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);if(window.frameElement?.dataset?.draftEmbed){params.set('draft','1');params.set('embed','1')}
 const DB='qarardad_local_v1',VERSION=2;
 window.templateFieldValues={};
 const faYear=()=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric'}).format(new Date()).replace(/\u0660/g,'۰');
