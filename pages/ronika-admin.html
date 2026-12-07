@@ -33,7 +33,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 @media(max-width:540px){.admin-wrap{margin:18px auto}.admin-fields{grid-template-columns:1fr}.admin-stat b{font-size:16px}}
 </style></head>
 <body>
-<header class="header"><div class="container nav"><a class="brand" href="../index.html"><span class="brand-mark"><img class="site-brand-logo" src="../assets/images/logo.png" alt=""></span><span>گروه تعاون ملک ایرانیان<small>پنل مدیریت پروژه‌ها</small></span></a><nav class="menu"><div class="menu-item"><a href="ronikaye-dardasht.html">بازگشت به صفحه پروژه</a></div></nav></div></header>
+<header class="header"><div class="container nav"><a class="brand" href="../index.html"><span class="brand-mark"><img class="site-brand-logo" src="../assets/images/logo.png" alt=""></span><span>گروه تعاون ملک ایرانیان<small>پنل مدیریت پروژه‌ها</small></span></a><nav class="menu"><div class="menu-item"><a href="ronikaye-dardasht.html">بازگشت به صفحه پروژه</a></div><div class="menu-item"><a href="video-gallery.html">گالری فیلم‌ها</a></div></nav></div></header>
 <div id="loginBox" class="admin-login">
 <h2>ورود به پنل مدیریت رونیکای دردشت</h2>
 <p>برای استفاده روی همین مرورگر، یک رمز محلی تعریف کنید. این رمزگذاری، احراز هویت امن سروری نیست و از پنل در برابر دسترسی فنی به فایل‌ها یا مرورگر محافظت کامل نمی‌کند.</p>
@@ -124,4 +124,4 @@ $('logout').onclick=()=>{ $('adminApp').classList.add('admin-hidden');$('loginBo
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 })();
 </script>
-</body></html>
+<script src="../assets/js/global-ui.js"></script></body></html>
