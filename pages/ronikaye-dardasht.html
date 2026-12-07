@@ -208,20 +208,22 @@
 (function(){
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
-const price=290000000, fee=15000000;
-const schedule=[
+const defaults={price:290000000,fee:15000000,down:25,schedule:[
  {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},
  {date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},
  {date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},
- {date:'۱ تیر ۱۴۰۹',pct:15}
-];
+ {date:'۱ تیر ۱۴۰۹',pct:15}]};
+let cfg=defaults;
+try{cfg={...defaults,...JSON.parse(localStorage.getItem('taavonmelk_ronika_settings_v1')||'{}')};}catch(e){}
+const price=Number(cfg.price)||defaults.price, fee=Number(cfg.fee)||0, down=Number(cfg.down)||25;
+const schedule=Array.isArray(cfg.schedule)&&cfg.schedule.length===7?cfg.schedule:defaults.schedule;
 function calc(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1));
- const total=count*price, initial=(total*.25)+(count*fee);
+ const total=count*price, initial=(total*down/100)+(count*fee);
  $('outTokens').textContent=fmt(count);
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت</td><td>تا ۳۰ آذر ۱۴۰۵</td><td>۲۵٪</td><td>'+fmt(count*price*.25)+' تومان</td></tr>'+
+ $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪</td><td>'+fmt(count*price*down/100)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(total*s.pct/100)+' تومان</td></tr>').join('');
 }
 $('tokenCount').addEventListener('input',calc);calc();
