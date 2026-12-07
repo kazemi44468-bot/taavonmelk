@@ -223,7 +223,7 @@ function calc(){
  $('outTokens').textContent=fmt(count);
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪</td><td>'+fmt(count*price*down/100)+' تومان</td></tr>'+
+ $('paymentRows').innerHTML='<tr><td>پرداخت مرحله نخست</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪ + هزینه ثبت</td><td>'+fmt(initial)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(total*s.pct/100)+' تومان</td></tr>').join('');
 }
 $('tokenCount').addEventListener('input',calc);calc();
