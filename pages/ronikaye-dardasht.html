@@ -161,7 +161,7 @@
 </section>
 
 <section class="ronika-pane" id="pane-calculator">
- <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p id="priceSummary">قیمت نهایی هر توکن ۳۰۵ میلیون تومان، شامل کارمزد؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
+ <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p id="priceSummary">قیمت پایه هر توکن به‌علاوه کل کارمزد خدمات؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
  <div class="ronika-calculator"><div class="ronika-calc-grid">
   <label class="ronika-field">تعداد توکن (مترمربع)<input id="tokenCount" type="number" min="1" step="1" value="1" inputmode="numeric"><small>هر توکن برابر یک مترمربع است.</small></label>
   <label class="ronika-field">قیمت هر توکن<input id="tokenPrice" type="text" value="۳۰۵٬۰۰۰٬۰۰۰ تومان" readonly></label>
@@ -169,9 +169,9 @@
  <div class="ronika-results">
   <div class="ronika-result"><span>تعداد مترمربع</span><b id="outTokens">۱</b></div>
   <div class="ronika-result"><span>مبلغ کل قرارداد</span><b id="outTotal">۳۰۵ میلیون تومان</b></div>
-  <div class="ronika-result"><span>مبلغ مرحله نخست</span><b id="outInitial">۷۶٫۲۵ میلیون تومان</b></div>
+  <div class="ronika-result"><span>پیش‌پرداخت نقدی</span><b id="outInitial">۷۶٫۲۵ میلیون تومان</b></div>
  </div>
- <div class="ronika-customer-total">مبلغ نمایش‌داده‌شده، مبلغ پیش‌پرداخت نقدی برای تعداد توکن انتخابی است.</div>
+ <div class="ronika-customer-total">مبلغ نمایش‌داده‌شده، ۲۵٪ مبلغ پایه هر توکن به‌علاوه کل کارمزد خدمات، برای تعداد توکن انتخابی است.</div>
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
  <div style="overflow-x:auto"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
  <p class="ronika-note">مبالغ به تومان محاسبه شده‌اند. تاریخ‌های اعلامی و درصدها مبنای نمایش فعلی هستند و متن نهایی قرارداد و رسیدهای پرداخت ملاک تعهد طرفین خواهد بود.</p>
@@ -216,7 +216,7 @@
 (function(){
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
-const defaults={price:305000000,fee:15000000,down:25,schedule:[
+const defaults={basePrice:290000000,price:305000000,fee:15000000,down:25,schedule:[
  {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},
  {date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},
  {date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},
@@ -226,18 +226,17 @@ try{
  const saved=JSON.parse(localStorage.getItem('taavonmelk_ronika_settings_v1')||'null');
  if(saved&&typeof saved==='object'){
   cfg={...defaults,...saved};
-  // نسخه قبلی قیمت پایه ۲۹۰ + کارمزد ۱۵ را به قیمت نهایی ۳۰۵ تبدیل کن.
-  if(Number(saved.price)===290000000&&Number(saved.fee)===15000000){
-   cfg.price=305000000;
-   localStorage.setItem('taavonmelk_ronika_settings_v1',JSON.stringify(cfg));
-  }
+  // مهاجرت تنظیمات قدیمی: قیمت ذخیره‌شده نهایی بوده و مبلغ پایه از کسر کارمزد به‌دست می‌آید.
+  if(!(Number(cfg.basePrice)>0)) cfg.basePrice=Math.max(0,Number(cfg.price||defaults.price)-Number(cfg.fee||0));
+  cfg.price=Number(cfg.basePrice)+Number(cfg.fee||0);
+  localStorage.setItem('taavonmelk_ronika_settings_v1',JSON.stringify(cfg));
  }
 }catch(e){}
-const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=Number(cfg.down)||25;
+const basePrice=Number(cfg.basePrice)>0?Number(cfg.basePrice):defaults.basePrice, fee=Number(cfg.fee)>=0?Number(cfg.fee):defaults.fee, price=basePrice+fee, down=Number(cfg.down)||25;
 const schedule=Array.isArray(cfg.schedule)&&cfg.schedule.length===7?cfg.schedule:defaults.schedule;
 function calc(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1));
- const total=count*price, initial=total*down/100;
+ const total=count*price, initial=count*(basePrice*down/100+fee);
  $('outTokens').textContent=fmt(count);
  $('tokenPrice').value=fmt(price)+' تومان';
  $('priceSummary').textContent='قیمت نهایی هر توکن '+fmt(price)+' تومان، شامل کارمزد؛ پیش‌پرداخت نقدی تا '+(cfg.due||'۳۰ آذر ۱۴۰۵')+' و هفت قسط شش‌ماهه';
