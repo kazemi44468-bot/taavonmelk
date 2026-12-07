@@ -33,7 +33,7 @@
   function refreshPeopleBank(){
     $('[data-person-fill]').forEach(select=>{
       const role=select.dataset.personFill,selected=select.value;
-      select.innerHTML='<option value="">انتخاب از بانک اشخاص</option>'+peopleBank.map(p=>'<option value="'+p.id+'">'+String(p.name||'بدون نام').replace(/[&<>"]/g,'')+' · '+String(p.national||'بدون شناسه')+'</option>').join('');
+      select.innerHTML='<option value="">انتخاب از بانک اشخاص</option>'+peopleBank.map(p=>'<option value="'+p.id+'">'+String(p.name||'بدون نام').replace(/[&<>"]/g,'')+' · '+String(p.national||'بدون شناسه').replace(/[&<>\"]/g,'')+'</option>').join('');
       if(peopleBank.some(p=>p.id===selected))select.value=selected;
     });
   }
