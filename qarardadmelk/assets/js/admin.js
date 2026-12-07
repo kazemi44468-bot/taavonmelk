@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const DB='qarardad_local_v1',VERSION=1;let currentUser=null,records=[],activeRecord=null;
+const DB='qarardad_local_v1',VERSION=2;let currentUser=null,records=[],activeRecord=null;
 const labels={sellerName:'نام فروشنده',sellerPhone:'موبایل فروشنده',sellerId:'کد ملی فروشنده',buyerName:'نام خریدار',buyerPhone:'موبایل خریدار',buyerId:'کد ملی خریدار',contractNo:'شماره قرارداد',contractDate:'تاریخ قرارداد',docPlace:'محل تنظیم',propertyAddress:'نشانی ملک',unitNo:'شماره واحد',priceNumber:'مبلغ قرارداد',paymentSum:'جمع پرداخت‌ها',witnessOne:'شاهد اول',witnessOnePhone:'موبایل شاهد اول',witnessTwo:'شاهد دوم',witnessTwoPhone:'موبایل شاهد دوم'};
 const statusText={draft:'پیش‌نویس',submitted:'در انتظار بررسی',approved:'تأییدشده',rejected:'نیازمند اصلاح / ردشده'};
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -12,8 +12,8 @@ function fa(n){return new Intl.NumberFormat('fa-IR').format(n)}
 function date(s){if(!s)return'—';try{return new Date(s).toLocaleString('fa-IR')}catch{return s}}
 function download(name,blob){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 async function seed(){let user=await get('users','admin');if(!user){user={username:'admin',passwordHash:await hash('124000'),createdAt:new Date().toISOString(),mustChange:true};await put('users',user)}}
-function showDashboard(){ $('#loginView').hidden=true;$('#dashboardView').hidden=false;sessionStorage.setItem('qarardad_admin_session','1');openTab('overview');loadRecords()}
-function logout(){sessionStorage.removeItem('qarardad_admin_session');currentUser=null;$('#dashboardView').hidden=true;$('#loginView').hidden=false;$('#loginPass').value=''}
+function showDashboard(){sessionStorage.setItem('qarardad_admin_session','1');sessionStorage.setItem('taavonmelk_admin_session','1');sessionStorage.setItem('taavonmelk_admin_user',currentUser?.username||'admin');if(new URLSearchParams(location.search).get('central')==='1'){location.replace('../pages/admin/index.html');return;}$('#loginView').hidden=true;$('#dashboardView').hidden=false;openTab('overview');loadRecords()}
+function logout(){sessionStorage.removeItem('qarardad_admin_session');sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');currentUser=null;$('#dashboardView').hidden=true;$('#loginView').hidden=false;$('#loginPass').value=''}
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const username=$('#loginUser').value.trim(),password=$('#loginPass').value;const user=await get('users',username);if(!user||user.passwordHash!==await hash(password)){$('#loginError').textContent='نام کاربری یا رمز عبور صحیح نیست.';return}currentUser=user;$('#loginError').textContent='';showDashboard();if(user.mustChange)openTab('account')});
 $('#logoutBtn').addEventListener('click',logout);
 function openTab(name){$('.admin-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['overview','contracts','vardavard','account','database'].forEach(t=>$('#tab-'+t).hidden=t!==name);if(name==='database')refreshDbInfo()}
