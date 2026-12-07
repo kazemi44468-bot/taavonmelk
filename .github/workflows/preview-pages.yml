@@ -1,4 +1,5 @@
 name: Publish temporary site preview
+# Serves the current static repository as a review preview.
 
 on:
   push:
