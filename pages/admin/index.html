@@ -400,7 +400,7 @@ async function loadSharedData(){
 async function updateStoredStatus(contract,status){
   if(!contract.recordId||!contract.dbRecord)return;
   const map={'پیش‌نویس':'draft','در انتظار بررسی':'submitted','نهایی‌شده':'final','اصلاح‌شده':'revised','فسخ یا ابطال‌شده':'cancelled'};
-  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',3);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
   await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readwrite');const rec=contract.dbRecord;rec.status=map[status]||'draft';rec.updatedAt=new Date().toISOString();rec.history=Array.isArray(rec.history)?rec.history:[];rec.history.push({status:rec.status,at:rec.updatedAt,by:'مدیریت محلی'});tx.objectStore('contracts').put(rec);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
   db.close();contract.dbRecord.status=map[status]||'draft';
 }
@@ -423,7 +423,7 @@ function showTab(tab){
 document.querySelectorAll('.cc-side-item[data-tab]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.tab)}));
 document.querySelectorAll('[data-go]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.go)}));
 async function savePersonRecord(person){
-  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',3);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
   await new Promise((resolve,reject)=>{const tx=db.transaction('people','readwrite');tx.objectStore('people').put(person);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();
 }
 function renderStats(){$('statContracts').textContent=fa(contracts.length);$('statPeople').textContent=fa(people.length);$('statPending').textContent=fa(contracts.filter(c=>c.status==='در انتظار بررسی').length);$('statFinal').textContent=fa(contracts.filter(c=>c.status==='نهایی‌شده').length)}
@@ -791,7 +791,7 @@ function contractPartyName(c,side){const id=side==='seller'?c.a:c.b;return perso
 async function loadSharedData(){
   if(!('indexedDB' in window)){toast('ذخیره‌ساز محلی این مرورگر در دسترس نیست.');return}
   try{
-    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
+    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',3);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
     const read=store=>new Promise((resolve,reject)=>{const tx=db.transaction(store,'readonly'),req=tx.objectStore(store).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});
     const [storedPeople,storedContracts]=await Promise.all([read('people'),read('contracts')]);db.close();
     people.splice(0,people.length,...storedPeople);
@@ -806,7 +806,7 @@ async function loadSharedData(){
 async function updateStoredStatus(contract,status){
   if(!contract.recordId||!contract.dbRecord)return;
   const map={'پیش‌نویس':'draft','در انتظار بررسی':'submitted','نهایی‌شده':'final','اصلاح‌شده':'revised','فسخ یا ابطال‌شده':'cancelled'};
-  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',3);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
   await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readwrite');const rec=contract.dbRecord;rec.status=map[status]||'draft';rec.updatedAt=new Date().toISOString();rec.history=Array.isArray(rec.history)?rec.history:[];rec.history.push({status:rec.status,at:rec.updatedAt,by:'مدیریت محلی'});tx.objectStore('contracts').put(rec);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
   db.close();contract.dbRecord.status=map[status]||'draft';
 }
@@ -829,7 +829,7 @@ function showTab(tab){
 document.querySelectorAll('.cc-side-item[data-tab]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.tab)}));
 document.querySelectorAll('[data-go]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.go)}));
 async function savePersonRecord(person){
-  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',2);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('qarardad_local_v1',3);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})}});
   await new Promise((resolve,reject)=>{const tx=db.transaction('people','readwrite');tx.objectStore('people').put(person);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();
 }
 function renderStats(){$('statContracts').textContent=fa(contracts.length);$('statPeople').textContent=fa(people.length);$('statPending').textContent=fa(contracts.filter(c=>c.status==='در انتظار بررسی').length);$('statFinal').textContent=fa(contracts.filter(c=>c.status==='نهایی‌شده').length)}
