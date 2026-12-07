@@ -71,7 +71,22 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <div class="admin-card"><h2>فهرست درخواست‌ها</h2><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>متراژ</th><th>نوع درخواست</th><th>روش ارتباط</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
-<div class="admin-card"><h2>مدیریت پایگاه داده گروه تعاون ملک ایرانیان</h2><p>این بخش فعلاً مخزن محلی همین مرورگر است و به سایر وب‌سایت‌ها یا هاست متصل نیست. ساختار خروجی JSON برای انتقال بعدی به پایگاه داده مرکزی در نظر گرفته شده است.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
+<div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
+<p>اطلاعات میزبان، پورت، نام دیتابیس و کاربر در همین مرورگر ذخیره می‌شوند تا قابل ویرایش باشند. رمز عبور عمداً ذخیره نمی‌شود و فقط تا زمان بازبودن همین صفحه در حافظه موقت می‌ماند.</p>
+<div class="admin-fields">
+<label class="field">نوع پایگاه داده<select id="dbDriver"><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option></select></label>
+<label class="field">میزبان / Host<input id="dbHost" type="text" placeholder="localhost" autocomplete="off"></label>
+<label class="field">پورت<input id="dbPort" type="number" min="1" max="65535" value="3306"></label>
+<label class="field">نام پایگاه داده<input id="dbName" type="text" placeholder="نام دیتابیس" autocomplete="off"></label>
+<label class="field">نام کاربری دیتابیس<input id="dbUser" type="text" placeholder="نام کاربری" autocomplete="off"></label>
+<label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="برای هر نشست جداگانه وارد شود" autocomplete="new-password"></label>
+<label class="field">کدگذاری اتصال<select id="dbCharset"><option value="utf8mb4">utf8mb4</option></select></label>
+</div>
+<button class="admin-btn" id="saveDbConfig">ذخیره / ویرایش مشخصات</button><button class="admin-btn secondary" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
+<div id="dbConfigMsg" class="admin-foot"></div>
+<div class="admin-alert" style="margin-top:14px">وضعیت اتصال: برقرار نشده. این سایت روی GitHub Pages به‌صورت ایستا اجرا می‌شود و مرورگر نمی‌تواند مستقیماً به MySQL متصل شود. این فرم فقط برای ثبت مشخصات و آماده‌سازی انتقال به API امن است؛ رمز عبور در مرورگر یا فایل پشتیبان ذخیره نمی‌شود.</div>
+</div>
+<div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="security">
 <div class="admin-card"><h2>تغییر رمز محلی پنل</h2><div class="admin-fields"><label class="field">رمز فعلی<input type="password" id="oldPin"></label><label class="field">رمز جدید<input type="password" id="newPin"></label><label class="field">تکرار رمز جدید<input type="password" id="confirmPin"></label></div><button class="admin-btn" id="changePin">تغییر رمز</button><p>رمز محلی فقط برای جلوگیری از ورود اتفاقی در همین مرورگر است؛ جایگزین ورود امن، سطح دسترسی کاربران یا احراز هویت سمت سرور نیست.</p><button class="admin-btn secondary" id="logout">خروج از پنل</button><div id="pinMsg" class="admin-foot"></div></div>
@@ -80,13 +95,13 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </main>
 <script>
 (()=>{
-const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1';
+const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1',DBPROFILE='taavonmelk_ronika_db_profile_v1';
 const defaults={price:305000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let settings=get(SETTINGS,defaults),leads=get(LEADS,[]);
+let settings=get(SETTINGS,defaults),leads=get(LEADS,[]),dbPasswordDraft='';
 if(Number(settings.price)===290000000&&Number(settings.fee)===15000000){
  settings={...settings,price:305000000,updatedAt:new Date().toISOString()};
  put(SETTINGS,settings);
@@ -102,6 +117,8 @@ document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{docume
 function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  $('setPrice').value=settings.price;$('setFee').value=settings.fee;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
+ const db=get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'});
+ $('dbDriver').value=db.driver||'mysql';$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'';$('dbUser').value=db.user||'';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
  $('scheduleEditor').innerHTML=settings.schedule.map((s,i)=>'<tr><td>'+fmt(i+1)+'</td><td><input data-date="'+i+'" value="'+s.date+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:150px"></td><td><input data-pct="'+i+'" type="number" min="0" max="100" step=".5" value="'+s.pct+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:75px"></td></tr>').join('');
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
@@ -119,8 +136,15 @@ $('saveSettings').onclick=()=>{
  settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات ذخیره شد؛ قیمت نهایی هر توکن در محاسبه‌گر عمومی نیز به‌روزرسانی می‌شود.';render();
 };
 $('resetSettings').onclick=()=>{settings={...defaults,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
-$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:1,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),exportedAt:new Date().toISOString()},null,2),'application/json');
-$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();put(SETTINGS,d.settings);put(LEADS,d.leads);render();$('dbMsg').textContent='اطلاعات بازیابی شد.';}catch(e){$('dbMsg').textContent='ساختار فایل معتبر نیست.';}};
+$('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
+$('saveDbConfig').onclick=()=>{
+ const profile={driver:$('dbDriver').value,host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim(),charset:$('dbCharset').value,updatedAt:new Date().toISOString()};
+ if(!profile.host||!profile.name||!profile.user||profile.port<1||profile.port>65535){$('dbConfigMsg').textContent='میزبان، پورت معتبر، نام دیتابیس و نام کاربری را کامل کنید.';return;}
+ put(DBPROFILE,profile);$('dbConfigMsg').textContent='مشخصات غیرمحرمانه ذخیره شد. رمز عبور ذخیره نشده و برای استفاده بعدی باید دوباره وارد شود.'; 
+};
+$('clearDbConfig').onclick=()=>{if(confirm('مشخصات اتصال ذخیره‌شده از این مرورگر پاک شود؟')){localStorage.removeItem(DBPROFILE);$('dbDriver').value='mysql';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='مشخصات اتصال پاک شد.';}};
+$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:2,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),dbProfile:get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'}),exportedAt:new Date().toISOString()},null,2),'application/json');
+$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();put(SETTINGS,d.settings);put(LEADS,d.leads);if(d.dbProfile&&typeof d.dbProfile==='object')put(DBPROFILE,d.dbProfile);render();$('dbMsg').textContent='اطلاعات محلی بازیابی شد؛ رمز دیتابیس در فایل پشتیبان وجود ندارد.';}catch(e){$('dbMsg').textContent='ساختار فایل معتبر نیست.';}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ','نام','تلفن','توکن','متر','درخواست','کانال','توضیحات'],...leads.map(x=>[x.id,x.createdAt,x.name,x.phone,x.tokens,x.meters,x.request,x.channel,x.details])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
 $('clearLeads').onclick=()=>{if(confirm('تمام درخواست‌های ذخیره‌شده در این مرورگر پاک شود؟')){leads=[];put(LEADS,leads);render();}};
 $('changePin').onclick=()=>{const old=localStorage.getItem(PIN)||'',n=$('newPin').value;if($('oldPin').value!==old||n.length<4||n!==$('confirmPin').value){$('pinMsg').textContent='رمز فعلی یا تکرار رمز جدید صحیح نیست.';return;}localStorage.setItem(PIN,n);$('pinMsg').textContent='رمز محلی تغییر کرد.';};
