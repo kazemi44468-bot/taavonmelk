@@ -87,6 +87,10 @@ const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{ma
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let settings=get(SETTINGS,defaults),leads=get(LEADS,[]);
+if(Number(settings.price)===290000000&&Number(settings.fee)===15000000){
+ settings={...settings,price:305000000,updatedAt:new Date().toISOString()};
+ put(SETTINGS,settings);
+}
 function login(){
  const entered=$('pinInput').value,stored=localStorage.getItem(PIN);
  if(!stored){if(entered.length<4){$('loginMsg').textContent='برای اولین ورود، رمزی حداقل ۴ رقمی انتخاب کنید.';return;}localStorage.setItem(PIN,entered);}
