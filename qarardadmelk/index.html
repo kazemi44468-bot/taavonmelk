@@ -9,7 +9,9 @@
 <title>خدمات قرارداد ملکی | گروه تعاون ملک ایرانیان</title>
 <link rel="icon" href="assets/images/logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/style.css">
-</head>
+<style>
+.contract-settings{background:#fff;border:1px solid #dce6df;border-radius:12px;padding:15px 18px;margin:0 0 16px;box-shadow:0 4px 16px #173b3508}.settings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.settings-heading strong{display:block;color:#173b35;font-size:13px}.settings-heading small{display:block;color:#718078;font-size:10px;margin-top:3px}.settings-heading a{font-size:10px;color:#087f78;text-decoration:none;border:1px solid #d5e6de;padding:6px 9px;border-radius:7px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings-grid label,.person-bank-picker,.witness-bank-picker{display:flex;flex-direction:column;gap:5px;font-size:10px;color:#51655c}.settings-grid label.wide{grid-column:1/-1}.settings-grid input,.settings-grid select,.person-bank-picker select,.witness-bank-picker select{border:1px solid #d7e3dc;border-radius:7px;padding:8px 10px;background:#fff;color:#294a40;font:inherit;font-size:11px;min-width:0}.person-bank-picker{margin-bottom:5px}.witness-bank-picker{margin:0 0 8px}.person-bank-picker select,.witness-bank-picker select{width:100%}.bank-hint{font-size:9px;color:#7a8c83;margin-top:3px}@media(max-width:650px){.settings-grid{grid-template-columns:1fr}.settings-grid label.wide{grid-column:auto}.settings-heading{align-items:flex-start;flex-direction:column}}
+</style></head>
 <body>
 <header class="site-header">
   <img class="brand-logo" src="assets/images/logo.png" alt="لوگوی گروه تعاون ملک ایرانیان">
@@ -32,7 +34,8 @@
   <div class="service-card upcoming"><span class="service-number">۰۴</span><strong>الحاقیه و تعهدنامه</strong><small>در حال تکمیل</small></div>
 </section>
   <div class="notice no-print"><strong>پیش از امضا:</strong> پیش‌فروش ساختمان تابع الزامات قانونی و ثبتی ویژه است. این فرم به‌تنهایی جایگزین تنظیم و ثبت رسمی لازم نیست. مشخصات ثبتی، اختیار فروشنده، مجوزها، نقشه‌ها و امکان ثبت معامله باید پیش از امضا بررسی شود.</div>
-  <div class="workspace">
+  <section class="contract-settings no-print" aria-label="مشخصات پرونده و الگوی قرارداد"><div class="settings-heading"><div><strong>مشخصات پرونده و انتخاب الگو</strong><small>پیش از تکمیل متن، پروژه و قالب حقوقی را مشخص کنید.</small></div><a href="../pages/contracts/contracts.html">بازگشت به مرکز مدیریت قراردادها</a></div><div class="settings-grid"><label>پروژه مرتبط<select name="contractProject"><option value="عمومی گروه">عمومی گروه</option><option value="اساتید وردآورد">اساتید وردآورد</option><option value="رونیکا">رونیکا</option><option value="آفتاب رامسر">آفتاب رامسر</option><option value="سایر پروژه‌ها">سایر پروژه‌ها</option></select></label><label>الگوی قراردادی<select name="contractTemplate"><option value="مبایعه‌نامه و قرارداد پیش‌فروش آپارتمان">مبایعه‌نامه و قرارداد پیش‌فروش آپارتمان ـ قالب فعال</option><option disabled>صلح و واگذاری امتیاز ـ در حال اتصال به قالب کامل</option><option disabled>مشارکت در ساخت ـ در حال تدوین</option><option disabled>اجاره و واگذاری منافع ـ در حال تدوین</option><option disabled>الحاقیه و اصلاح قرارداد ـ در حال تدوین</option></select></label><label class="wide">عنوان یا موضوع قرارداد<input name="contractSubject" placeholder="برای مثال: پیش‌فروش واحد شماره ... در بلوک ..."></label></div></section>
+<div class="workspace">
     <aside class="side-panel no-print">
       <h2>بخش‌های قرارداد</h2>
       <a href="#parties">۱. طرفین قرارداد</a><a href="#property">۲. مشخصات ملک و واحد</a><a href="#price">۳. ثمن و پرداخت‌ها</a><a href="#terms">۴. مواد و تعهدات</a><a href="#annexes">۵. پیوست‌ها</a><a href="#signatures">۶. امضا و اثر انگشت</a>
@@ -57,6 +60,7 @@
       <section class="contract-section" id="parties"><h3><span>ماده ۱</span> ـ مشخصات طرفین قرارداد</h3>
         <h4>۱-۱. فروشنده</h4>
         <div class="form-grid">
+          <label class="wide person-bank-picker">انتخاب فروشنده از بانک اشخاص<select data-person-fill="seller"><option value="">انتخاب از بانک اشخاص (اختیاری)</option></select></label>
           <label>نام و نام خانوادگی / نام شخص حقوقی<input name="sellerName" required placeholder="نام کامل فروشنده"></label>
           <label>نام پدر / نماینده مجاز<input name="sellerFather" placeholder="نام پدر یا نام نماینده"></label>
           <label>کد ملی / شناسه ملی<input name="sellerId" placeholder="شناسه هویتی"></label>
@@ -68,6 +72,7 @@
         </div>
         <h4>۱-۲. خریدار</h4>
         <div class="form-grid">
+          <label class="wide person-bank-picker">انتخاب خریدار از بانک اشخاص<select data-person-fill="buyer"><option value="">انتخاب از بانک اشخاص (اختیاری)</option></select></label>
           <label>نام و نام خانوادگی<input name="buyerName" required placeholder="نام کامل خریدار"></label>
           <label>نام پدر<input name="buyerFather" placeholder="نام پدر"></label>
           <label>کد ملی<input name="buyerId" placeholder="کد ملی"></label>
@@ -239,8 +244,8 @@
           <div class="signature-box"><h4>خریدار</h4><p>نام: <input name="buyerSignatureName" placeholder="نام و نام خانوادگی"></p><div class="sign-space">محل امضا</div><div class="finger-space">محل اثر انگشت</div></div>
         </div>
         <div class="signature-grid witnesses">
-          <div class="signature-box"><h4>شاهد اول (اختیاری)</h4><p>نام و کد ملی: <input name="witnessOne" placeholder="مشخصات شاهد"></p><p>شماره تماس: <input name="witnessOnePhone" inputmode="tel" placeholder="شماره موبایل شاهد"></p><div class="sign-space">امضا</div></div>
-          <div class="signature-box"><h4>شاهد دوم (اختیاری)</h4><p>نام و کد ملی: <input name="witnessTwo" placeholder="مشخصات شاهد"></p><p>شماره تماس: <input name="witnessTwoPhone" inputmode="tel" placeholder="شماره موبایل شاهد"></p><div class="sign-space">امضا</div></div>
+          <div class="signature-box"><h4>شاهد اول (اختیاری)</h4><label class="witness-bank-picker">انتخاب از بانک اشخاص<select data-person-fill="witnessOne"><option value="">انتخاب شاهد اول</option></select></label><p>نام: <input name="witnessOne" placeholder="نام شاهد"></p><p>کد ملی: <input name="witnessOneId" placeholder="کد ملی شاهد"></p><p>شماره تماس: <input name="witnessOnePhone" inputmode="tel" placeholder="شماره موبایل شاهد"></p><div class="sign-space">امضا</div></div>
+          <div class="signature-box"><h4>شاهد دوم (اختیاری)</h4><label class="witness-bank-picker">انتخاب از بانک اشخاص<select data-person-fill="witnessTwo"><option value="">انتخاب شاهد دوم</option></select></label><p>نام: <input name="witnessTwo" placeholder="نام شاهد"></p><p>کد ملی: <input name="witnessTwoId" placeholder="کد ملی شاهد"></p><p>شماره تماس: <input name="witnessTwoPhone" inputmode="tel" placeholder="شماره موبایل شاهد"></p><div class="sign-space">امضا</div></div>
         </div>
       </section>
             <div class="print-signature-strip" aria-label="امضا و اثر انگشت تکرارشونده در تمام صفحات چاپی">
