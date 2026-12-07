@@ -5,7 +5,7 @@
 <title>رونیکای دردشت | فرصت ویژه سرمایه‌گذاری متری</title>
 <meta name="description" content="معرفی پروژه رونیکا پالاس دردشت، فروش توکنی متری با قیمت قطعی، اقساط ۴۲ماهه، محاسبه‌گر خرید و درخواست ثبت‌نام.">
 <link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/nav.css"><link rel="stylesheet" href="../assets/css/page-photos.css"><link rel="stylesheet" href="../assets/css/header-footer-ornament.css">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg"><link rel="apple-touch-icon" href="../assets/images/logo.png">
+<link rel="icon" type="image/png" href="../assets/images/logo.png"><link rel="apple-touch-icon" href="../assets/images/logo.png">
 <style>
 .ronika-page{--r-ink:#183f3b;--r-teal:#087f78;--r-gold:#b49345;--r-line:#dce9e4;color:var(--r-ink)}
 .ronika-hero{padding:28px 0 34px;background:linear-gradient(125deg,#edf7f3,#fff 58%,#f6f0df)}
@@ -92,11 +92,11 @@
 .ronika-inline-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .ronika-customer-total{font-size:10px;color:#6e8178;margin-top:10px}
 .ronika-mini-admin{font-size:10px;color:#819088;text-decoration:none}
-.ronika-contact-channels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ronika-contact-channels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ronika-map{border:1px solid #dce9e4;border-radius:12px;overflow:hidden;margin:12px 0}.ronika-map iframe{display:block;width:100%;height:330px;border:0}.ronika-gallery figure{position:relative}.ronika-gallery figure:after{content:"برای مشاهده تصویر بزرگ‌تر کلیک کنید";position:absolute;bottom:43px;left:12px;background:#173f35c9;color:#fff;padding:6px 10px;border-radius:7px;font-size:9px;pointer-events:none}.ronika-gallery img{height:270px;transition:transform .35s ease}.ronika-gallery figure:hover img{transform:scale(1.025)}
 .ronika-channel{display:block;text-decoration:none;background:#fff;border:1px solid #dce9e4;border-radius:12px;padding:14px;color:#1b6259}
 .ronika-channel b{display:block;font-size:12px}.ronika-channel span{display:block;font-size:10px;color:#75867e;margin-top:5px}
 @media(max-width:850px){.ronika-workspace{grid-template-columns:1fr;gap:12px;padding-top:16px}.ronika-sidebar{position:relative;top:auto;display:flex;gap:5px;overflow-x:auto;padding:8px;scrollbar-width:thin}.ronika-sidebar-title{display:none}.ronika-tab{flex:0 0 auto;white-space:nowrap;padding:9px 11px}.ronika-tab:before{right:7px;bottom:2px;top:auto;width:0;height:3px}.ronika-tab.active:before{height:3px;width:calc(100% - 14px)}.ronika-tab:hover{transform:translateY(-1px)}}
-@media(max-width:600px){.ronika-info-grid,.ronika-contact-channels{grid-template-columns:1fr}.ronika-pane-head h2{font-size:18px}.ronika-schedule{font-size:10px}.ronika-schedule th,.ronika-schedule td{padding:9px 7px}}
+@media(max-width:600px){.ronika-map iframe{height:250px}.ronika-info-grid,.ronika-contact-channels{grid-template-columns:1fr}.ronika-pane-head h2{font-size:18px}.ronika-schedule{font-size:10px}.ronika-schedule th,.ronika-schedule td{padding:9px 7px}}
 
 </style>
 </head>
@@ -122,8 +122,7 @@
 <div class="container ronika-workspace">
 <aside class="ronika-sidebar" aria-label="بخش‌های پروژه">
  <div class="ronika-sidebar-title"><b>راهنمای پروژه رونیکای دردشت</b><small>انتخاب بخش موردنظر</small></div>
- <button class="ronika-tab active" data-tab="intro"><span class="ronika-tab-index">۰۱</span> معرفی</button>
- <button class="ronika-tab" data-tab="catalog"><span class="ronika-tab-index">۰۲</span> کاتالوگ</button>
+ <button class="ronika-tab active" data-tab="intro"><span class="ronika-tab-index">۰۱</span> کاتالوگ جامع</button>
  <button class="ronika-tab" data-tab="calculator"><span class="ronika-tab-index">۰۳</span> محاسبه‌گر نظام پرداختی</button>
  <button class="ronika-tab" data-tab="register"><span class="ronika-tab-index">۰۴</span> پیش‌ثبت‌نام و درخواست</button>
  <button class="ronika-tab" data-tab="transfer"><span class="ronika-tab-index">۰۵</span> نقل و انتقال</button>
@@ -131,18 +130,16 @@
 </aside>
 <div class="ronika-content">
 <section class="ronika-pane active" id="pane-intro">
- <div class="ronika-pane-head"><h2>معرفی پروژه رونیکای دردشت</h2><p>رونیکا پالاس دردشت؛ مجموعه‌ای بزرگ‌مقیاس با رویکرد زندگی یکپارچه شهری</p></div>
+ <div class="ronika-pane-head"><h2>کاتالوگ جامع رونیکای دردشت</h2><p>معرفی پروژه، مشخصات، امکانات، مزیت‌های خرید و موقعیت مکانی در کنار گالری تصاویر</p></div>
  <div class="ronika-info-grid">
   <article class="ronika-panel"><h3>رونیکا پالاس دردشت؛ مجموعه‌ای بزرگ‌مقیاس در شرق تهران</h3><div class="ronika-copy">رونیکا پالاس دردشت در زمینی به وسعت ۱۲۰ هزار مترمربع، معادل ۱۲ هکتار، در محدوده بزرگراه رسالت و نرسیده به بزرگراه شهید باقری، روبه‌روی پمپ بنزین ۱۵۷ در حال ساخت است. این مجموعه با ۱۴ بلوک ساختمانی و ظرفیت ۶۰۰۰ واحد مسکونی، ترکیبی از فضاهای سکونتی و امکانات آموزشی، درمانی، ورزشی، فرهنگی و اجتماعی را در بر می‌گیرد.</div><div class="ronika-facts"><div><b>۱۲ هکتار</b><span>۱۲۰ هزار مترمربع زمین</span></div><div><b>۱۴ بلوک</b><span>در دو تیپ ساختمانی</span></div><div><b>۶۰۰۰ واحد</b><span>ظرفیت مسکونی مجموعه</span></div><div><b>۲۵ طبقه مسکونی</b><span>۴ طبقه پارکینگ و یک طبقه لابی</span></div></div></article>
   <article class="ronika-panel"><h3>سازنده خوش‌نام و متعهد</h3><div class="ronika-copy">رونیکا پالاس دردشت از پروژه‌های مجموعه قربانی هلدینگ و شرکت ابنیه‌سازان مقاوم قربانی است. اجرای پروژه با مقیاس ۱۲ هکتار و ۱۴ بلوک، نیازمند برنامه‌ریزی تخصصی در طراحی، ساخت، زیرساخت و خدمات شهری است. در این طرح، کیفیت اجرا، تعهدات قراردادی و شفافیت فرایند فروش از اصول مهم تعامل با متقاضیان خواهد بود.</div><div class="ronika-facts"><div><b>قیمت قطعی</b><span>مبنای قیمت‌گذاری اعلام‌شده</span></div><div><b>فروش تمام‌اقساط</b><span>برنامه پرداخت ۴۲ماهه</span></div></div></article>
  </div>
- <div class="ronika-panel" style="margin-top:13px"><h3>شرایط ویژه عرضه</h3><div class="ronika-features"><article class="ronika-feature"><b>قیمت قطعی و ثابت</b><p>قیمت پایه اعلامی هر توکن در زمان عرضه ۲۹۰ میلیون تومان است؛ تغییرات احتمالی فقط با اعلام رسمی مدیریت انجام می‌شود.</p></article><article class="ronika-feature"><b>تمام‌اقساط</b><p>۲۵ درصد مرحله نخست و ۷ قسط شش‌ماهه تا تیر ۱۴۰۹.</p></article><article class="ronika-feature"><b>خرید متری</b><p>هر توکن معادل یک مترمربع در چارچوب اسناد و قرارداد عرضه است.</p></article></div></div>
+ <div class="ronika-panel" style="margin-top:13px"><h3>شرایط ویژه عرضه</h3><div class="ronika-features"><article class="ronika-feature"><b>قیمت قطعی و بدون افزایش در دوره اقساط</b><p>مبلغ هر توکن مطابق قیمت مندرج در قرارداد ثابت می‌ماند؛ بنابراین نوسان عمومی قیمت مسکن در دوره پرداخت، مبلغ تعهدشده شما را تغییر نمی‌دهد.</p></article><article class="ronika-feature"><b>پرداخت منعطف ۴۲ماهه</b><p>پیش‌پرداخت نقدی و سپس هفت قسط شش‌ماهه؛ امکان برنامه‌ریزی مالی در یک دوره مشخص.</p></article><article class="ronika-feature"><b>خرید متری و قابل برنامه‌ریزی</b><p>هر توکن معادل یک مترمربع است؛ می‌توانید متناسب با توان مالی خود تعداد توکن موردنظر را انتخاب کنید.</p></article></div></div>
  <div class="ronika-source" style="margin-top:12px"></div>
-</section>
-<section class="ronika-pane" id="pane-catalog">
  <div class="ronika-pane-head"><h2>کاتالوگ و امکانات پروژه</h2><p>مشخصات معماری، تیپ واحدها، مشاعات، خدمات و موقعیت شهری</p></div>
- <div class="ronika-gallery"><figure><img src="https://ghorbaniholding.com/wp-content/uploads/2025/01/%D8%AF%D8%B1%D8%AF%D8%B4%D8%AA2.webp" alt="نمای برج‌های پروژه رونیکا پالاس دردشت" loading="lazy"><figcaption>نمای مجموعه رونیکا پالاس دردشت</figcaption></figure><figure><img src="https://ronikatower.com/wp-content/uploads/2026/10/Tower-Crane-Over-Deep-Foundation-Pit.jpg" alt="تصویر کارگاه و تاورکرین پروژه" loading="lazy"><figcaption>نمای کارگاه و عملیات اجرایی پروژه</figcaption></figure></div>
- <div class="ronika-panel" style="margin-top:14px"><h3>مشخصات واحدهای مسکونی</h3><div class="ronika-copy">واحدهای مسکونی رونیکا پالاس دردشت در متراژهای ۱۰۸ تا ۱۳۰ مترمربع و به‌صورت دوخوابه طراحی شده‌اند. پروژه دارای دو تیپ بلوک ساختمانی است؛ بررسی نقشه معماری هر تیپ، جانمایی فضاها و مشخصات واحد انتخابی پیش از هر تصمیم خرید توصیه می‌شود.</div><div class="ronika-facts"><div><b>۱۰۸ تا ۱۳۰ متر</b><span>بازه متراژ واحدها</span></div><div><b>دوخوابه</b><span>تمامی واحدهای اعلام‌شده</span></div><div><b>دو تیپ</b><span>تیپ‌بندی بلوک‌ها</span></div><div><b>۱۴۰۴ تا ۱۴۰۸</b><span>بازه زمانی ساخت اعلام‌شده</span></div></div></div>
+ <div class="ronika-gallery"><figure><a href="https://ghorbaniholding.com/wp-content/uploads/2025/01/%D8%AF%D8%B1%D8%AF%D8%B4%D8%AA2.webp" target="_blank" rel="noopener"><img src="https://ghorbaniholding.com/wp-content/uploads/2025/01/%D8%AF%D8%B1%D8%AF%D8%B4%D8%AA2.webp" alt="نمای برج‌های پروژه رونیکا پالاس دردشت" loading="lazy"></a><figcaption>نمای مجموعه رونیکا پالاس دردشت</figcaption></figure><figure><a href="https://ronikatower.com/wp-content/uploads/2026/10/Tower-Crane-Over-Deep-Foundation-Pit.jpg" target="_blank" rel="noopener"><img src="https://ronikatower.com/wp-content/uploads/2026/10/Tower-Crane-Over-Deep-Foundation-Pit.jpg" alt="تصویر کارگاه و تاورکرین پروژه" loading="lazy"></a><figcaption>نمای کارگاه و عملیات اجرایی پروژه</figcaption></figure></div>
+ <div class="ronika-panel" style="margin-top:14px"><h3>مشخصات واحدهای مسکونی</h3><div class="ronika-copy">واحدهای مسکونی رونیکا پالاس دردشت در متراژهای ۱۰۸ تا ۱۳۰ مترمربع و به‌صورت دوخوابه طراحی شده‌اند. پروژه دارای دو تیپ بلوک ساختمانی است؛ بررسی نقشه معماری هر تیپ، جانمایی فضاها و مشخصات واحد انتخابی پیش از هر تصمیم خرید توصیه می‌شود.</div><div class="ronika-facts"><div><b>۱۰۸ تا ۱۳۰ متر</b><span>بازه متراژ واحدها</span></div><div><b>دوخوابه</b><span>تمامی واحدهای اعلام‌شده</span></div><div><b>دو تیپ</b><span>تیپ‌بندی بلوک‌ها</span></div></div></div>
 <div class="ronika-panel" style="margin-top:14px"><h3>مشاعات و ویژگی‌های شاخص</h3><p class="ronika-copy">امکانات مجموعه برای پوشش بخش مهمی از نیازهای آموزشی، درمانی، ورزشی، فرهنگی و اجتماعی ساکنان پیش‌بینی شده‌اند.</p><div class="ronika-features">
   <article class="ronika-feature"><b>استخر عمومی</b><p>فضایی برای شنا، ورزش و اوقات فراغت ساکنان مجموعه.</p></article>
   <article class="ronika-feature"><b>امکانات ورزشی</b><p>سالن اسکواش، سالن‌های چندمنظوره بدنسازی و ورزش‌های گروهی و زمین تنیس.</p></article>
@@ -151,10 +148,12 @@
   <article class="ronika-feature"><b>فضای سبز و تندرستی</b><p>مسیر تندرستی و فضای سبز برای پیاده‌روی و گذران اوقات فراغت.</p></article>
   <article class="ronika-feature"><b>پارکینگ طبقاتی</b><p>چهار طبقه پارکینگ در ساختار هر بلوک برای ساماندهی توقف خودروها.</p></article>
  </div></div>
- <div class="ronika-panel" style="margin-top:13px"><h3>موقعیت مکانی و دسترسی‌های شهری</h3><p class="ronika-copy">نشانی پروژه: بزرگراه رسالت، نرسیده به بزرگراه شهید باقری، روبه‌روی پمپ بنزین ۱۵۷. قرارگیری در این محدوده، امکان دسترسی به محورهای اصلی تردد شرق تهران و خدمات شهری پیرامون را فراهم می‌کند. متقاضیان می‌توانند پیش از انتخاب، مسیرهای رفت‌وآمد روزانه و دسترسی موردنیاز خود را از محل پروژه بررسی کنند.</p></div>
+ <div class="ronika-panel" style="margin-top:13px"><h3>موقعیت مکانی پروژه روی نقشه</h3><p class="ronika-copy">بزرگراه رسالت، نرسیده به بزرگراه شهید باقری، روبه‌روی پمپ بنزین ۱۵۷، تهران. نقشه را بررسی کنید و برای مسیریابی، نقشه گوگل را باز کنید.</p><div class="ronika-map"><iframe title="نقشه موقعیت پروژه رونیکای دردشت" src="https://www.google.com/maps?q=%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%A7%20%D9%BE%D8%A7%D9%84%D8%A7%D8%B3%20%D8%AF%D8%B1%D8%AF%D8%B4%D8%AA%20%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%20%D8%B1%D8%B3%D8%A7%D9%84%D8%AA%20%D8%B4%D9%87%DB%8C%D8%AF%20%D8%A8%D8%A7%D9%82%D8%B1%DB%8C&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="btn btn-soft" href="https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%88%D9%86%DB%8C%DA%A9%D8%A7%20%D9%BE%D8%A7%D9%84%D8%A7%D8%B3%20%D8%AF%D8%B1%D8%AF%D8%B4%D8%AA%20%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%20%D8%B1%D8%B3%D8%A7%D9%84%D8%AA" target="_blank" rel="noopener">باز کردن در نقشه گوگل</a></div>
+
 </section>
+
 <section class="ronika-pane" id="pane-calculator">
- <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p>قیمت هر توکن ۲۹۰ میلیون تومان؛ پیش‌پرداخت تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
+ <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p>قیمت قطعی هر توکن ۲۹۰ میلیون تومان؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
  <div class="ronika-calculator"><div class="ronika-calc-grid">
   <label class="ronika-field">تعداد توکن (مترمربع)<input id="tokenCount" type="number" min="1" step="1" value="1" inputmode="numeric"><small>هر توکن برابر یک مترمربع است.</small></label>
   <label class="ronika-field">قیمت هر توکن<input id="tokenPrice" type="text" value="۲۹۰٬۰۰۰٬۰۰۰ تومان" readonly></label>
@@ -164,7 +163,7 @@
   <div class="ronika-result"><span>مبلغ کل قرارداد</span><b id="outTotal">۲۹۰ میلیون تومان</b></div>
   <div class="ronika-result"><span>مبلغ مرحله نخست</span><b id="outInitial">۸۷٫۵ میلیون تومان</b></div>
  </div>
- <div class="ronika-customer-total">مبلغ مرحله نخست شامل پیش‌پرداخت و هزینه‌های اجرایی مربوط به ثبت درخواست است. تفکیک داخلی مبالغ در پنل مدیریت نگهداری می‌شود.</div>
+ <div class="ronika-customer-total">مبلغ نمایش‌داده‌شده، مبلغ پیش‌پرداخت نقدی برای تعداد توکن انتخابی است.</div>
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
  <div style="overflow-x:auto"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
  <p class="ronika-note">مبالغ به تومان محاسبه شده‌اند. تاریخ‌های اعلامی و درصدها مبنای نمایش فعلی هستند و متن نهایی قرارداد و رسیدهای پرداخت ملاک تعهد طرفین خواهد بود.</p>
@@ -178,7 +177,7 @@
   <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required placeholder="مثلاً ۳"></label>
   <label class="ronika-field">متراژ درخواستی (مترمربع)<input name="meters" id="leadMeters" type="number" min="1" step="1" required placeholder="برابر تعداد توکن"></label>
   <label class="ronika-field">نوع درخواست<select name="request"><option>پیش‌ثبت‌نام خرید</option><option>درخواست تماس و مشاوره</option><option>دریافت کاتالوگ و شرایط</option></select></label>
-  <label class="ronika-field">روش ارتباط ترجیحی<select name="channel"><option>تماس تلفنی</option><option>پیام‌رسان بله</option><option>پیام‌رسان ایتا</option><option>واتساپ</option></select></label>
+  <label class="ronika-field">روش ارتباط ترجیحی<select name="channel"><option>تماس تلفنی</option><option>پیام‌رسان بله</option><option>پیام‌رسان ایتا</option></select></label>
   <label class="ronika-field wide">توضیحات تکمیلی<textarea name="details" rows="3" placeholder="زمان مناسب تماس یا توضیحات دیگر"></textarea></label>
  </div><div class="ronika-contact"><button class="btn btn-primary" type="submit">ثبت و ارسال درخواست</button><a class="btn btn-soft" href="#pane-contact" data-open-tab="contact">اطلاعات تماس و پیام‌رسان‌ها</a></div>
  <p class="ronika-note">با ارسال فرم، پیام درخواست در پیام‌رسان انتخابی باز می‌شود. در نسخه فعلی، اطلاعات در حافظه همین مرورگر نیز نگهداری می‌شود؛ برای ثبت مرکزی و مشاهده درخواست‌ها در همه دستگاه‌ها، اتصال سرور لازم است.</p></form></div>
@@ -186,8 +185,8 @@
 <section class="ronika-pane" id="pane-transfer">
  <div class="ronika-pane-head"><h2>نقل و انتقال و ثبت به نام</h2><p>اطلاع‌رسانی وضعیت فعال‌سازی فرایند انتقال توکن</p></div>
  <div class="ronika-disabled-panel"><span class="ronika-disabled">در حال حاضر غیرفعال</span><h3 style="font-size:16px;color:#76502e;margin:13px 0 5px">فرایند نقل و انتقال هنوز آغاز نشده است</h3>
- <p>امکان ثبت درخواست انتقال، تغییر دارنده و انجام فرایند به‌نام‌زدن در حال حاضر غیرفعال است. این خدمات پیش از موعد اعلام‌شده فعال نخواهند بود.</p>
- <p><b>زمان فعال‌سازی:</b> پیش از پرداخت نخستین قسط دوره‌ای که سررسید آن ۱ تیر ۱۴۰۶ است، فرایند نقل و انتقال و ثبت به نام فعال خواهد شد. دستورالعمل، مدارک موردنیاز، هزینه‌ها و مراحل اجرایی پیش از شروع خدمت اطلاع‌رسانی می‌شود.</p>
+ <p>امکان ثبت درخواست انتقال، تغییر دارنده و انجام فرایند به‌نام‌زدن در حال حاضر غیرفعال است. فرایند نقل‌وانتقال و ثبت به نام، پیش از سررسید نخستین قسط دوره‌ای فعال خواهد شد.</p>
+ <p>پیش از آغاز فرایند، دستورالعمل، مدارک موردنیاز، هزینه‌ها و مراحل اجرایی به‌صورت شفاف اطلاع‌رسانی خواهد شد.</p>
  <p>تا زمان فعال‌سازی، درخواست‌های مربوط به انتقال صرفاً به‌عنوان پرسش و اعلام علاقه‌مندی دریافت می‌شوند و به‌منزله ثبت یا تأیید انتقال نیستند.</p>
  </div>
 </section>
@@ -198,7 +197,7 @@
   <a class="ronika-channel" href="tel:09394384241"><b>تماس تلفنی</b><span>۰۹۳۹۴۳۸۴۲۴۱</span></a>
   <a class="ronika-channel" href="https://ble.ir/09394384241" target="_blank" rel="noopener"><b>پیام‌رسان بله</b><span>ارسال پیام به خط فروش</span></a>
   <a class="ronika-channel" href="https://eitaa.com/09394384241" target="_blank" rel="noopener"><b>پیام‌رسان ایتا</b><span>ارسال پیام به خط فروش</span></a>
- </div><div class="ronika-inline-links"><a class="btn btn-primary" href="https://wa.me/989394384241" target="_blank" rel="noopener">واتساپ</a><a class="btn btn-soft" href="tel:09394384241">تماس مستقیم</a></div>
+ </div><div class="ronika-inline-links"><a class="btn btn-soft" href="tel:09394384241">تماس مستقیم</a></div>
  </div>
 </section>
 </div></div>
@@ -224,7 +223,7 @@ function calc(){
  $('outTokens').textContent=fmt(count);
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پرداخت مرحله نخست</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪ + هزینه ثبت</td><td>'+fmt(initial)+' تومان</td></tr>'+
+ $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>پیش‌پرداخت نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(total*s.pct/100)+' تومان</td></tr>').join('');
 }
 $('tokenCount').addEventListener('input',calc);calc();
@@ -253,10 +252,11 @@ leadForm.addEventListener('submit',e=>{
   const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(lead);localStorage.setItem(key,JSON.stringify(all));
  }catch(err){}
  const msg='پیش‌ثبت‌نام پروژه رونیکای دردشت\nنام: '+lead.name+'\nشماره تماس: '+lead.phone+'\nتعداد توکن: '+lead.tokens+'\nمتراژ: '+lead.meters+' مترمربع\nدرخواست: '+lead.request+'\nروش ارتباط: '+lead.channel+'\nتوضیحات: '+(lead.details||'—');
- let url='https://wa.me/989394384241?text='+encodeURIComponent(msg);
+ let url='';
  if(lead.channel==='پیام‌رسان بله')url='https://ble.ir/09394384241';
  if(lead.channel==='پیام‌رسان ایتا')url='https://eitaa.com/09394384241';
- window.open(url,'_blank','noopener');
+ if(url)window.open(url,'_blank','noopener');
+ const notice=document.createElement('p');notice.className='ronika-note';notice.textContent='درخواست شما در این مرورگر ثبت شد. برای پیگیری، با واحد فروش تماس بگیرید یا از پیام‌رسان انتخابی استفاده کنید.';leadForm.appendChild(notice);
 });
 const hash=(location.hash||'').replace('#','');
 if(['intro','catalog','calculator','register','transfer','contact'].includes(hash))activate(hash);
