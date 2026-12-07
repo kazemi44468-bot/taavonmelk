@@ -141,7 +141,7 @@
     if(bottomActions)bottomActions.hidden=useProjectTemplate;
     if(useProjectTemplate){
       const project=$('[name="contractProject"]');if(project)project.value='اساتید وردآورد';
-      if(templateFrame&& !templateFrame.src.includes('asatid-vardavard.html?draft=1&embed=1'))templateFrame.src='templates/asatid-vardavard.html?draft=1&embed=1';
+      if(templateFrame){try{const bank=JSON.parse(localStorage.getItem('qarardad_contract_templates_v1')||'[]');const saved=bank.find(x=>x.id==='vardavard'&&x.html);if(saved?.html&&saved.html.includes('function saveRecord')){let html=saved.html;if(!/<base\\b/i.test(html))html=html.replace(/<head([^>]*)>/i,'<head$1><base href="'+new URL('templates/',location.href).href+'">');templateFrame.dataset.draftEmbed='1';templateFrame.removeAttribute('src');templateFrame.srcdoc=html}else{templateFrame.removeAttribute('srcdoc');templateFrame.dataset.draftEmbed='1';if(!templateFrame.src.includes('asatid-vardavard.html?draft=1&embed=1'))templateFrame.src='templates/asatid-vardavard.html?draft=1&embed=1'}}catch(e){console.warn('بانک الگو در این مرورگر خوانده نشد',e);templateFrame.src='templates/asatid-vardavard.html?draft=1&embed=1'}}
       templateWorkspace?.scrollIntoView({behavior:'smooth',block:'start'});
     }else if(templateFrame){templateFrame.src='about:blank'}
   }
