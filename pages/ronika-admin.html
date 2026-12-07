@@ -84,7 +84,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 </div>
 <button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی</button><button class="admin-btn secondary" id="saveDbConfig">ذخیره / ویرایش مشخصات</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
-<div class="admin-alert" style="margin-top:14px">اتصال واقعی از طریق PHP سمت سرور و افزونه mysqli انجام می‌شود. برای آزمون اتصال، رمز را وارد کنید و «آزمون اتصال واقعی» را بزنید. رمز فقط برای همان درخواست ارسال می‌شود و ذخیره نمی‌شود. برای استفاده دائمی از API پایگاه داده، فایل پیکربندی محرمانه باید روی هاست و خارج از دسترس عمومی قرار گیرد.</div>
+<div class="admin-alert" style="margin-top:14px">اتصال واقعی از طریق PHP سمت سرور و افزونه mysqli انجام می‌شود. برای آزمون اتصال، رمز را وارد کنید و «آزمون اتصال واقعی» را بزنید. رمز فقط برای همان درخواست ارسال می‌شود و ذخیره نمی‌شود. این آزمون فقط روی نسخه‌ای کار می‌کند که روی هاست دارای PHP اجرا شده باشد؛ پیش‌نمایش GitHub Pages اجرای PHP را پشتیبانی نمی‌کند. برای استفاده دائمی از API پایگاه داده، فایل پیکربندی محرمانه باید روی هاست و خارج از دسترس عمومی قرار گیرد.</div>
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
@@ -118,7 +118,7 @@ function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  $('setPrice').value=settings.price;$('setFee').value=settings.fee;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
- $('dbDriver').value=db.driver||'mariadb';$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
+ $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
  $('scheduleEditor').innerHTML=settings.schedule.map((s,i)=>'<tr><td>'+fmt(i+1)+'</td><td><input data-date="'+i+'" value="'+s.date+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:150px"></td><td><input data-pct="'+i+'" type="number" min="0" max="100" step=".5" value="'+s.pct+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:75px"></td></tr>').join('');
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
