@@ -132,7 +132,8 @@
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);\nconst normId=n=>String(n||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\\D/g,'');
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const normId=n=>String(n||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 const people=[];
 const contracts=[];
 const rolesByContract=(id)=>{const roles=[];contracts.filter(c=>[c.a,c.b,c.w1,c.w2].includes(id)).forEach(c=>{if(c.a===id)roles.push('طرف اول');if(c.b===id)roles.push('طرف دوم');if(c.w1===id||c.w2===id)roles.push('شاهد')});return [...new Set(roles)]};
