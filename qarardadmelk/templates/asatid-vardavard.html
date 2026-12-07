@@ -1215,7 +1215,8 @@
 <script>
 (function(){
 const params=new URLSearchParams(location.search);
-const DB='qarardad_local_v1',VERSION=2;\nwindow.templateFieldValues={};
+const DB='qarardad_local_v1',VERSION=2;
+window.templateFieldValues={};
 const faYear=()=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric'}).format(new Date()).replace(/\u0660/g,'۰');
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('contracts'))d.createObjectStore('contracts',{keyPath:'id'});if(!d.objectStoreNames.contains('users'))d.createObjectStore('users',{keyPath:'username'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});if(!d.objectStoreNames.contains('people'))d.createObjectStore('people',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
