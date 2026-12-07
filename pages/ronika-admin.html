@@ -52,14 +52,14 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <div class="admin-stat"><span>درآمد کارمزد خدمات برآوردی</span><b id="statFees">۰</b></div>
 </div>
 <div class="admin-card"><h2>تفکیک مالی هر توکن</h2><div class="admin-fields">
-<div class="admin-stat"><span>قیمت پایه اعلامی</span><b id="statBase">۲۹۰ م.ت</b></div>
+<div class="admin-stat"><span>قیمت نهایی هر توکن (شامل کارمزد)</span><b id="statBase">۳۰۵ م.ت</b></div>
 <div class="admin-stat"><span>کارمزد خدمات داخلی</span><b id="statFee">۱۵ م.ت</b></div>
-<div class="admin-stat"><span>مرحله نخست دریافتی</span><b id="statFirst">۸۷٫۵ م.ت</b></div>
-</div><p>کارمزد خدمات در محاسبات مدیریتی و گزارش‌های داخلی تفکیک می‌شود و در صفحه عمومی به‌صورت ردیف مستقل نمایش داده نمی‌شود. مبلغ مرحله نخست شامل ۲۵٪ قیمت پایه به‌علاوه کارمزد خدمات هر توکن است.</p><div id="lastUpdated" class="admin-foot"></div></div>
+<div class="admin-stat"><span>پیش‌پرداخت نقدی هر توکن</span><b id="statFirst">۷۶٫۲۵ م.ت</b></div>
+</div><p>قیمت نهایی اعلامی هر توکن شامل کارمزد خدمات است. کارمزد داخلی فقط برای گزارش‌های مدیریتی تفکیک می‌شود و در صفحه عمومی ردیف جداگانه ندارد؛ درصد پیش‌پرداخت و اقساط بر مبنای همین قیمت نهایی محاسبه می‌شود.</p><div id="lastUpdated" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="settings">
 <div class="admin-card"><h2>تنظیمات عرضه و پرداخت</h2><div class="admin-fields">
-<label class="field">قیمت پایه هر توکن (تومان)<input id="setPrice" type="number" min="0" step="1000000"></label>
+<label class="field">قیمت نهایی هر توکن با احتساب کارمزد (تومان)<input id="setPrice" type="number" min="0" step="1000000"></label>
 <label class="field">کارمزد خدمات هر توکن (تومان)<input id="setFee" type="number" min="0" step="1000000"></label>
 <label class="field">درصد پیش‌پرداخت<input id="setDown" type="number" min="0" max="100" step="0.5"></label>
 <label class="field">مهلت پیش‌پرداخت<input id="setDue" value="۳۰ آذر ۱۴۰۵"></label>
@@ -81,7 +81,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <script>
 (()=>{
 const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1';
-const defaults={price:290000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
+const defaults={price:305000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
@@ -103,7 +103,7 @@ function render(){
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
  $('statValue').textContent=fmt(tokens*settings.price)+' تومان';$('statFees').textContent=fmt(tokens*settings.fee)+' تومان';
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';$('statFee').textContent=fmt(settings.fee/1000000)+' میلیون تومان';
- $('statFirst').textContent=fmt(settings.price*settings.down/100+settings.fee)+' تومان';
+ $('statFirst').textContent=fmt(settings.price*settings.down/100)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
  $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+x.id+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td>'+fmt(x.meters)+'</td><td>'+esc(x.request)+'</td><td>'+esc(x.channel||'')+'</td></tr>').join(''):'<tr><td colspan="8" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
 }
@@ -112,7 +112,7 @@ $('saveSettings').onclick=()=>{
  const next={price:Number($('setPrice').value),fee:Number($('setFee').value),down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,schedule:settings.schedule.map((s,i)=>({date:document.querySelector('[data-date="'+i+'"]').value,pct:Number(document.querySelector('[data-pct="'+i+'"]').value)})),updatedAt:new Date().toISOString()};
  const sum=next.down+next.schedule.reduce((a,s)=>a+s.pct,0);
  if(!next.price||next.price<0||next.fee<0||next.down<0||sum!==100){$('settingsMsg').textContent='مقادیر نامعتبر است؛ مجموع درصد پیش‌پرداخت و اقساط باید دقیقاً ۱۰۰٪ باشد.';return;}
- settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات ذخیره شد.';render();
+ settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات ذخیره شد؛ قیمت نهایی هر توکن در محاسبه‌گر عمومی نیز به‌روزرسانی می‌شود.';render();
 };
 $('resetSettings').onclick=()=>{settings={...defaults,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
 $('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:1,settings:get(SETTINGS,defaults),leads:get(LEADS,[]),exportedAt:new Date().toISOString()},null,2),'application/json');
