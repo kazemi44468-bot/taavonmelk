@@ -31,9 +31,38 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 .admin-hidden{display:none!important}.admin-foot{font-size:10px;color:#8a9891;margin-top:16px}
 @media(max-width:850px){.admin-grid{grid-template-columns:repeat(2,1fr)}.admin-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.admin-wrap{margin:18px auto}.admin-fields{grid-template-columns:1fr}.admin-stat b{font-size:16px}}
+
+/* هدر اختصاصی پنل مدیریت */
+.header{background:rgba(255,255,255,.97)!important;background-image:none!important;border-bottom:1px solid #dceae4;box-shadow:0 5px 22px rgba(20,76,62,.07)}
+.header .nav{width:min(1240px,calc(100% - 36px));min-height:78px;gap:22px;align-items:center}
+.header .brand{gap:12px;min-width:0}
+.header .brand-mark{width:52px;height:52px;flex:0 0 52px;border:1px solid #dcece5;background:#eef7f2!important;border-radius:15px!important;padding:4px;box-shadow:0 4px 12px rgba(20,100,77,.08)}
+.header .brand>span:last-child{font-family:Vazirmatn,Tahoma,sans-serif!important;font-size:16px;font-weight:800;line-height:1.55;color:#17483f}
+.header .brand small{font-size:10px;color:#81928a;margin-top:1px}
+.header .menu{display:flex;align-items:center;gap:5px;max-width:none;margin-right:auto;padding:5px;background:#f2f7f4;border:1px solid #e1ece6;border-radius:13px;box-shadow:none}
+.header .menu-item{display:flex;align-items:center}
+.header .menu-item>a{padding:9px 14px;border:1px solid transparent;border-radius:9px;color:#526b61;font-size:11px;font-weight:700;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.header .menu-item>a:hover{background:#fff;border-color:#dcebe3;color:#087f78;box-shadow:0 2px 8px rgba(20,76,62,.06);transform:none}
+.header .menu-item>a::after{display:none!important}
+.header .menu-item:first-child>a{background:#e2f1e9;color:#17675b;border-color:#d1e8dc}
+@media(max-width:900px){
+ .header .nav{width:calc(100% - 24px);min-height:0;padding:10px 0 9px;display:flex;flex-wrap:wrap;gap:9px}
+ .header .brand{width:100%;padding:0 2px}
+ .header .brand-mark{width:44px;height:44px;flex-basis:44px}
+ .header .brand>span:last-child{font-size:14px}
+ .header .menu{display:flex!important;order:2;width:100%;max-width:100%;margin:0;padding:4px;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-radius:11px}
+ .header .menu::-webkit-scrollbar{display:none}
+ .header .menu-item{display:flex!important;flex:0 0 auto}
+ .header .menu-item>a{padding:8px 12px;font-size:10px}
+}
+@media(max-width:420px){
+ .header .brand>span:last-child{font-size:13px}
+ .header .brand small{font-size:9px}
+ .header .menu-item>a{padding:8px 10px}
+}
 </style></head>
 <body>
-<header class="header"><div class="container nav"><a class="brand" href="../../index.html"><span class="brand-mark"><img class="site-brand-logo" src="../../assets/images/logo.png" alt=""></span><span>گروه تعاون ملک ایرانیان<small>پنل مدیریت پروژه‌ها</small></span></a><nav class="menu"><div class="menu-item"><a href="ronikaye-dardasht.html">بازگشت به صفحه پروژه</a></div><div class="menu-item"><a href="../media/video-gallery.html">گالری فیلم‌ها</a></div></nav></div></header>
+<header class="header"><div class="container nav"><a class="brand" href="../../index.html"><span class="brand-mark"><img class="site-brand-logo" src="../../assets/images/logo.png" alt="نشان گروه تعاون ملک ایرانیان"></span><span>گروه تعاون ملک ایرانیان<small>پنل مدیریت پروژه‌ها</small></span></a><nav class="menu" aria-label="دسترسی‌های اصلی پنل"><div class="menu-item"><a href="ronikaye-dardasht.html" aria-current="page">صفحه پروژه رونیکا</a></div><div class="menu-item"><a href="../media/video-gallery.html">گالری فیلم‌ها</a></div></nav></div></header>
 <div id="loginBox" class="admin-login">
 <h2>ورود به پنل مدیریت رونیکای دردشت</h2>
 <p>برای استفاده روی همین مرورگر، یک رمز محلی تعریف کنید. این رمزگذاری، احراز هویت امن سروری نیست و از پنل در برابر دسترسی فنی به فایل‌ها یا مرورگر محافظت کامل نمی‌کند.</p>
