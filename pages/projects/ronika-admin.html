@@ -205,11 +205,13 @@ if(!(Number(settings.basePrice)>0)) settings.basePrice=Math.max(0,Number(setting
 settings.price=Number(settings.basePrice)+Number(settings.fee||0);
 put(SETTINGS,settings);
 function login(){
+ if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ sessionStorage.setItem('taavonmelk_admin_session','1');sessionStorage.setItem('taavonmelk_admin_user','مدیر پروژه رونیکا');$('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();return; }
  const entered=$('pinInput').value,stored=localStorage.getItem(PIN);
  if(!stored){if(entered.length<4){$('loginMsg').textContent='برای اولین ورود، رمزی حداقل ۴ رقمی انتخاب کنید.';return;}localStorage.setItem(PIN,entered);}
  else if(entered!==stored){$('loginMsg').textContent='رمز واردشده صحیح نیست.';return;}
  $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();
 }
+if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }
 $('loginBtn').onclick=login;$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
 function render(){
@@ -365,7 +367,7 @@ $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ','نام','تلفن','توکن','متر','درخواست','کانال','توضیحات'],...leads.map(x=>[x.id,x.createdAt,x.name,x.phone,x.tokens,x.meters,x.request,x.channel,x.details])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
 $('clearLeads').onclick=()=>{if(confirm('تمام درخواست‌های ذخیره‌شده در این مرورگر پاک شود؟')){leads=[];put(LEADS,leads);render();}};
 $('changePin').onclick=()=>{const old=localStorage.getItem(PIN)||'',n=$('newPin').value;if($('oldPin').value!==old||n.length<4||n!==$('confirmPin').value){$('pinMsg').textContent='رمز فعلی یا تکرار رمز جدید صحیح نیست.';return;}localStorage.setItem(PIN,n);$('pinMsg').textContent='رمز محلی تغییر کرد.';};
-$('logout').onclick=()=>{ $('adminApp').classList.add('admin-hidden');$('loginBox').classList.remove('admin-hidden');$('pinInput').value='';};
+$('logout').onclick=()=>{ sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');$('adminApp').classList.add('admin-hidden');$('loginBox').classList.remove('admin-hidden');$('pinInput').value='';};
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 })();
 </script>
