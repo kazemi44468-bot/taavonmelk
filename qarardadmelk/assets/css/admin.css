@@ -23,3 +23,6 @@
 
 /* Admin interface links are never underlined. */
 a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
+
+/* Embedded module uses the central management shell */
+.admin-embedded .admin-header,.admin-embedded .admin-welcome,.admin-embedded .admin-stats{display:none!important}.admin-embedded .admin-wrap{max-width:none;padding-top:12px}.admin-embedded .admin-body{background:#f7faf8}
