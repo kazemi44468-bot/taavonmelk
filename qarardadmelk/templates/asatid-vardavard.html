@@ -14,18 +14,6 @@
 
   
 
-/* چیدمان پازلی پیوست؛ عکس‌ها بدون قاب و باکس */
-.attachment-page .page-inner{padding:5mm 7mm 3mm;}
-.attachment-page .page-inner::after{display:none!important;content:none!important;}
-.attachment-page .page-header{margin-bottom:1mm;}
-.attachment-page .attachment-heading{margin:0 0 1mm;padding:1mm 0;font-size:10px;}
-.attachment-page .attachment-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:1mm;flex:1;min-height:0;align-content:stretch;}
-.attachment-page .attachment-item{margin:0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:0!important;background:transparent!important;padding:0!important;}
-.attachment-page .attachment-item img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;}
-.attachment-page .attachment-item figcaption{display:none;}
-.attachment-page[data-page="6"] .attachment-item{grid-column:span 6;grid-row:span 2;}
-.attachment-page[data-page="7"] .attachment-item{grid-column:span 3;grid-row:span 3;}
-@media print{.attachment-page .attachment-grid,.attachment-page .attachment-item{break-inside:avoid;page-break-inside:avoid;}}
 .receipt-certificate{
     margin-top:10px; padding:8px 10px; border:1.2px solid var(--gold);
     border-right:4px solid var(--accent); border-radius:6px;
@@ -69,6 +57,8 @@
   .endorsement-sign{border-bottom:1px dotted #555;min-width:0;height:6mm;display:flex;align-items:flex-end;font-size:6.5pt;white-space:nowrap}
   .endorsement-finger{border:1px dashed #999;border-radius:2px;height:8mm;display:flex;align-items:center;justify-content:center;font-size:5.8pt;color:#555;white-space:nowrap}
 }
+  .editable-subject{border-bottom:1px dashed #b08d57;outline:none;cursor:text;min-width:12ch;}
+  .editable-subject:focus{background:#fff8e9;box-shadow:0 1px 0 #b08d57;}
 </style>
 
 <style>
@@ -669,6 +659,8 @@
     .sig-grid{ grid-template-columns:1fr 1fr; gap:8px; }
     .official-grid { grid-template-columns: 1fr; }
   }
+  .editable-subject{border-bottom:1px dashed #b08d57;outline:none;cursor:text;min-width:12ch;}
+  .editable-subject:focus{background:#fff8e9;box-shadow:0 1px 0 #b08d57;}
 </style>
 <meta name="robots" content="noindex,nofollow">
 </head>
@@ -698,7 +690,7 @@
         <div class="item"><span>شماره سند:</span><span>[شماره قرارداد]</span></div>
         <div class="item"><span>شناسه یکتای استعلام:</span><span>[شناسه یکتای قرارداد]</span></div>
         <div class="item"><span>تاریخ تنظیم:</span><span>[تاریخ تنظیم]</span></div>
-        <div class="item"><span>تعداد صفحات:</span><span>۷ صفحه (۵ صفحه قرارداد + ۲ صفحه پیوست)</span></div>
+        <div class="item"><span>تعداد صفحات:</span><span>۵ صفحه متن قرارداد</span></div>
         <div class="item"><span>شماره نسخه:</span><span>......... از ۳</span></div>
       </div>
 
@@ -716,7 +708,7 @@
       </div>
 
       <div class="cover-subject">
-        موضوع: واگذاری <b>شش‌دانگ</b> امتیاز یک واحد مسکونی در پروژه اساتید وردآورد
+        موضوع: <span class="editable-subject" contenteditable="true" spellcheck="false" aria-label="موضوع قرارداد">واگذاری شش‌دانگ امتیاز یک واحد مسکونی در پروژه اساتید وردآورد</span>
       </div>
 
       <!-- جای خالی مهر -->
@@ -788,9 +780,7 @@
 
       <h3><span class="no">ماده ۲</span> موضوع صلح (مورد معامله)</h3>
       <p>
-        <span class="clause">۲-۱.</span> موضوع این قرارداد عبارت است از <b>صلح و واگذاری
-        کلیه حقوق، امتیازات، منافع و تعهدات قابل انتقال</b> متعلق به مصالح، ناشی از
-        پیش‌فروش/پیش‌خرید <b>شش‌دانگ واحد مسکونی</b> در پروژه مسکونی <b>اساتید وردآورد</b>
+        <span class="clause">۲-۱.</span> موضوع این قرارداد عبارت است از <span class="editable-subject" contenteditable="true" spellcheck="false" aria-label="شرح موضوع و مورد صلح">صلح و واگذاری کلیه حقوق، امتیازات، منافع و تعهدات قابل انتقال متعلق به مصالح، ناشی از پیش‌فروش یا پیش‌خرید شش‌دانگ واحد مسکونی در پروژه مسکونی اساتید وردآورد</span>
         با مشخصات ذیل:
       </p>
       <ol>
@@ -846,7 +836,7 @@
       <span class="fw-site"><span class="dot"></span> نسخه الگو</span>
       <span class="fw-left">
         <span class="fw-copy">نسخه ......... از ۳</span>
-        <span class="page-badge"><b>۲</b> از <b>۷</b></span>
+        <span class="page-badge"><b>۲</b> از <b>۵</b></span>
       </span>
     </footer>
   </div>
@@ -982,7 +972,7 @@
       <span class="fw-site"><span class="dot"></span> نسخه الگو</span>
       <span class="fw-left">
         <span class="fw-copy">نسخه ......... از ۳</span>
-        <span class="page-badge"><b>۳</b> از <b>۷</b></span>
+        <span class="page-badge"><b>۳</b> از <b>۵</b></span>
       </span>
     </footer>
   </div>
@@ -1061,7 +1051,7 @@
       <span class="fw-site"><span class="dot"></span> نسخه الگو</span>
       <span class="fw-left">
         <span class="fw-copy">نسخه ......... از ۳</span>
-        <span class="page-badge"><b>۴</b> از <b>۷</b></span>
+        <span class="page-badge"><b>۴</b> از <b>۵</b></span>
       </span>
     </footer>
   </div>
@@ -1143,7 +1133,7 @@
     </div>
     <footer class="page-footer">
       <span class="fw-site"><span class="dot"></span> نسخه الگو</span>
-      <span class="fw-left"><span class="fw-copy">نسخه ......... از ۳</span><span class="page-badge"><b>۵</b> از <b>۷</b></span></span>
+      <span class="fw-left"><span class="fw-copy">نسخه ......... از ۳</span><span class="page-badge"><b>۵</b> از <b>۵</b></span></span>
     </footer>
   </div>
 <div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
@@ -1155,62 +1145,6 @@
 </div>
 
 
-
-<!-- پیوست تصویری 1 از ۲ -->
-<div class="page attachment-page" data-page="6">
-  <div class="page-inner">
-    <header class="page-header">
-      <div class="brand"><img src="../assets/images/logo.png" alt="لوگو" class="logo"><span>پروژه اساتید وردآورد</span></div>
-      <div class="doc-title">قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش<small>شماره سند: [شماره قرارداد] · پیوست تصویری</small></div>
-      <div class="meta">پیوست 1 از ۲</div>
-    </header>
-    <div class="attachment-heading">چک و تصاویر ساختمان</div>
-    <div class="attachment-grid">
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="چک صیادی"><figcaption>چک صیادی</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="نمای ساختمان ۱"><figcaption>نمای ساختمان ۱</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="نمای ساختمان ۲"><figcaption>نمای ساختمان ۲</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="نمای ساختمان ۳"><figcaption>نمای ساختمان ۳</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="نمای ساختمان ۴"><figcaption>نمای ساختمان ۴</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="نمای ساختمان ۵"><figcaption>نمای ساختمان ۵</figcaption></figure>
-    </div>
-    <footer class="page-footer"><span class="fw-site"><span class="dot"></span> نسخه الگو</span><span class="fw-left"><span class="fw-copy">پیوست قرارداد</span><span class="page-badge"><b>۶</b> از <b>۷</b></span></span></footer>
-  </div>
-<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
-  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-</div>
-</div>
-
-<!-- پیوست تصویری 2 از ۲ -->
-<div class="page attachment-page" data-page="7">
-  <div class="page-inner">
-    <header class="page-header">
-      <div class="brand"><img src="../assets/images/logo.png" alt="لوگو" class="logo"><span>پروژه اساتید وردآورد</span></div>
-      <div class="doc-title">قرارداد صلح حقوق و واگذاری امتیاز پیش‌فروش<small>شماره سند: [شماره قرارداد] · پیوست تصویری</small></div>
-      <div class="meta">پیوست 2 از ۲</div>
-    </header>
-    <div class="attachment-heading">مدارک شهرداری و موقعیت مکانی</div>
-    <div class="attachment-grid">
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۱"><figcaption>مدرک شهرداری ۱</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۲"><figcaption>مدرک شهرداری ۲</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۳"><figcaption>مدرک شهرداری ۳</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۴"><figcaption>مدرک شهرداری ۴</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۵"><figcaption>مدرک شهرداری ۵</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="مدرک شهرداری ۶"><figcaption>مدرک شهرداری ۶</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="موقعیت مکانی"><figcaption>موقعیت مکانی</figcaption></figure>
-      <figure class="attachment-item"><img src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23f4f7f5"/%3E%3Crect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="%23cbd9d2" stroke-width="4" stroke-dasharray="14 12"/%3E%3Ctext x="450" y="290" text-anchor="middle" font-family="Tahoma" font-size="30" fill="%23788b82"%3Eمحل درج تصویر یا مستند پروژه%3C/text%3E%3C/svg%3E" alt="موقعیت مکانی ۲"><figcaption>موقعیت مکانی ۲</figcaption></figure>
-    </div>
-    <footer class="page-footer"><span class="fw-site"><span class="dot"></span> نسخه الگو</span><span class="fw-left"><span class="fw-copy">پیوست قرارداد</span><span class="page-badge"><b>۷</b> از <b>۷</b></span></span></footer>
-  </div>
-<div class="page-endorsement" aria-label="امضا و اثر انگشت طرفین و شاهدان">
-  <div class="endorsement-person"><b>فروشنده</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>خریدار</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>شاهد اول</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-  <div class="endorsement-person"><b>شاهد دوم</b><span class="endorsement-sign">امضا: ........................</span><span class="endorsement-finger">اثر انگشت</span></div>
-</div>
-</div>
 
 <script>
 (function(){
@@ -1232,7 +1166,7 @@ buttons.forEach(([id,label,fn])=>{if(document.getElementById(id))return;const b=
 async function nextCode(db){const year=faYear();return new Promise((resolve,reject)=>{const tx=db.transaction(['contracts','settings'],'readwrite'),contracts=tx.objectStore('contracts'),settings=tx.objectStore('settings'),all=contracts.getAll(),counter=settings.get('contractSerial:'+year);let rows=null,counterValue=null,done=0,next;const ready=()=>{done++;if(done!==2)return;const max=(rows||[]).reduce((m,r)=>{const raw=String(r.code||''),prefix='TM-'+year+'-',n=raw.startsWith(prefix)?Number(raw.slice(prefix.length)):0;return Number.isFinite(n)?Math.max(m,n):m},0);next=Math.max(max,Number(counterValue?.value)||0)+1;settings.put({key:'contractSerial:'+year,value:next})};all.onsuccess=()=>{rows=all.result||[];ready()};all.onerror=()=>reject(all.error);counter.onsuccess=()=>{counterValue=counter.result;ready()};counter.onerror=()=>reject(counter.error);tx.oncomplete=()=>resolve('TM-'+year+'-'+String(next).padStart(6,'0'));tx.onerror=()=>reject(tx.error)})}
 function getPartyValue(ph){const map={'[نام مصالح]':'sellerName','[نام متصالح]':'buyerName','[نام شاهد اول]':'witnessOne','[نام شاهد دوم]':'witnessTwo','[کد ملی مصالح]':'sellerId','[کد ملی متصالح]':'buyerId','[کد ملی شاهد اول]':'witnessOneId','[کد ملی شاهد دوم]':'witnessTwoId','[تلفن مصالح]':'sellerPhone','[تلفن متصالح]':'buyerPhone','[تلفن شاهد اول]':'witnessOnePhone','[تلفن شاهد دوم]':'witnessTwoPhone','[مبلغ به عدد]':'priceNumber','[مبلغ به حروف]':'priceWords','[تاریخ تنظیم]':'contractDate','[شماره قرارداد]':'contractNo'};return map[ph]}
 function snapshotBody(){const clone=document.body.cloneNode(true);clone.querySelectorAll('.draft-tool,#draftFieldsDialog').forEach(el=>el.remove());clone.querySelector('.toolbar')?.classList.remove('draft-tools');clone.contentEditable='false';return clone.innerHTML}
-async function saveRecord(status){try{setEditing(false);const db=await openDB();let existingId=params.get('record'),existing=null;if(existingId){existing=await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readonly'),r=tx.objectStore('contracts').get(existingId);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}let code=existing?.code;if(!code){code=await nextCode(db);replaceText('[شماره قرارداد]',code);replaceText('[شناسه یکتای قرارداد]',code)}const values={};Object.entries(window.templateFieldValues||{}).forEach(([placeholder,value])=>{const key=getPartyValue(placeholder);if(key)values[key]=value});const fields={...(existing?.fields||{}),...values,contractTemplate:'قرارداد صلح و واگذاری امتیاز پیش‌فروش ـ اساتید وردآورد',contractProject:'اساتید وردآورد',contractSubject:'صلح و واگذاری امتیاز پیش‌فروش واحد مسکونی',contractNo:code};const now=new Date().toISOString();const record={...(existing||{}),id:existing?.id||crypto.randomUUID(),code,status,fields,documentHtml:snapshotBody(),documentClass:document.body.className,createdAt:existing?.createdAt||now,updatedAt:now,submittedAt:status==='submitted'?now:(existing?.submittedAt||null),history:[...(existing?.history||[]),{status,at:now,by:'تنظیم‌کننده قرارداد'}]};await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readwrite');tx.objectStore('contracts').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();alert('قرارداد با کد '+code+' در بانک محلی ذخیره شد.');location.href='../../pages/contracts/contracts.html'}catch(e){console.error(e);alert('ذخیره قرارداد انجام نشد: '+e.message)}}
+async function saveRecord(status){try{setEditing(false);const db=await openDB();let existingId=params.get('record'),existing=null;if(existingId){existing=await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readonly'),r=tx.objectStore('contracts').get(existingId);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}let code=existing?.code;if(!code){code=await nextCode(db);replaceText('[شماره قرارداد]',code);replaceText('[شناسه یکتای قرارداد]',code)}const values={};Object.entries(window.templateFieldValues||{}).forEach(([placeholder,value])=>{const key=getPartyValue(placeholder);if(key)values[key]=value});const fields={...(existing?.fields||{}),...values,contractTemplate:'قرارداد صلح و واگذاری امتیاز ـ اساتید وردآورد',contractProject:'اساتید وردآورد',contractSubject:document.querySelector('.editable-subject')?.innerText?.trim()||'صلح و واگذاری امتیاز واحد مسکونی',contractNo:code};const now=new Date().toISOString();const record={...(existing||{}),id:existing?.id||crypto.randomUUID(),code,status,fields,documentHtml:snapshotBody(),documentClass:document.body.className,createdAt:existing?.createdAt||now,updatedAt:now,submittedAt:status==='submitted'?now:(existing?.submittedAt||null),history:[...(existing?.history||[]),{status,at:now,by:'تنظیم‌کننده قرارداد'}]};await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readwrite');tx.objectStore('contracts').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();alert('قرارداد با کد '+code+' در بانک محلی ذخیره شد.');location.href='../../pages/contracts/contracts.html'}catch(e){console.error(e);alert('ذخیره قرارداد انجام نشد: '+e.message)}}
 async function boot(){const recordId=params.get('record');if(recordId){try{const db=await openDB();const rec=await new Promise((resolve,reject)=>{const tx=db.transaction('contracts','readonly'),r=tx.objectStore('contracts').get(recordId);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();if(rec?.documentHtml){document.body.innerHTML=rec.documentHtml;document.body.className=rec.documentClass||'';document.title='قرارداد '+rec.code+' | پروژه اساتید وردآورد';if(params.get('mode')==='edit')addTools('edit');else addTools('view');if(params.get('mode')==='print')setTimeout(()=>window.print(),500);return}}catch(e){console.error(e)}}if(params.get('draft')==='1')addTools('edit')}
 if(!document.querySelector('style[data-draft-workspace]')){const st=document.createElement('style');st.dataset.draftWorkspace='1';st.textContent='.draft-tools{position:fixed!important;top:10px!important;left:50%!important;transform:translateX(-50%)!important;max-width:96vw;flex-wrap:wrap;justify-content:center;background:#fff!important;border:1px solid #dce8e2!important;border-radius:12px!important;padding:8px!important;box-shadow:0 6px 24px #163d3518!important;backdrop-filter:none!important}.draft-tool{font:inherit;font-size:10px;padding:7px 10px;border:1px solid #dce8e2;border-radius:7px;background:#f5faf7;color:#28594e;cursor:pointer}.draft-dialog{width:min(720px,92vw);max-height:85vh;border:1px solid #dce8e2;border-radius:12px;padding:18px;color:#294a40;font-family:Vazirmatn,Tahoma,sans-serif}.draft-dialog::backdrop{background:#183d3580}.draft-dialog h2{font-size:17px}.draft-dialog p{font-size:11px;color:#6b7e78}.draft-fields-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:55vh;overflow:auto}.draft-fields-list label{display:flex;flex-direction:column;gap:4px;font-size:10px}.draft-fields-list input{border:1px solid #d8e4df;border-radius:7px;padding:8px;font:inherit}.draft-dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.draft-dialog-actions button{border:1px solid #dce8e2;background:#f4faf7;border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer}body.draft-editing .page{outline:1px dashed #9fcfc0;outline-offset:-5px}body.logo-hidden .logo,body.logo-hidden .cover-logo{display:none!important}@media(max-width:700px){.draft-tools{position:sticky!important;top:5px!important;left:auto!important;transform:none!important}.draft-fields-list{grid-template-columns:1fr}}@media print{.draft-tools,.draft-dialog{display:none!important}}';document.head.appendChild(st)}
 boot();
