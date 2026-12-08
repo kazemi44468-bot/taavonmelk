@@ -26,5 +26,5 @@ app.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'
 await refresh()}
 async function updateDashboardStats(){try{const rows=await allRecords();const ids={market:'statOpsMarket',projects:'statOpsProjects',investment:'statOpsInvestment',assurance:'statOpsAssurance'};Object.entries(ids).forEach(([module,id])=>{const el=document.getElementById(id);if(el)el.textContent=fa(rows.filter(x=>x.module===module).length)})}catch(err){console.warn('Dashboard operation counts unavailable',err)}}
 function init(){document.querySelectorAll('.admin-module-view[id^="module-"]').forEach(section=>{const module=section.id.replace('module-','');if(!configs[module])return;let app=section.querySelector('.ops-app');if(!app){app=document.createElement('div');app.className='ops-app';app.dataset.opsModule=module;section.appendChild(app)}mount(app,module).catch(err=>{console.error(err);app.innerHTML='<div class="ops-note warning">اتصال به بانک محلی برقرار نشد.</div>'})})}
-if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){init();updateDashboardStats()}window.addEventListener('central-admin-authenticated',init);
+if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){init();updateDashboardStats()}window.addEventListener('central-admin-authenticated',()=>{init();updateDashboardStats()});
 })();
