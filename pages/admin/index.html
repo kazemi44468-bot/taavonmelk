@@ -6,6 +6,8 @@
 <title>داشبورد مدیریت | گروه تعاون ملک ایرانیان</title>
 <link rel="icon" href="../../assets/images/logo.png" type="image/png">
 <link rel="stylesheet" href="../../assets/css/site.css?v=20261207-2">
+<link rel="stylesheet" href="../../assets/css/admin-shell.css?v=20261208-3">
+<link rel="stylesheet" href="../../qarardadmelk/assets/css/admin.css?v=20261208-3">
 <style>
 @font-face{font-family:VazirmatnLocal;src:url('../../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:VazirmatnLocal;src:url('../../assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -214,19 +216,18 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <a class="brand" href="../../index.html"><img src="../../assets/images/logo.png" alt=""><span><strong>گروه تعاون ملک ایرانیان</strong><small>مرکز راهبری و مدیریت</small></span></a>
 <div class="side-caption">داشبورد و راهبری</div>
 <nav class="nav-list" aria-label="منوی مدیریت">
-<button class="nav-btn active" data-view="home"><i class="nav-mark"></i>نمای کلی مدیریت</button>
-<div class="nav-group" data-nav-group="contracts"><button class="nav-btn nav-parent" data-module="contracts" data-title="مدیریت قراردادها و بانک الگوها" aria-expanded="true"><i class="nav-mark"></i><span>مدیریت قراردادها و بانک الگوها</span><span class="nav-chevron">⌄</span></button><div class="nav-sublist"><button class="nav-subbtn active" data-module="contracts" data-title="مرکز مدیریت قراردادها">مرکز مدیریت قراردادها</button><button class="nav-subbtn" data-module="workflow" data-title="پرونده‌ها و گردش قرارداد">پرونده‌ها و گردش قرارداد</button></div></div>
-<button class="nav-btn" data-module="ronika" data-title="مدیریت پروژه رونیکا"><i class="nav-mark"></i>مدیریت پروژه رونیکا</button>
-<button class="nav-btn" data-module="market" data-title="مدیریت بازار و درخواست‌ها"><i class="nav-mark"></i>مدیریت بازار و درخواست‌ها</button>
-<button class="nav-btn" data-module="projects" data-title="مدیریت پروژه‌ها و تعاونی‌ها"><i class="nav-mark"></i>مدیریت پروژه‌ها و تعاونی‌ها</button>
-<button class="nav-btn" data-module="investment" data-title="مدیریت سرمایه‌گذاری"><i class="nav-mark"></i>مدیریت سرمایه‌گذاری</button>
-<button class="nav-btn" data-module="assurance" data-title="مدیریت استعلام و اطمینان"><i class="nav-mark"></i>مدیریت استعلام و اطمینان</button>
-<button class="nav-btn" data-module="users" data-title="مدیریت کاربران و نقش‌ها"><i class="nav-mark"></i>مدیریت کاربران و نقش‌ها</button>
-<button class="nav-btn" data-view="system"><i class="nav-mark"></i>زیرساخت و پشتیبان</button></nav>
+<button class="nav-btn active" data-view="home"><i class="nav-mark"></i><span>نمای کلی مدیریت</span></button>
+<div class="nav-group is-collapsed" data-nav-group="contracts"><button class="nav-group-toggle" type="button" aria-expanded="false"><i class="nav-mark"></i><span>مدیریت قراردادها</span><b class="nav-chevron">⌄</b></button><div class="nav-children"><button class="nav-subbtn" data-module="contracts" data-title="مرکز مدیریت قراردادها">مرکز مدیریت قراردادها</button><button class="nav-subbtn" data-module="workflow" data-title="پرونده‌ها و گردش قرارداد">پرونده‌ها و گردش قرارداد</button></div></div>
+<div class="nav-group is-collapsed" data-nav-group="projects"><button class="nav-group-toggle" type="button" aria-expanded="false"><i class="nav-mark"></i><span>مدیریت پروژه‌ها</span><b class="nav-chevron">⌄</b></button><div class="nav-children"><button class="nav-subbtn" data-module="ronika" data-title="مدیریت پروژه رونیکا">مدیریت پروژه رونیکا</button><button class="nav-subbtn" data-module="projects" data-title="پروژه‌ها و تعاونی‌ها">پروژه‌ها و تعاونی‌ها</button></div></div>
+<div class="nav-group is-collapsed" data-nav-group="commerce"><button class="nav-group-toggle" type="button" aria-expanded="false"><i class="nav-mark"></i><span>بازار و سرمایه‌گذاری</span><b class="nav-chevron">⌄</b></button><div class="nav-children"><button class="nav-subbtn" data-module="market" data-title="مدیریت بازار و درخواست‌ها">مرکز عرضه و تقاضا</button><button class="nav-subbtn" data-module="investment" data-title="مدیریت سرمایه‌گذاری">فرصت‌های سرمایه‌گذاری</button></div></div>
+<button class="nav-btn" data-module="assurance" data-title="مدیریت استعلام و اطمینان"><i class="nav-mark"></i><span>استعلام و اطمینان</span></button>
+<button class="nav-btn" data-module="users" data-title="مدیریت کاربران و نقش‌ها"><i class="nav-mark"></i><span>کاربران و دسترسی‌ها</span></button>
+<button class="nav-btn" data-view="system"><i class="nav-mark"></i><span>زیرساخت و پشتیبان</span></button></nav>
 <div class="side-bottom"><button id="backupBtn">دریافت پشتیبان</button><button id="logoutBtn">خروج مدیر</button><a href="../../index.html">مشاهده سایت</a></div>
 </aside>
+<div class="sidebar-scrim" id="sidebarScrim"></div>
 <div class="main">
-<header class="topbar"><div class="top-title">داشبورد مدیریتی یکپارچه<small id="topSubtitle">گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها</small></div><div class="top-actions"><span class="user-pill" id="userName">مدیر سامانه</span><button id="refreshBtn">به‌روزرسانی</button><a href="../../index.html">سایت عمومی</a></div></header>
+<header class="topbar"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false"><span></span><span></span><span></span></button><div class="top-title">داشبورد مدیریتی یکپارچه<small id="topSubtitle">گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها</small></div><div class="top-actions"><span class="user-pill" id="userName">مدیر سامانه</span><button id="refreshBtn">به‌روزرسانی</button><a href="../../index.html">سایت عمومی</a></div></header>
 <main class="content">
 <div id="homeView">
 <div class="welcome"><div><span class="eyebrow">مرکز راهبری</span><h1>داشبورد مدیریت گروه تعاون ملک ایرانیان</h1><p>نمای یکپارچه زیرسامانه‌ها، پرونده‌ها، درخواست‌ها و دسترسی‌های مدیریتی</p></div><div class="action-row"><button class="action primary" data-module="contracts" data-title="مدیریت قراردادها و بانک الگوها">ورود به مدیریت قراردادها</button><button class="action" data-module="ronika" data-title="مدیریت پروژه رونیکا">مدیریت رونیکا</button></div></div>
@@ -289,16 +290,16 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="panel"><div class="panel-head"><h2>بررسی API</h2><small id="apiStatus">در انتظار بررسی</small></div><div class="panel-body"><p class="note">این بررسی فقط پاسخ سلامت API را کنترل می‌کند؛ اتصال کامل پایگاه داده و انتقال همه داده‌ها هنوز پیاده‌سازی نشده است.</p><button class="action" id="checkApi">بررسی وضعیت API</button><div id="apiMessage" class="note"></div></div></div>
 </div>
 </section>
-<div class="workspace" id="workspace"><div class="workspace-head"><strong id="workspaceTitle">بخش مدیریتی</strong><button id="closeWorkspace">بازگشت به داشبورد</button></div><nav class="workspace-subnav" id="workspaceSubnav" aria-label="بخش‌های مدیریت قرارداد"><button type="button" class="active" data-workspace-module="contracts">مرکز مدیریت قراردادها</button><button type="button" data-workspace-module="workflow">پرونده‌ها و گردش قرارداد</button></nav><div class="module-host" id="moduleHost">
+<div class="workspace" id="workspace"><div class="workspace-head"><div><span class="workspace-eyebrow">فضای کاری یکپارچه</span><strong id="workspaceTitle">بخش مدیریتی</strong></div><button id="closeWorkspace" type="button">نمای کلی</button></div><nav class="module-context-nav" id="moduleContextNav" aria-label="زیر‌بخش‌های ماژول" hidden></nav><div class="module-host" id="moduleHost">
 <section class="admin-module-view" id="module-contracts">
 <div class="cc-top"></div>
 <header class="cc-header"><div class="cc-head-inner">
 <a class="cc-brand" href="index.html"><img src="../../assets/images/logo.png" alt=""><span><strong>گروه تعاون ملک ایرانیان</strong><small>مدیریت قراردادها</small></span></a>
-<div class="cc-head-links"><a class="cc-link" href="../../index.html">صفحه اصلی</a><a class="cc-link" href="../../qarardadmelk/index.html">ثبت قرارداد ملکی</a></div>
+<div class="cc-head-links"><a class="cc-link" href="../../index.html">صفحه اصلی</a><a class="cc-link" href="../../qarardadmelk/index.html" target="_blank" rel="noopener">ثبت قرارداد ملکی</a></div>
 </div></header>
 <main class="cc-wrap">
 <div class="cc-alert"><strong>نسخه محلی:</strong> این صفحه برای ارزیابی ساختار و گردش کار است. اطلاعات این مرکز از بانک محلی همین مرورگر خوانده می‌شود و با فرم جامع قراردادها مشترک است؛ هنوز پایگاه داده سروری، ورود امن و استعلام بیرونی فعال نیست. برای داده‌های حساس فقط پس از استقرار زیرساخت امن استفاده شود.</div>
-<section class="cc-hero"><div><span class="cc-eyebrow">هسته یکپارچه اسناد و پرونده‌های حقوقی</span><h1>مرکز مدیریت قراردادها</h1><p>بانک اشخاص و شاهدان، تنظیم قرارداد، آرشیو پرونده‌ها، الگوهای پروژه‌ای، استعلام و گزارش‌های مدیریتی در یک محیط واحد.</p></div><div class="cc-hero-actions"><a class="cc-btn primary" href="../../qarardadmelk/index.html">تنظیم قرارداد جدید</a><button class="cc-btn soft" data-go="people">بانک اشخاص</button><button class="cc-btn" onclick="window.print()">چاپ گزارش</button></div></section>
+<section class="cc-hero"><div><span class="cc-eyebrow">هسته یکپارچه اسناد و پرونده‌های حقوقی</span><h1>مرکز مدیریت قراردادها</h1><p>بانک اشخاص و شاهدان، تنظیم قرارداد، آرشیو پرونده‌ها، الگوهای پروژه‌ای، استعلام و گزارش‌های مدیریتی در یک محیط واحد.</p></div><div class="cc-hero-actions"><a class="cc-btn primary" href="../../qarardadmelk/index.html" target="_blank" rel="noopener">تنظیم قرارداد جدید</a><button class="cc-btn soft" data-go="people">بانک اشخاص</button><button class="cc-btn" onclick="window.print()">چاپ گزارش</button></div></section>
 <section class="cc-stats">
 <div class="cc-stat"><span>کل پرونده‌های قرارداد</span><strong id="statContracts">۳</strong><small>شامل نمونه‌های نمایشی</small></div>
 <div class="cc-stat"><span>اشخاص ثبت‌شده</span><strong id="statPeople">۵</strong><small>طرفین و شاهدان یکتا</small></div>
@@ -309,7 +310,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <aside class="cc-sidebar">
 <div class="cc-side-heading"><strong>مدیریت قراردادها</strong><small>بخش‌های سامانه</small></div>
 <button class="cc-side-item active" data-tab="overview"><span class="cc-side-no">۰۱</span><span><b>نمای کلی</b><small>خلاصه عملکرد و دسترسی‌ها</small></span></button>
-<a class="cc-side-item cc-side-primary" href="../../qarardadmelk/index.html"><span class="cc-side-no">۰۲</span><span><b>تنظیم قرارداد جدید</b><small>فرم جامع و متن قرارداد</small></span></a>
+<a class="cc-side-item cc-side-primary" href="../../qarardadmelk/index.html" target="_blank" rel="noopener"><span class="cc-side-no">۰۲</span><span><b>تنظیم قرارداد جدید</b><small>فرم جامع و متن قرارداد</small></span></a>
 <button class="cc-side-item" data-tab="archive"><span class="cc-side-no">۰۳</span><span><b>بانک و آرشیو قراردادها</b><small>پرونده‌ها، وضعیت و نسخه‌ها</small></span></button>
 <button class="cc-side-item" data-tab="people"><span class="cc-side-no">۰۴</span><span><b>بانک اشخاص و شاهدان</b><small>اطلاعات پایه و سوابق</small></span></button>
 <button class="cc-side-item" data-tab="templates"><span class="cc-side-no">۰۵</span><span><b>بانک الگوهای قراردادی</b><small>متون عمومی و پروژه‌ای</small></span></button>
@@ -334,7 +335,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="cc-quick"><b>مخزن اسناد</b><small>نسخه نهایی ثابت، پیوست‌ها، هش سند و تاریخچه تغییرات</small></div>
 </div></div></div>
 </section>
-<section class="cc-section" id="section-new"><div class="cc-panel"><div class="cc-panel-head"><div><h2>تنظیم و تکمیل متن قرارداد</h2><p>محیط اصلی تدوین سند در فرم جامع قراردادها قرار دارد؛ این مرکز محل مدیریت پرونده‌های ثبت‌شده است.</p></div><span class="cc-chip">فرم تخصصی</span></div><div class="cc-panel-body"><div class="cc-form-entry"><div><span class="cc-entry-kicker">محیط تدوین سند</span><h3>ثبت قرارداد ملکی</h3><p>انتخاب قالب کامل، درج یا انتخاب طرفین و شاهدان از بانک اشخاص، تکمیل موضوع و مواد قرارداد، پیوست مستندات، پیش‌نمایش و چاپ نسخه قراردادی.</p></div><a class="cc-btn primary" href="../../qarardadmelk/index.html">ورود به صفحه ثبت قرارداد ملکی</a></div><div class="cc-entry-features"><span>انتخاب الگوی حقوقی</span><span>استفاده مجدد از بانک اشخاص</span><span>تکمیل مواد و پیوست‌ها</span><span>ثبت در آرشیو</span><span>چاپ و ارسال برای طرفین</span></div><p class="cc-inline-note">تا زمان اتصال پایگاه داده مشترک، ذخیره محلی فرم به‌معنای ثبت مرکزی نیست.</p></div></div></section>
+<section class="cc-section" id="section-new"><div class="cc-panel"><div class="cc-panel-head"><div><h2>تنظیم و تکمیل متن قرارداد</h2><p>محیط اصلی تدوین سند در فرم جامع قراردادها قرار دارد؛ این مرکز محل مدیریت پرونده‌های ثبت‌شده است.</p></div><span class="cc-chip">فرم تخصصی</span></div><div class="cc-panel-body"><div class="cc-form-entry"><div><span class="cc-entry-kicker">محیط تدوین سند</span><h3>ثبت قرارداد ملکی</h3><p>انتخاب قالب کامل، درج یا انتخاب طرفین و شاهدان از بانک اشخاص، تکمیل موضوع و مواد قرارداد، پیوست مستندات، پیش‌نمایش و چاپ نسخه قراردادی.</p></div><a class="cc-btn primary" href="../../qarardadmelk/index.html" target="_blank" rel="noopener">ورود به صفحه ثبت قرارداد ملکی</a></div><div class="cc-entry-features"><span>انتخاب الگوی حقوقی</span><span>استفاده مجدد از بانک اشخاص</span><span>تکمیل مواد و پیوست‌ها</span><span>ثبت در آرشیو</span><span>چاپ و ارسال برای طرفین</span></div><p class="cc-inline-note">تا زمان اتصال پایگاه داده مشترک، ذخیره محلی فرم به‌معنای ثبت مرکزی نیست.</p></div></div></section>
 <section class="cc-section" id="section-archive">
 <div class="cc-panel"><div class="cc-panel-head"><div><h2>آرشیو جامع قراردادها</h2><p>پرونده، نسخه نهایی، اشخاص مرتبط، وضعیت و کدهای رهگیری</p></div><span class="cc-chip">بانک محلی</span></div><div class="cc-panel-body">
 <div class="cc-toolbar" style="margin-bottom:10px"><input class="cc-input" id="archiveSearch" style="max-width:290px" placeholder="جست‌وجو کد، عنوان، شخص یا پروژه"><select class="cc-select" id="archiveStatus" style="max-width:170px"><option value="">همه وضعیت‌ها</option><option>پیش‌نویس</option><option>در انتظار بررسی</option><option>نهایی‌شده</option><option>اصلاح‌شده</option><option>فسخ یا ابطال‌شده</option></select><select class="cc-select" id="archiveProject" style="max-width:170px"><option value="">همه پروژه‌ها</option><option>عمومی گروه</option><option>اساتید وردآورد</option><option>رونیکا</option><option>آفتاب رامسر</option></select></div>
@@ -399,7 +400,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <button class="admin-btn" id="loginBtn">ورود</button><div id="loginMsg" class="admin-foot"></div>
 </div>
 <section id="adminApp" class="admin-wrap admin-hidden">
-<div class="admin-head"><div><h1>مدیریت پروژه رونیکای دردشت</h1><p>تنظیمات عرضه، درآمد خدمات، درخواست‌های ثبت‌شده و پشتیبان اطلاعات</p></div></div>
+
 <div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> اطلاعات این نسخه در مرورگر فعلی نگهداری می‌شود. برای دسترسی چندکاربره و ثبت مرکزی، اتصال عملیاتی پایگاه داده و احراز هویت سروری باید تکمیل شود.</div>
 <div class="admin-tabs"><button class="active" data-pane="overview">داشبورد</button><button data-pane="settings">تنظیمات قیمت و پرداخت</button><button data-pane="leads">پیش‌ثبت‌نام‌ها</button><button data-pane="contracts">مدل قراردادی</button><button data-pane="database">مدیریت پایگاه داده</button><button data-pane="security">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
@@ -495,16 +496,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="admin-foot">آخرین نسخه تنظیمات و درخواست‌ها در localStorage مرورگر ذخیره می‌شود. برای حفظ اطلاعات، مرتباً پشتیبان JSON بگیرید.</div>
 </section>
 </section>
-<section class="admin-module-view admin-body" id="module-workflow">type html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b35"><title>پنل مدیریت قراردادها | گروه تعاون ملک ایرانیان</title>
-<link rel="icon" href="assets/images/logo.png"><link rel="stylesheet" href="assets/css/style.css?v=20261207-2"><link rel="stylesheet" href="assets/css/admin.css?v=20261207-2">
-</head>
-<body class="admin-body">
-<header class="site-header admin-header"><img class="brand-logo" src="assets/images/logo.png" alt=""><div class="brand-copy"><strong>پنل مدیریت قراردادهای ملکی</strong><span>گروه تعاون ملک ایرانیان</span></div><a class="btn btn-light" href="../pages/admin/index.html">داشبورد مدیریت مرکزی</a><a class="btn btn-light" href="index.html">بازگشت به صفحه ثبت قرارداد</a></header>
-<div class="admin-wrap">
+<section class="admin-module-view admin-body" id="module-workflow"><div class="admin-wrap">
 <section id="loginView" class="login-card">
   <div class="login-brand"><span class="login-symbol">م</span><h1>ورود به مدیریت</h1><p>برای مشاهده و بررسی پرونده‌های قرارداد وارد شوید.</p></div>
   <form id="loginForm"><label>نام کاربری<input id="loginUser" autocomplete="username" value="admingomnam" required></label><label>رمز عبور<input id="loginPass" type="password" autocomplete="current-password" required></label><button class="btn btn-gold" type="submit">ورود به پنل</button><p id="loginError" class="error-text" role="alert"></p></form>
@@ -593,12 +585,61 @@ let leads=[];try{leads=JSON.parse(localStorage.getItem('taavonmelk_ronika_leads_
 let templates=[];try{templates=JSON.parse(localStorage.getItem('qarardad_contract_templates_v1')||'[]')}catch{}$('statTemplates').textContent=fa(templates.length);
 }
 function hideModules(){document.querySelectorAll('.admin-module-view').forEach(m=>m.classList.remove('active'))}
-function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('systemView').style.display=view==='system'?'block':'none';$('workspace').classList.remove('active');$('workspaceSubnav').classList.remove('visible');hideModules();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.nav-subbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.nav-group').forEach(g=>g.classList.remove('is-collapsed'));$('topSubtitle').textContent=view==='system'?'زیرساخت، پشتیبان و وضعیت API':'گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها'}
-function openModule(key,title){$('homeView').classList.add('hidden');$('systemView').style.display='none';$('workspace').classList.add('active');hideModules();const view=$('module-'+key);if(view)view.classList.add('active');$('workspaceTitle').textContent=title;const isContracts=key==='contracts'||key==='workflow';$('workspaceSubnav').classList.toggle('visible',isContracts);document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.module===key&&!b.classList.contains('nav-parent')));document.querySelectorAll('.nav-subbtn').forEach(b=>b.classList.toggle('active',b.dataset.module===key));document.querySelectorAll('.nav-group').forEach(g=>g.classList.toggle('is-collapsed',!isContracts));document.querySelectorAll('[data-workspace-module]').forEach(b=>b.classList.toggle('active',b.dataset.workspaceModule===key));const parent=document.querySelector('.nav-parent');if(parent)parent.classList.toggle('active',isContracts);$('topSubtitle').textContent=title;log('ورود به '+title)}
-document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.module)openModule(b.dataset.module,b.dataset.title);else showView(b.dataset.view||'home')}));
-document.querySelectorAll('.nav-subbtn,[data-workspace-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module||b.dataset.workspaceModule,b.dataset.title|| (b.dataset.workspaceModule==='workflow'?'پرونده‌ها و گردش قرارداد':'مرکز مدیریت قراردادها'))));
-document.querySelector('.nav-parent')?.addEventListener('dblclick',()=>{const group=document.querySelector('.nav-group');group.classList.toggle('is-collapsed');document.querySelector('.nav-parent').setAttribute('aria-expanded',String(!group.classList.contains('is-collapsed')))});
-document.querySelectorAll('[data-module]').forEach(b=>{if(!b.classList.contains('nav-btn'))b.addEventListener('click',()=>openModule(b.dataset.module,b.dataset.title))});
+function syncContextActive(attr,value){document.querySelectorAll('#moduleContextNav ['+attr+']').forEach(b=>b.classList.toggle('active',b.getAttribute(attr)===value))}
+function buildContextNav(key){
+ const nav=$('moduleContextNav');nav.innerHTML='';let count=0;
+ const add=(label,action,attrs={})=>{const b=document.createElement('button');b.type='button';b.className='context-tab';b.textContent=label;Object.entries(attrs).forEach(([k,v])=>b.setAttribute(k,v));b.addEventListener('click',action);nav.appendChild(b);count++;return b};
+ if(key==='contracts'){
+  document.querySelectorAll('#module-contracts .cc-sidebar .cc-side-item[data-tab]').forEach(item=>{
+   const label=item.querySelector('b')?.textContent?.trim()||item.textContent.trim(),tab=item.dataset.tab;
+   const b=add(label,()=>item.click(),{'data-context-tab':tab});b.classList.toggle('active',item.classList.contains('active'));
+   if(!item.dataset.contextTabBound){item.dataset.contextTabBound='1';item.addEventListener('click',()=>syncContextActive('data-context-tab',tab))}
+  });
+  add('فرم عمومی ثبت قرارداد ↗',()=>window.open('../../qarardadmelk/index.html','_blank','noopener'),{'data-public-action':'contract-entry'});
+ }else if(key==='workflow'||key==='ronika'){
+  const selector=key==='workflow'?'#module-workflow .admin-tabs button[data-tab]':'#module-ronika .admin-tabs button[data-pane]',attr=key==='workflow'?'data-tab':'data-pane';
+  document.querySelectorAll(selector).forEach(item=>{
+   const value=item.getAttribute(attr),b=add(item.textContent.trim(),()=>item.click(),{'data-context-pane':value});
+   b.classList.toggle('active',item.classList.contains('active'));
+   if(!item.dataset.contextBound){item.dataset.contextBound='1';item.addEventListener('click',()=>syncContextActive('data-context-pane',value))}
+  });
+ }else if(['market','projects','investment','assurance','users'].includes(key)){
+  const app=document.querySelector('#module-'+key+' .ops-app');
+  if(app){
+   const setView=view=>{app.dataset.opsView=view;syncContextActive('data-ops-view',view)};
+   add('ثبت و ویرایش اطلاعات',()=>setView('form'),{'data-ops-view':'form'});
+   add('بانک و آرشیو',()=>setView('records'),{'data-ops-view':'records'});
+   app.dataset.opsView=app.dataset.opsView||'form';syncContextActive('data-ops-view',app.dataset.opsView);
+  }
+ }
+ nav.hidden=count===0;nav.classList.toggle('visible',count>0);
+}
+function showView(view){
+ $('homeView').classList.toggle('hidden',view!=='home');$('systemView').style.display=view==='system'?'block':'none';$('workspace').classList.remove('active');$('moduleContextNav').hidden=true;$('moduleContextNav').classList.remove('visible');hideModules();
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ document.querySelectorAll('.nav-group').forEach(g=>{g.classList.add('is-collapsed');g.querySelector('.nav-group-toggle')?.setAttribute('aria-expanded','false')});
+ $('topSubtitle').textContent=view==='system'?'زیرساخت، پشتیبان و وضعیت API':'گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها';
+ document.querySelector('.sidebar')?.classList.remove('mobile-open');$('sidebarScrim')?.classList.remove('visible');$('sidebarToggle')?.setAttribute('aria-expanded','false');
+}
+function openModule(key,title){
+ $('homeView').classList.add('hidden');$('systemView').style.display='none';$('workspace').classList.add('active');hideModules();
+ const view=$('module-'+key);if(view)view.classList.add('active');
+ $('workspaceTitle').textContent=title;$('topSubtitle').textContent=title;
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.nav-subbtn').forEach(b=>b.classList.toggle('active',b.dataset.module===key));
+ document.querySelectorAll('.nav-group').forEach(g=>{const active=!!g.querySelector('.nav-subbtn[data-module="'+key+'"]');g.classList.toggle('is-collapsed',!active);g.querySelector('.nav-group-toggle')?.setAttribute('aria-expanded',String(active));g.classList.toggle('active',active)});
+ const direct=document.querySelector('.nav-btn[data-module="'+key+'"]');if(direct)direct.classList.add('active');
+ document.querySelectorAll('.nav-group-toggle').forEach(b=>b.classList.toggle('active',!!b.closest('.nav-group')?.querySelector('.nav-subbtn[data-module="'+key+'"]')));
+ buildContextNav(key);log('ورود به '+title);
+ document.querySelector('.sidebar')?.classList.remove('mobile-open');$('sidebarScrim')?.classList.remove('visible');$('sidebarToggle')?.setAttribute('aria-expanded','false');
+}
+document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view||'home')));
+document.querySelectorAll('.nav-subbtn[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module,b.dataset.title)));
+document.querySelectorAll('.nav-group-toggle').forEach(b=>b.addEventListener('click',()=>{const group=b.closest('.nav-group'),collapsed=group.classList.toggle('is-collapsed');b.setAttribute('aria-expanded',String(!collapsed))}));
+document.querySelectorAll('[data-module][data-title]:not(.nav-btn):not(.nav-subbtn)').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module,b.dataset.title)));
+$('sidebarToggle').addEventListener('click',()=>{const open=document.querySelector('.sidebar').classList.toggle('mobile-open');$('sidebarScrim').classList.toggle('visible',open);$('sidebarToggle').setAttribute('aria-expanded',String(open))});
+$('sidebarScrim').addEventListener('click',()=>{document.querySelector('.sidebar').classList.remove('mobile-open');$('sidebarScrim').classList.remove('visible');$('sidebarToggle').setAttribute('aria-expanded','false')});
+window.addEventListener('admin-operations-mounted',e=>{if(e.detail?.module&&$('module-'+e.detail.module)?.classList.contains('active'))buildContextNav(e.detail.module)});
 $('closeWorkspace').onclick=()=>showView('home');
 $('refreshBtn').onclick=()=>{loadStats();log('به‌روزرسانی نمای مدیریتی')};
 $('logoutBtn').onclick=()=>{sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');sessionStorage.removeItem('qarardad_admin_session');location.replace('../../index.html')};
@@ -648,7 +689,6 @@ async function updateStoredStatus(contract,status){
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
 function showTab(tab){
   const target=document.getElementById('section-'+tab);
-  const content=document.querySelector('#module-contracts .cc-content');
   if(!target||!target.classList.contains('cc-section'))return;
   document.querySelectorAll('#module-contracts .cc-side-item[data-tab]').forEach(item=>{
     const active=item.dataset.tab===tab;
@@ -656,10 +696,7 @@ function showTab(tab){
     if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
   });
   document.querySelectorAll('#module-contracts .cc-content > .cc-section').forEach(section=>section.classList.toggle('active',section===target));
-  const header=document.querySelector('#module-contracts .cc-header');
-  const offset=(header?.getBoundingClientRect().height||0)+12;
-  const top=window.scrollY+(content?.getBoundingClientRect().top||target.getBoundingClientRect().top)-offset;
-  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  document.querySelectorAll('#moduleContextNav [data-context-tab]').forEach(item=>item.classList.toggle('active',item.dataset.contextTab===tab));
 }
 document.querySelectorAll('#module-contracts .cc-side-item[data-tab]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.tab)}));
 document.querySelectorAll('#module-contracts [data-go]').forEach(item=>item.addEventListener('click',event=>{event.preventDefault();showTab(item.dataset.go)}));
