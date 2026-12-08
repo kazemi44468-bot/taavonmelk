@@ -25,3 +25,33 @@
 .integrated-photo{aspect-ratio:5/4;max-height:365px}
 .integrated-photo img{object-position:center}
 @media(max-width:760px){.integrated-photo-panel{grid-template-columns:1fr;gap:14px;padding:15px;border-radius:19px}.integrated-copy{padding:8px 7px 0;text-align:center}.integrated-copy h1{font-size:clamp(28px,7vw,37px);line-height:1.85;margin:8px 0}.integrated-copy p{font-size:12px;line-height:2}.integrated-copy .hero-actions{justify-content:center}.integrated-photo{grid-row:2;width:100%;aspect-ratio:16/9;max-height:260px}.integrated-photo-panel:before{inset:7px;border-radius:13px}}
+
+
+/* Mobile refinement: projects hub */
+.projects-hub-page main>section{padding:42px 0}
+.projects-hub-page .integrated-photo-container{padding-top:8px;padding-bottom:8px}
+.projects-hub-page .section-head{margin-bottom:18px;padding-inline:4px}
+.projects-hub-page .hub-grid,.projects-hub-page .cards{align-items:stretch}
+.projects-hub-page .hub-grid>.card,.projects-hub-page .cards>.card{min-width:0;height:100%}
+.projects-hub-page .card h3{line-height:1.8}
+.projects-hub-page .card p{line-height:2.05}
+@media(max-width:760px){
+ .projects-hub-page main>section{padding:28px 0}
+ .projects-hub-page .integrated-photo-panel{gap:12px;padding:14px}
+ .projects-hub-page .integrated-copy .hero-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .projects-hub-page .integrated-copy .hero-actions .btn{width:100%;min-height:44px}
+ .projects-hub-page .integrated-photo{aspect-ratio:16/10;max-height:230px}
+ .projects-hub-page .section-head h2{font-size:25px;line-height:1.65}
+ .projects-hub-page .section-head p{font-size:12px;line-height:2}
+ .projects-hub-page .hub-grid,.projects-hub-page .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .projects-hub-page .hub-grid>.card,.projects-hub-page .cards>.card{padding:14px}
+ .projects-hub-page .cta{margin-top:8px}
+}
+@media(max-width:480px){
+ .projects-hub-page .hub-grid,.projects-hub-page .cards{grid-template-columns:minmax(0,1fr);gap:9px}
+ .projects-hub-page .hub-grid>.card,.projects-hub-page .cards>.card{padding:15px}
+ .projects-hub-page .integrated-copy h1{font-size:29px;line-height:1.75}
+ .projects-hub-page .integrated-photo{aspect-ratio:4/3;max-height:210px}
+ .projects-hub-page .cta{padding:22px 15px}
+ .projects-hub-page .cta .btn{width:100%;min-height:44px}
+}
