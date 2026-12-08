@@ -163,6 +163,61 @@
  .ronika-page .ronika-tab{transition:none}
 }
 
+
+/* Mobile layout hardening for Ronika Dardasht */
+.ronika-page{min-width:0;max-width:100%;overflow-x:clip}
+.ronika-page .container,.ronika-page section,.ronika-page .ronika-workspace,.ronika-page .ronika-content,.ronika-page .ronika-pane{min-width:0;max-width:100%}
+.ronika-page .ronika-workspace{grid-template-columns:235px minmax(0,1fr)}
+.ronika-page .ronika-pane,.ronika-page .ronika-panel,.ronika-page .ronika-calculator,.ronika-page .ronika-register{min-width:0}
+.ronika-page .ronika-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;border:1px solid #e4ede8;border-radius:12px;background:#fff}
+.ronika-page .ronika-schedule{min-width:560px;margin:0}
+.ronika-page img,.ronika-page iframe{max-width:100%}
+@media(max-width:850px){
+ .ronika-page .ronika-workspace{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0 30px}
+ .ronika-page .ronika-sidebar{position:relative;top:auto;width:100%;max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ .ronika-page .ronika-tab{flex:0 0 auto;scroll-snap-align:start}
+ .ronika-page .ronika-content{width:100%;max-width:100%}
+}
+@media(max-width:600px){
+ .ronika-page .ronika-hero{padding:18px 0 22px}
+ .ronika-page .ronika-hero-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ronika-page .ronika-hero-visual{width:100%;min-width:0;min-height:0;aspect-ratio:16/10;border-width:4px}
+ .ronika-page .ronika-hero-visual img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
+ .ronika-page .ronika-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .ronika-page .ronika-actions .btn{width:100%;min-height:44px}
+ .ronika-page .ronika-promo{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-promo article{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .ronika-page .ronika-section{padding:24px 0}
+ .ronika-page .ronika-section-head{margin-bottom:13px}
+ .ronika-page .ronika-section-head h2{font-size:20px;line-height:1.7}
+ .ronika-page .ronika-panel,.ronika-page .ronika-calculator,.ronika-page .ronika-register{padding:13px;border-radius:12px}
+ .ronika-page .ronika-info-grid,.ronika-page .ronika-two{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ronika-page .ronika-feature{padding:10px;min-width:0}
+ .ronika-page .ronika-gallery{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-gallery img{height:auto;aspect-ratio:16/10;object-fit:cover}
+ .ronika-page .ronika-calc-grid,.ronika-page .ronika-register-grid,.ronika-page .ronika-transfer{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-results{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-contact-channels{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-contact{display:grid;grid-template-columns:1fr}
+ .ronika-page .ronika-contact>*{width:100%;min-height:44px}
+ .ronika-page .ronika-price-strip{padding:13px;gap:10px}
+ .ronika-page .ronika-price-badges{gap:6px}
+ .ronika-page .ronika-price-badges b{font-size:9px;padding:6px 9px}
+ .ronika-page .ronika-pane-head{padding-bottom:11px;margin-bottom:12px}
+ .ronika-page .ronika-pane-head h2{font-size:18px;line-height:1.7}
+ .ronika-page .ronika-tab{font-size:11px;padding:9px 10px}
+ .ronika-page .ronika-map iframe{height:230px}
+ .ronika-page .ronika-table-wrap{max-width:100%}
+}
+@media(max-width:390px){
+ .ronika-page .ronika-features{grid-template-columns:minmax(0,1fr)}
+ .ronika-page .ronika-promo article{display:block}
+ .ronika-page .ronika-promo b{margin-bottom:2px}
+ .ronika-page .ronika-price-strip strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.ronika-page .ronika-pane{animation:none}.ronika-page .ronika-tab{transition:none}}
+
 </style>
 </head>
 <body><div class="topbar"></div>
@@ -233,7 +288,7 @@
  </div>
  <div class="ronika-customer-total">مبلغ نمایش‌داده‌شده، ۲۵٪ مبلغ پایه هر توکن به‌علاوه کل کارمزد خدمات، برای تعداد توکن انتخابی است.</div>
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
- <div style="overflow-x:auto"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+ <div style="overflow-x:auto"><div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
  <p class="ronika-note">مبالغ به تومان محاسبه شده‌اند. تاریخ‌های اعلامی و درصدها مبنای نمایش فعلی هستند و متن نهایی قرارداد و رسیدهای پرداخت ملاک تعهد طرفین خواهد بود.</p>
  </div>
 </section>
