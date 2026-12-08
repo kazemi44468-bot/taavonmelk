@@ -103,6 +103,66 @@
 @media(max-width:850px){.ronika-workspace{grid-template-columns:1fr;gap:12px;padding-top:16px}.ronika-sidebar{position:relative;top:auto;display:flex;gap:5px;overflow-x:auto;padding:8px;scrollbar-width:thin}.ronika-sidebar-title{display:none}.ronika-tab{flex:0 0 auto;white-space:nowrap;padding:9px 11px}.ronika-tab:before{right:7px;bottom:2px;top:auto;width:0;height:3px}.ronika-tab.active:before{height:3px;width:calc(100% - 14px)}.ronika-tab:hover{transform:translateY(-1px)}}
 @media(max-width:600px){.ronika-map iframe{height:250px}.ronika-info-grid,.ronika-contact-channels{grid-template-columns:1fr}.ronika-pane-head h2{font-size:18px}.ronika-schedule{font-size:10px}.ronika-schedule th,.ronika-schedule td{padding:9px 7px}}
 
+
+/* Mobile-first refinements for Ronika project workspace */
+.ronika-page,.ronika-page main,.ronika-page section,.ronika-page .container{min-width:0;max-width:100%}
+.ronika-page .ronika-workspace{grid-template-columns:235px minmax(0,1fr)}
+.ronika-page .ronika-content,.ronika-page .ronika-pane,.ronika-page .ronika-panel{min-width:0}
+.ronika-page .ronika-schedule{min-width:540px}
+.ronika-page .ronika-map iframe{max-width:100%}
+@media(max-width:850px){
+ .ronika-page .ronika-workspace{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0 30px}
+ .ronika-page .ronika-sidebar{width:100%;max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ .ronika-page .ronika-tab{flex:0 0 auto;scroll-snap-align:start}
+ .ronika-page .ronika-content{width:100%;max-width:100%}
+}
+@media(max-width:600px){
+ .ronika-page .ronika-hero{padding:18px 0 22px}
+ .ronika-page .ronika-hero-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ronika-page .ronika-hero-visual{width:100%;min-width:0;min-height:0;aspect-ratio:16/10;border-width:4px}
+ .ronika-page .ronika-hero-visual img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
+ .ronika-page .ronika-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .ronika-page .ronika-actions .btn{width:100%;min-height:44px}
+ .ronika-page .ronika-promo{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-promo article{gap:10px;align-items:flex-start}
+ .ronika-page .ronika-section{padding:24px 0}
+ .ronika-page .ronika-section-head{margin-bottom:13px}
+ .ronika-page .ronika-section-head h2{font-size:20px;line-height:1.7}
+ .ronika-page .ronika-panel,.ronika-page .ronika-calculator,.ronika-page .ronika-register{padding:13px;border-radius:12px}
+ .ronika-page .ronika-info-grid,.ronika-page .ronika-two{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ronika-page .ronika-feature{padding:10px;min-width:0}
+ .ronika-page .ronika-gallery{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-gallery img{height:auto;aspect-ratio:16/10;object-fit:cover}
+ .ronika-page .ronika-gallery figure:after{bottom:42px}
+ .ronika-page .ronika-calc-grid,.ronika-page .ronika-register-grid,.ronika-page .ronika-transfer{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-results{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-result{padding:10px}
+ .ronika-page .ronika-contact-channels{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ronika-page .ronika-channel{padding:12px}
+ .ronika-page .ronika-contact{display:grid;grid-template-columns:1fr}
+ .ronika-page .ronika-contact>*{width:100%;min-height:44px}
+ .ronika-page .ronika-price-strip{padding:13px;gap:10px}
+ .ronika-page .ronika-price-badges{gap:6px}
+ .ronika-page .ronika-price-badges b{font-size:9px;padding:6px 9px}
+ .ronika-page .ronika-pane-head{padding-bottom:11px;margin-bottom:12px}
+ .ronika-page .ronika-pane-head h2{font-size:18px;line-height:1.7}
+ .ronika-page .ronika-tab{font-size:11px;padding:9px 10px}
+ .ronika-page .ronika-map iframe{height:230px}
+ .ronika-page .ronika-schedule{min-width:540px}
+ .ronika-page .ronika-content [style*="overflow-x:auto"]{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:390px){
+ .ronika-page .ronika-features{grid-template-columns:minmax(0,1fr)}
+ .ronika-page .ronika-promo article{display:block}
+ .ronika-page .ronika-promo b{margin-bottom:2px}
+ .ronika-page .ronika-price-strip strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ronika-page .ronika-pane{animation:none}
+ .ronika-page .ronika-tab{transition:none}
+}
+
 </style>
 </head>
 <body><div class="topbar"></div>
