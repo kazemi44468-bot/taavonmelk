@@ -184,8 +184,29 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 .admin-embedded .admin-header,.admin-embedded .admin-welcome,.admin-embedded .admin-stats{display:none!important}.admin-embedded .admin-wrap{max-width:none;padding-top:12px}.admin-embedded .admin-body{background:#f7faf8}
 
 #module-workflow .admin-wrap{max-width:none;padding:8px 0 24px}#module-workflow .admin-header{display:none!important}#module-workflow .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:8px 13px;font-size:11px;font-weight:700;text-decoration:none!important;cursor:pointer}#module-workflow .btn-gold{background:#c49a50;color:#182c27}#module-workflow .btn-outline{background:#fff;border-color:#cfdcd3;color:#345648}#module-workflow .btn-light{background:#fff;border-color:#dce4df;color:#345648}#module-workflow .login-card{margin:12px auto}#module-workflow .admin-panel{margin-bottom:12px}#module-workflow .template-preview{display:none!important}#module-workflow a,#module-workflow a:hover{text-decoration:none!important}@media(max-width:700px){.module-host{padding:7px}.module-intro{padding:15px}.module-status-card{align-items:flex-start}.admin-module-view .cc-form-grid,.admin-module-view .cc-quick-grid{grid-template-columns:1fr}}
+/* Contextual navigation for the unified contracts workspace */
+.nav-group{display:grid;gap:3px}.nav-parent{justify-content:flex-start}.nav-parent>span:nth-of-type(1){flex:1}.nav-chevron{font-size:15px;color:#8a9b93;transition:transform .2s}.nav-group.is-collapsed .nav-chevron{transform:rotate(90deg)}
+.nav-sublist{display:grid;gap:3px;margin:0 5px 7px 0;padding:4px 8px 4px 0;border-right:2px solid #dcebe4}
+.nav-subbtn{width:100%;text-align:right;border:0;border-radius:7px;background:transparent;color:#73847c;padding:8px 10px;font:inherit;font-size:9px;cursor:pointer}
+.nav-subbtn:hover,.nav-subbtn.active{background:#f0f7f3;color:#17675b;font-weight:700}
+.workspace-subnav{display:none;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 13px;border-bottom:1px solid var(--line);background:#fbfdfc}
+.workspace-subnav.visible{display:flex}
+.workspace-subnav button{border:1px solid #e0eae5;border-radius:8px;background:#fff;color:#5d756a;padding:8px 12px;font:inherit;font-size:10px;cursor:pointer}
+.workspace-subnav button.active{background:#e8f4ef;border-color:#cfe4d9;color:#17675b;font-weight:700}
+@media(max-width:700px){
+ .sidebar{min-height:0}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;align-items:start;padding:0 9px 10px}
+ .nav-btn{width:100%;min-width:0;white-space:normal;justify-content:flex-start;min-height:40px;padding:8px;font-size:9px;line-height:1.7}
+ .nav-group{min-width:0}.nav-parent{grid-column:1/-1}
+ .nav-sublist{margin:0 3px 6px 0;padding-right:6px}
+ .nav-subbtn{font-size:9px;min-height:36px;padding:7px}
+ .side-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side-bottom a{grid-column:1/-1}
+ .workspace-head{align-items:center}.workspace-subnav{position:sticky;top:55px;z-index:8;padding:8px;display:none}
+ .workspace-subnav.visible{display:flex}.workspace-subnav button{flex:1 1 145px;min-height:40px}
+}
+@media(max-width:390px){.nav-list{grid-template-columns:minmax(0,1fr)}.nav-parent{grid-column:1}.workspace-subnav button{flex-basis:100%}}
 </style>
-<link rel="stylesheet" href="../../assets/css/admin-operations.css?v=20261208-1">
+<link rel="stylesheet" href="../../assets/css/admin-operations.css?v=20261208-2">
 </head>
 <body>
 <div class="admin-shell">
@@ -194,8 +215,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="side-caption">داشبورد و راهبری</div>
 <nav class="nav-list" aria-label="منوی مدیریت">
 <button class="nav-btn active" data-view="home"><i class="nav-mark"></i>نمای کلی مدیریت</button>
-<button class="nav-btn" data-module="contracts" data-title="مدیریت قراردادها و بانک الگوها"><i class="nav-mark"></i>مدیریت قراردادها و بانک الگوها</button>
-<button class="nav-btn" data-module="workflow" data-title="پرونده‌ها و گردش قرارداد"><i class="nav-mark"></i>پرونده‌ها و گردش قرارداد</button>
+<div class="nav-group" data-nav-group="contracts"><button class="nav-btn nav-parent" data-module="contracts" data-title="مدیریت قراردادها و بانک الگوها" aria-expanded="true"><i class="nav-mark"></i><span>مدیریت قراردادها و بانک الگوها</span><span class="nav-chevron">⌄</span></button><div class="nav-sublist"><button class="nav-subbtn active" data-module="contracts" data-title="مرکز مدیریت قراردادها">مرکز مدیریت قراردادها</button><button class="nav-subbtn" data-module="workflow" data-title="پرونده‌ها و گردش قرارداد">پرونده‌ها و گردش قرارداد</button></div></div>
 <button class="nav-btn" data-module="ronika" data-title="مدیریت پروژه رونیکا"><i class="nav-mark"></i>مدیریت پروژه رونیکا</button>
 <button class="nav-btn" data-module="market" data-title="مدیریت بازار و درخواست‌ها"><i class="nav-mark"></i>مدیریت بازار و درخواست‌ها</button>
 <button class="nav-btn" data-module="projects" data-title="مدیریت پروژه‌ها و تعاونی‌ها"><i class="nav-mark"></i>مدیریت پروژه‌ها و تعاونی‌ها</button>
@@ -269,7 +289,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="panel"><div class="panel-head"><h2>بررسی API</h2><small id="apiStatus">در انتظار بررسی</small></div><div class="panel-body"><p class="note">این بررسی فقط پاسخ سلامت API را کنترل می‌کند؛ اتصال کامل پایگاه داده و انتقال همه داده‌ها هنوز پیاده‌سازی نشده است.</p><button class="action" id="checkApi">بررسی وضعیت API</button><div id="apiMessage" class="note"></div></div></div>
 </div>
 </section>
-<div class="workspace" id="workspace"><div class="workspace-head"><strong id="workspaceTitle">بخش مدیریتی</strong><button id="closeWorkspace">بازگشت به داشبورد</button></div><div class="module-host" id="moduleHost">
+<div class="workspace" id="workspace"><div class="workspace-head"><strong id="workspaceTitle">بخش مدیریتی</strong><button id="closeWorkspace">بازگشت به داشبورد</button></div><nav class="workspace-subnav" id="workspaceSubnav" aria-label="بخش‌های مدیریت قرارداد"><button type="button" class="active" data-workspace-module="contracts">مرکز مدیریت قراردادها</button><button type="button" data-workspace-module="workflow">پرونده‌ها و گردش قرارداد</button></nav><div class="module-host" id="moduleHost">
 <section class="admin-module-view" id="module-contracts">
 <div class="cc-top"></div>
 <header class="cc-header"><div class="cc-head-inner">
@@ -573,9 +593,11 @@ let leads=[];try{leads=JSON.parse(localStorage.getItem('taavonmelk_ronika_leads_
 let templates=[];try{templates=JSON.parse(localStorage.getItem('qarardad_contract_templates_v1')||'[]')}catch{}$('statTemplates').textContent=fa(templates.length);
 }
 function hideModules(){document.querySelectorAll('.admin-module-view').forEach(m=>m.classList.remove('active'))}
-function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('systemView').style.display=view==='system'?'block':'none';$('workspace').classList.remove('active');hideModules();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('topSubtitle').textContent=view==='system'?'زیرساخت، پشتیبان و وضعیت API':'گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها'}
-function openModule(key,title){$('homeView').classList.add('hidden');$('systemView').style.display='none';$('workspace').classList.add('active');hideModules();const view=$('module-'+key);if(view)view.classList.add('active');$('workspaceTitle').textContent=title;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.module===key));$('topSubtitle').textContent=title;log('ورود به '+title)}
+function showView(view){$('homeView').classList.toggle('hidden',view!=='home');$('systemView').style.display=view==='system'?'block':'none';$('workspace').classList.remove('active');$('workspaceSubnav').classList.remove('visible');hideModules();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.nav-subbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.nav-group').forEach(g=>g.classList.remove('is-collapsed'));$('topSubtitle').textContent=view==='system'?'زیرساخت، پشتیبان و وضعیت API':'گروه تعاون ملک ایرانیان · مرکز کنترل سامانه‌ها'}
+function openModule(key,title){$('homeView').classList.add('hidden');$('systemView').style.display='none';$('workspace').classList.add('active');hideModules();const view=$('module-'+key);if(view)view.classList.add('active');$('workspaceTitle').textContent=title;const isContracts=key==='contracts'||key==='workflow';$('workspaceSubnav').classList.toggle('visible',isContracts);document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.module===key&&!b.classList.contains('nav-parent')));document.querySelectorAll('.nav-subbtn').forEach(b=>b.classList.toggle('active',b.dataset.module===key));document.querySelectorAll('.nav-group').forEach(g=>g.classList.toggle('is-collapsed',!isContracts));document.querySelectorAll('[data-workspace-module]').forEach(b=>b.classList.toggle('active',b.dataset.workspaceModule===key));const parent=document.querySelector('.nav-parent');if(parent)parent.classList.toggle('active',isContracts);$('topSubtitle').textContent=title;log('ورود به '+title)}
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.module)openModule(b.dataset.module,b.dataset.title);else showView(b.dataset.view||'home')}));
+document.querySelectorAll('.nav-subbtn,[data-workspace-module]').forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.module||b.dataset.workspaceModule,b.dataset.title|| (b.dataset.workspaceModule==='workflow'?'پرونده‌ها و گردش قرارداد':'مرکز مدیریت قراردادها'))));
+document.querySelector('.nav-parent')?.addEventListener('dblclick',()=>{const group=document.querySelector('.nav-group');group.classList.toggle('is-collapsed');document.querySelector('.nav-parent').setAttribute('aria-expanded',String(!group.classList.contains('is-collapsed')))});
 document.querySelectorAll('[data-module]').forEach(b=>{if(!b.classList.contains('nav-btn'))b.addEventListener('click',()=>openModule(b.dataset.module,b.dataset.title))});
 $('closeWorkspace').onclick=()=>showView('home');
 $('refreshBtn').onclick=()=>{loadStats();log('به‌روزرسانی نمای مدیریتی')};
