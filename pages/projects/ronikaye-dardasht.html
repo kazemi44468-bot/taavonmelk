@@ -297,8 +297,8 @@
  <div class="ronika-register"><form id="ronikaLead"><div class="ronika-register-grid">
   <label class="ronika-field">نام و نام خانوادگی<input name="name" required autocomplete="name" placeholder="نام کامل"></label>
   <label class="ronika-field">شماره تماس<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="شماره همراه"></label>
-  <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required placeholder="مثلاً ۳"></label>
-  <label class="ronika-field">متراژ درخواستی (مترمربع)<input name="meters" id="leadMeters" type="number" min="1" step="1" required placeholder="برابر تعداد توکن"></label>
+  <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required inputmode="numeric" placeholder="مثلاً ۳"></label>
+  <label class="ronika-field">متراژ درخواستی (مترمربع)<input name="meters" id="leadMeters" type="number" min="1" step="1" readonly aria-readonly="true" tabindex="-1" placeholder="خودکار بر اساس تعداد توکن"></label>
   <label class="ronika-field">نوع درخواست<select name="request"><option>پیش‌ثبت‌نام خرید</option><option>درخواست تماس و مشاوره</option><option>دریافت معرفی پروژه و شرایط</option></select></label>
   <label class="ronika-field">روش ارتباط ترجیحی<select name="channel"><option>تماس تلفنی</option><option>پیام‌رسان بله</option><option>پیام‌رسان ایتا</option></select></label>
   <label class="ronika-field wide">توضیحات تکمیلی<textarea name="details" rows="3" placeholder="زمان مناسب تماس یا توضیحات دیگر"></textarea></label>
@@ -360,7 +360,7 @@ function calc(){
  $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(count*basePrice*s.pct/100)+' تومان</td></tr>').join('');
 }
-$('tokenCount').addEventListener('input',calc);calc();
+$('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);calc();
 document.querySelectorAll('.ronika-tab').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.tab)));
 window.addEventListener('storage',e=>{if(e.key==='taavonmelk_ronika_settings_v1')location.reload();});
 function activate(key){
@@ -370,15 +370,15 @@ function activate(key){
 }
 document.querySelectorAll('[data-open-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();activate(a.dataset.openTab);}));
 const tokenInput=$('leadTokens'), meterInput=$('leadMeters');
-tokenInput.addEventListener('input',()=>{meterInput.value=tokenInput.value;});
-meterInput.addEventListener('input',()=>{tokenInput.value=meterInput.value;});
+function syncLeadMeters(){const count=Math.max(0,Math.floor(Number(tokenInput.value)||0));meterInput.value=count?String(count):'';}
+tokenInput.addEventListener('input',syncLeadMeters);tokenInput.addEventListener('change',syncLeadMeters);syncLeadMeters();
 const leadForm=$('ronikaLead');
 leadForm.addEventListener('submit',e=>{
  e.preventDefault();
  const d=new FormData(leadForm), lead={
   id:'R'+Date.now(),createdAt:new Date().toISOString(),
   name:String(d.get('name')||''),phone:String(d.get('phone')||''),
-  tokens:Number(d.get('tokens')||0),meters:Number(d.get('meters')||0),
+  tokens:Number(d.get('tokens')||0),meters:Number(d.get('tokens')||0),
   request:String(d.get('request')||''),channel:String(d.get('channel')||''),
   details:String(d.get('details')||'')
  };
@@ -397,3 +397,17 @@ if(['intro','catalog','calculator','register','transfer','contact'].includes(has
 })();
 </script>
 </body></html>
+<style id="ronika-mobile-navigation-fix">
+@media(max-width:850px){
+ .ronika-page .ronika-workspace{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ronika-page .ronika-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;white-space:normal;padding:10px;border-radius:12px}
+ .ronika-page .ronika-sidebar-title{display:block;grid-column:1/-1;padding:5px 5px 9px;margin:0 0 2px}
+ .ronika-page .ronika-tab{min-width:0;width:100%;min-height:44px;white-space:normal;justify-content:flex-start;line-height:1.7;padding:8px 9px;font-size:11px;scroll-snap-align:none}
+ .ronika-page .ronika-tab:before{right:0;top:50%;bottom:auto;width:3px;height:0;transform:translateY(-50%)}
+ .ronika-page .ronika-tab.active:before{height:24px;width:3px}
+ .ronika-page .ronika-tab:hover{transform:none}
+ .ronika-page .ronika-tab-index{flex-basis:27px;height:27px}
+}
+@media(max-width:390px){.ronika-page .ronika-sidebar{grid-template-columns:minmax(0,1fr)}.ronika-page .ronika-sidebar-title{grid-column:1}.ronika-page .ronika-tab{min-height:42px}}
+.ronika-page .ronika-field input[readonly]{background:#f1f7f4;color:#17675d;font-weight:700;cursor:default}
+</style>
