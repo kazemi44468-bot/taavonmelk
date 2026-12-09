@@ -378,15 +378,16 @@ tokenInput.addEventListener('input',syncLeadMeters);tokenInput.addEventListener(
 const leadForm=$('ronikaLead');
 const digits=value=>String(value||'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,'');
 function validIranNationalId(value){
- const n=digits(value);if(!/^\\d{10}$/.test(n)||/^([0-9])\\1{9}$/.test(n))return false;
+ const n=digits(value);if(!/^\d{10}$/.test(n)||/^([0-9])\1{9}$/.test(n))return false;
  const sum=n.slice(0,9).split('').reduce((a,d,i)=>a+Number(d)*(10-i),0),r=sum%11,check=Number(n[9]);
  return r<2?check===r:check===11-r;
 }
 function validJalaliDate(value){
  const m=String(value||'').trim().replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
- const hit=m.match(/^(13\\d{2}|14\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})$/);if(!hit)return false;
+ const hit=m.match(/^(13\d{2}|14\d{2})\/(\d{1,2})\/(\d{1,2})$/);if(!hit)return false;
  const year=Number(hit[1]),month=Number(hit[2]),day=Number(hit[3]);
- const leap=[1,5,9,13,17,22,26,30].includes(year%33),maxDay=month<=6?31:month<=11?30:(leap?30:29);\n return month>=1&&month<=12&&day>=1&&day<=maxDay&&year<=1405;
+ const leap=[1,5,9,13,17,22,26,30].includes(year%33),maxDay=month<=6?31:month<=11?30:(leap?30:29);
+ return month>=1&&month<=12&&day>=1&&day<=maxDay&&year<=1405;
 }
 leadForm.addEventListener('submit',e=>{
  e.preventDefault();
