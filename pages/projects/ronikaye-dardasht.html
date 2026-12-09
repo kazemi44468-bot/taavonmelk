@@ -377,7 +377,7 @@ function syncLeadMeters(){const count=Math.max(0,Math.floor(Number(tokenInput.va
 tokenInput.addEventListener('input',syncLeadMeters);tokenInput.addEventListener('change',syncLeadMeters);syncLeadMeters();
 const leadForm=$('ronikaLead');
 const birthInput=leadForm.elements.namedItem('birthDate');
-function formatJalaliInput(value){const n=digits(value).slice(0,8);return n.length>6?n.slice(0,4)+'/'+n.slice(4,6)+'/'+n.slice(6):n.length>4?n.slice(0,4)+'/'+n.slice(4):n;}
+function formatJalaliInput(value){const n=digits(value).slice(0,8),formatted=n.length>6?n.slice(0,4)+'/'+n.slice(4,6)+'/'+n.slice(6):n.length>4?n.slice(0,4)+'/'+n.slice(4):n;return formatted.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);}
 birthInput.addEventListener('input',()=>{const next=formatJalaliInput(birthInput.value);birthInput.value=next;});
 const digits=value=>String(value||'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,'');
 function validIranNationalId(value){
