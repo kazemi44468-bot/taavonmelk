@@ -386,11 +386,11 @@ function validJalaliDate(value){
  const m=String(value||'').trim().replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
  const hit=m.match(/^(13\\d{2}|14\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})$/);if(!hit)return false;
  const year=Number(hit[1]),month=Number(hit[2]),day=Number(hit[3]);
- return month>=1&&month<=12&&day>=1&&day<=(month<=6?31:month<=11?30:30)&&!(year===1405&&month===12&&day>29);
+ const leap=[1,5,9,13,17,22,26,30].includes(year%33),maxDay=month<=6?31:month<=11?30:(leap?30:29);\n return month>=1&&month<=12&&day>=1&&day<=maxDay&&year<=1405;
 }
 leadForm.addEventListener('submit',e=>{
  e.preventDefault();
- const d=new FormData(leadForm),nationalId=digits(d.get('nationalId')),phone=digits(d.get('phone'));
+ const d=new FormData(leadForm),nationalId=digits(d.get('nationalId'));let phone=digits(d.get('phone'));if(phone.startsWith('98')&&phone.length===12)phone='0'+phone.slice(2);else if(phone.length===10&&phone.startsWith('9'))phone='0'+phone;
  const nationalInput=leadForm.elements.namedItem('nationalId'),birthInput=leadForm.elements.namedItem('birthDate'),phoneInput=leadForm.elements.namedItem('phone');
  nationalInput.setCustomValidity(validIranNationalId(nationalId)?'':'کد ملی واردشده معتبر نیست.');
  birthInput.setCustomValidity(validJalaliDate(d.get('birthDate'))?'':'تاریخ تولد را به‌صورت شمسی و با قالب سال/ماه/روز وارد کنید.');
