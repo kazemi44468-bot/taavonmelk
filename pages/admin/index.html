@@ -433,7 +433,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>مجموع درصد پیش‌پرداخت و اقساط باید ۱۰۰٪ باشد. مبلغ نهایی هر توکن = قیمت پایه + کل کارمزد؛ پیش‌پرداخت = درصد پیش‌پرداخت از قیمت پایه + کل کارمزد؛ اقساط = درصد هر قسط از قیمت پایه.</p><div id="settingsMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="leads">
-<div class="admin-card"><h2>فهرست درخواست‌ها</h2><p>برای مشاهده اطلاعات هویتی و کامل درخواست و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید. کد ملی، تاریخ تولد و نشانی فقط در جزئیات پرونده نمایش داده می‌شوند.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>کد ملی</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
+<div class="admin-card"><h2>فهرست درخواست‌ها</h2><p>برای مشاهده اطلاعات هویتی و کامل درخواست و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید. کد ملی، تاریخ تولد و نشانی فقط در جزئیات پرونده نمایش داده می‌شوند.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
@@ -819,7 +819,7 @@ function render(){
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';$('statFee').textContent=fmt(settings.fee/1000000)+' میلیون تومان';
  $('statFirst').textContent=fmt(settings.basePrice*settings.down/100+settings.fee)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
- $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.nationalId||'—')+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td><span class="admin-status">'+esc(x.decision||'بررسی‌نشده')+'</span></td><td>'+esc(x.contractStatus||'تنظیم‌نشده')+'</td><td><button type="button" class="admin-btn secondary lead-open" data-lead-id="'+esc(x.id)+'" style="margin:0;padding:7px 10px">پیش‌نمایش و اقدامات</button></td></tr>').join(''):'<tr><td colspan="9" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
+ $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td><span class="admin-status">'+esc(x.decision||'بررسی‌نشده')+'</span></td><td>'+esc(x.contractStatus||'تنظیم‌نشده')+'</td><td><button type="button" class="admin-btn secondary lead-open" data-lead-id="'+esc(x.id)+'" style="margin:0;padding:7px 10px">پیش‌نمایش و اقدامات</button></td></tr>').join(''):'<tr><td colspan="8" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
 }
 
 let activeLeadId=null,activeContractHtml='';
@@ -832,7 +832,7 @@ function openLead(id){
  $('leadContractStatus').value=lead.contractStatus||'تنظیم‌نشده';
  $('leadAdminNote').value=lead.adminNote||'';
  const fields=[['نام و نام خانوادگی',lead.name],['کد ملی',lead.nationalId||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ تولد',lead.birthDate||'در درخواست‌های قدیمی ثبت نشده'],['شماره تماس',lead.phone],['نشانی',lead.address||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
- $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map((x,i)=>'<div class="admin-detail '+(i===7?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
+ $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map(x=>'<div class="admin-detail '+(['نشانی','توضیحات متقاضی'].includes(x[0])?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
  $('leadActionMsg').textContent='';
  $('leadModal').classList.remove('admin-hidden');
 }
