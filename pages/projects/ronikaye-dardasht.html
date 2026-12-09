@@ -295,8 +295,11 @@
 <section class="ronika-pane" id="pane-register">
  <div class="ronika-pane-head"><h2>پیش‌ثبت‌نام و درخواست خرید</h2><p>تعداد توکن و متراژ مورد تقاضا را مشخص کنید تا درخواست شما برای پیگیری فروش ارسال شود.</p></div>
  <div class="ronika-register"><form id="ronikaLead"><div class="ronika-register-grid">
-  <label class="ronika-field">نام و نام خانوادگی<input name="name" required autocomplete="name" placeholder="نام کامل"></label>
-  <label class="ronika-field">شماره تماس<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="شماره همراه"></label>
+  <label class="ronika-field">نام و نام خانوادگی<input name="name" required autocomplete="name" maxlength="120" placeholder="نام و نام خانوادگی کامل"></label>
+  <label class="ronika-field">کد ملی<input name="nationalId" required inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9۰-۹]{10}" placeholder="۱۰ رقم کد ملی"></label>
+  <label class="ronika-field">تاریخ تولد<input name="birthDate" required inputmode="numeric" autocomplete="bday" placeholder="مثلاً ۱۳۷۰/۰۵/۲۱" pattern="[0-9۰-۹]{4}/[0-9۰-۹]{1,2}/[0-9۰-۹]{1,2}"></label>
+  <label class="ronika-field">شماره تماس<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="11" pattern="[0-9۰-۹+]{10,14}" placeholder="شماره همراه"></label>
+  <label class="ronika-field wide">نشانی محل سکونت<textarea name="address" required rows="2" maxlength="500" autocomplete="street-address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea></label>
   <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required inputmode="numeric" placeholder="مثلاً ۳"></label>
   <label class="ronika-field">متراژ درخواستی (مترمربع)<input name="meters" id="leadMeters" type="number" min="1" step="1" readonly aria-readonly="true" tabindex="-1" placeholder="خودکار بر اساس تعداد توکن"></label>
   <label class="ronika-field">نوع درخواست<select name="request"><option>پیش‌ثبت‌نام خرید</option><option>درخواست تماس و مشاوره</option><option>دریافت معرفی پروژه و شرایط</option></select></label>
@@ -373,24 +376,47 @@ const tokenInput=$('leadTokens'), meterInput=$('leadMeters');
 function syncLeadMeters(){const count=Math.max(0,Math.floor(Number(tokenInput.value)||0));meterInput.value=count?String(count):'';}
 tokenInput.addEventListener('input',syncLeadMeters);tokenInput.addEventListener('change',syncLeadMeters);syncLeadMeters();
 const leadForm=$('ronikaLead');
+const digits=value=>String(value||'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,'');
+function validIranNationalId(value){
+ const n=digits(value);if(!/^\\d{10}$/.test(n)||/^([0-9])\\1{9}$/.test(n))return false;
+ const sum=n.slice(0,9).split('').reduce((a,d,i)=>a+Number(d)*(10-i),0),r=sum%11,check=Number(n[9]);
+ return r<2?check===r:check===11-r;
+}
+function validJalaliDate(value){
+ const m=String(value||'').trim().replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+ const hit=m.match(/^(13\\d{2}|14\\d{2})\\/(\\d{1,2})\\/(\\d{1,2})$/);if(!hit)return false;
+ const year=Number(hit[1]),month=Number(hit[2]),day=Number(hit[3]);
+ return month>=1&&month<=12&&day>=1&&day<=(month<=6?31:month<=11?30:30)&&!(year===1405&&month===12&&day>29);
+}
 leadForm.addEventListener('submit',e=>{
  e.preventDefault();
- const d=new FormData(leadForm), lead={
+ const d=new FormData(leadForm),nationalId=digits(d.get('nationalId')),phone=digits(d.get('phone'));
+ const nationalInput=leadForm.elements.namedItem('nationalId'),birthInput=leadForm.elements.namedItem('birthDate'),phoneInput=leadForm.elements.namedItem('phone');
+ nationalInput.setCustomValidity(validIranNationalId(nationalId)?'':'کد ملی واردشده معتبر نیست.');
+ birthInput.setCustomValidity(validJalaliDate(d.get('birthDate'))?'':'تاریخ تولد را به‌صورت شمسی و با قالب سال/ماه/روز وارد کنید.');
+ phoneInput.setCustomValidity(/^09\\d{9}$/.test(phone)?'':'شماره همراه باید ۱۱ رقم و با ۰۹ شروع شود.');
+ if(!leadForm.reportValidity())return;
+ const lead={
   id:'R'+Date.now(),createdAt:new Date().toISOString(),
-  name:String(d.get('name')||''),phone:String(d.get('phone')||''),
+  name:String(d.get('name')||'').trim(),nationalId,birthDate:String(d.get('birthDate')||'').trim(),
+  address:String(d.get('address')||'').trim(),phone,
   tokens:Number(d.get('tokens')||0),meters:Number(d.get('tokens')||0),
   request:String(d.get('request')||''),channel:String(d.get('channel')||''),
-  details:String(d.get('details')||'')
+  details:String(d.get('details')||''),decision:'بررسی‌نشده',contractStatus:'تنظیم‌نشده',history:[]
  };
+ if(!lead.tokens||lead.tokens<1){leadForm.elements.namedItem('tokens').setCustomValidity('تعداد توکن باید حداقل یک باشد.');leadForm.reportValidity();return;}
  try{
   const key='taavonmelk_ronika_leads_v1';
   const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(lead);localStorage.setItem(key,JSON.stringify(all));
- }catch(err){}
+ }catch(err){
+  const notice=document.createElement('p');notice.className='ronika-note';notice.textContent='ذخیره درخواست در این مرورگر ممکن نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید و دوباره تلاش کنید.';leadForm.appendChild(notice);return;
+ }
  let url='';
  if(lead.channel==='پیام‌رسان بله')url='https://ble.ir/09394384241';
  if(lead.channel==='پیام‌رسان ایتا')url='https://eitaa.com/09394384241';
  if(url)window.open(url,'_blank','noopener');
- const notice=document.createElement('p');notice.className='ronika-note';notice.textContent='درخواست شما در این مرورگر ثبت شد. برای پیگیری، با واحد فروش تماس بگیرید یا از پیام‌رسان انتخابی استفاده کنید.';leadForm.appendChild(notice);
+ leadForm.reset();syncLeadMeters();
+ const notice=document.createElement('p');notice.className='ronika-note';notice.setAttribute('role','status');notice.textContent='درخواست پیش‌ثبت‌نام شما در حافظه همین مرورگر ثبت شد. اطلاعات ثبت‌شده از پنل مدیریت رونیکا در همین مرورگر قابل مشاهده است؛ برای ثبت مرکزی و دسترسی از دستگاه‌های دیگر، اتصال سرور لازم است.';leadForm.appendChild(notice);
 });
 const hash=(location.hash||'').replace('#','');
 if(['intro','catalog','calculator','register','transfer','contact'].includes(hash))activate(hash);
