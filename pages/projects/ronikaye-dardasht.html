@@ -357,7 +357,7 @@ function calc(){
  const total=count*price, initial=count*(basePrice*down/100+fee);
  $('outTokens').textContent=fmt(count);
  $('tokenPrice').value=fmt(price)+' تومان';
- $('priceSummary').textContent='';
+ // priceSummary از رابط کاربری حذف شده است؛ نیازی به به‌روزرسانی آن نیست.
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
  $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
