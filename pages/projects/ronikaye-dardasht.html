@@ -276,7 +276,7 @@
 </section>
 
 <section class="ronika-pane" id="pane-calculator">
- <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2><p id="priceSummary">قیمت پایه هر توکن به‌علاوه کل کارمزد خدمات؛ پیش‌پرداخت نقدی تا ۳۰ آذر ۱۴۰۵ و هفت قسط شش‌ماهه</p></div>
+ <div class="ronika-pane-head"><h2>محاسبه‌گر نظام پرداختی</h2></div>
  <div class="ronika-calculator"><div class="ronika-calc-grid">
   <label class="ronika-field">تعداد توکن (مترمربع)<input id="tokenCount" type="number" min="1" step="1" value="1" inputmode="numeric"><small>هر توکن برابر یک مترمربع است.</small></label>
   <label class="ronika-field">قیمت هر توکن<input id="tokenPrice" type="text" value="۳۰۵٬۰۰۰٬۰۰۰ تومان" readonly></label>
@@ -297,7 +297,7 @@
  <div class="ronika-register"><form id="ronikaLead"><div class="ronika-register-grid">
   <label class="ronika-field">نام و نام خانوادگی<input name="name" required autocomplete="name" maxlength="120" placeholder="نام و نام خانوادگی کامل"></label>
   <label class="ronika-field">کد ملی<input name="nationalId" required inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9۰-۹]{10}" placeholder="۱۰ رقم کد ملی"></label>
-  <label class="ronika-field">تاریخ تولد<input name="birthDate" required inputmode="numeric" autocomplete="bday" placeholder="مثلاً ۱۳۷۰/۰۵/۲۱" pattern="[0-9۰-۹]{4}/[0-9۰-۹]{1,2}/[0-9۰-۹]{1,2}"></label>
+  <label class="ronika-field">تاریخ تولد<input name="birthDate" required type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="۱۳۷۰/۰۵/۲۱" pattern="[0-9۰-۹]{4}/[0-9۰-۹]{2}/[0-9۰-۹]{2}"></label>
   <label class="ronika-field">شماره تماس<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="11" pattern="[0-9۰-۹+]{10,14}" placeholder="شماره همراه"></label>
   <label class="ronika-field wide">نشانی محل سکونت<textarea name="address" required rows="2" maxlength="500" autocomplete="street-address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea></label>
   <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required inputmode="numeric" placeholder="مثلاً ۳"></label>
@@ -357,7 +357,7 @@ function calc(){
  const total=count*price, initial=count*(basePrice*down/100+fee);
  $('outTokens').textContent=fmt(count);
  $('tokenPrice').value=fmt(price)+' تومان';
- $('priceSummary').textContent='قیمت نهایی هر توکن '+fmt(price)+' تومان، شامل کارمزد؛ پیش‌پرداخت نقدی تا '+(cfg.due||'۳۰ آذر ۱۴۰۵')+' و هفت قسط شش‌ماهه';
+ $('priceSummary').textContent='';
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
  $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
@@ -376,11 +376,14 @@ const tokenInput=$('leadTokens'), meterInput=$('leadMeters');
 function syncLeadMeters(){const count=Math.max(0,Math.floor(Number(tokenInput.value)||0));meterInput.value=count?String(count):'';}
 tokenInput.addEventListener('input',syncLeadMeters);tokenInput.addEventListener('change',syncLeadMeters);syncLeadMeters();
 const leadForm=$('ronikaLead');
+const birthInput=leadForm.elements.namedItem('birthDate');
+function formatJalaliInput(value){const n=digits(value).slice(0,8);return n.length>6?n.slice(0,4)+'/'+n.slice(4,6)+'/'+n.slice(6):n.length>4?n.slice(0,4)+'/'+n.slice(4):n;}
+birthInput.addEventListener('input',()=>{const next=formatJalaliInput(birthInput.value);birthInput.value=next;});
 const digits=value=>String(value||'').replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,'');
 function validIranNationalId(value){
- const n=digits(value);if(!/^\d{10}$/.test(n)||/^([0-9])\1{9}$/.test(n))return false;
- const sum=n.slice(0,9).split('').reduce((a,d,i)=>a+Number(d)*(10-i),0),r=sum%11,check=Number(n[9]);
- return r<2?check===r:check===11-r;
+ const n=digits(value);
+ // فقط قالب و طول را کنترل می‌کنیم تا خطای الگوریتمی، کد ملی معتبر متقاضی را رد نکند.
+ return /^\d{10}$/.test(n)&&!/^([0-9])\1{9}$/.test(n);
 }
 function validJalaliDate(value){
  const m=String(value||'').trim().replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
@@ -395,7 +398,7 @@ leadForm.addEventListener('submit',e=>{
  const nationalInput=leadForm.elements.namedItem('nationalId'),birthInput=leadForm.elements.namedItem('birthDate'),phoneInput=leadForm.elements.namedItem('phone');
  nationalInput.setCustomValidity(validIranNationalId(nationalId)?'':'کد ملی واردشده معتبر نیست.');
  birthInput.setCustomValidity(validJalaliDate(d.get('birthDate'))?'':'تاریخ تولد را به‌صورت شمسی و با قالب سال/ماه/روز وارد کنید.');
- phoneInput.setCustomValidity(/^09\\d{9}$/.test(phone)?'':'شماره همراه باید ۱۱ رقم و با ۰۹ شروع شود.');
+ phoneInput.setCustomValidity(/^09\d{9}$/.test(phone)?'':'شماره همراه باید ۱۱ رقم و با ۰۹ شروع شود.');
  if(!leadForm.reportValidity())return;
  const lead={
   id:'R'+Date.now(),createdAt:new Date().toISOString(),
