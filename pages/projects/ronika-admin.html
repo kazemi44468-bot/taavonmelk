@@ -291,8 +291,6 @@ $('prepareLeadSms').onclick=()=>{
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('saveSettings').onclick=()=>{
  const next={basePrice:Number($('setPrice').value),price:Number($('setPrice').value),fee:0,down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,updatedAt:new Date().toISOString()};
- next.price=next.basePrice+next.fee;
- const sum=next.down+next.schedule.reduce((a,s)=>a+s.pct,0);
  if(!next.price||next.price<0||next.down<0||next.down>100){$('settingsMsg').textContent='مبلغ توکن و درصد پیش‌پرداخت را بررسی کنید.';return;}
  settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات ذخیره شد؛ قیمت جدید در صفحه عمومی و محاسبه‌گر اعمال می‌شود.';render();
 };
