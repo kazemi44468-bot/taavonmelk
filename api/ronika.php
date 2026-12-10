@@ -84,6 +84,15 @@ try {
     if ($action === 'connection_status') {
         $info = $db->query('SELECT DATABASE() AS database_name, VERSION() AS server_version')->fetch_assoc();
         $countRow = $db->query('SELECT COUNT(*) AS total FROM ronika_leads')->fetch_assoc();
+        $testedAt = date('c');
+        $config['last_test_at'] = $testedAt;
+        $tempConfig = $configPath . '.tmp-' . bin2hex(random_bytes(6));
+        $configSource = "<?php\\n" . "declare(strict_types=1);\\nreturn " . var_export($config, true) . ";\\n";
+        if (@file_put_contents($tempConfig, $configSource, LOCK_EX) !== false) {
+            @chmod($tempConfig, 0600);
+            if (!@rename($tempConfig, $configPath)) @unlink($tempConfig);
+            else @chmod($configPath, 0600);
+        }
         $db->close();
         api_reply(200, [
             'ok' => true,
@@ -91,7 +100,7 @@ try {
                 'database' => (string)($info['database_name'] ?? ''),
                 'serverVersion' => (string)($info['server_version'] ?? ''),
                 'charset' => 'utf8mb4',
-                'lastTestAt' => (string)($config['last_test_at'] ?? '')
+                'lastTestAt' => $testedAt
             ],
             'leadsCount' => (int)($countRow['total'] ?? 0),
             'message' => 'اتصال API رونیکا به همان پایگاه داده عملیاتی با موفقیت برقرار است.'
