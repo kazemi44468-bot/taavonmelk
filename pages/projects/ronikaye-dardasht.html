@@ -244,9 +244,10 @@
  <div class="ronika-sidebar-title"><b>راهنمای پروژه رونیکای دردشت</b><small>انتخاب بخش موردنظر</small></div>
  <button class="ronika-tab active" data-tab="intro"><span class="ronika-tab-index">۰۱</span> معرفی</button>
  <button class="ronika-tab" data-tab="calculator"><span class="ronika-tab-index">۰۲</span> محاسبه‌گر نظام پرداختی</button>
- <button class="ronika-tab" data-tab="register"><span class="ronika-tab-index">۰۳</span> پیش‌ثبت‌نام و درخواست</button>
- <button class="ronika-tab" data-tab="transfer"><span class="ronika-tab-index">۰۴</span> نقل و انتقال</button>
- <button class="ronika-tab" data-tab="contact"><span class="ronika-tab-index">۰۵</span> تماس</button>
+ <button class="ronika-tab" data-tab="schedule"><span class="ronika-tab-index">۰۳</span> زمان‌بندی ثبت‌نام</button>
+  <button class="ronika-tab" data-tab="register"><span class="ronika-tab-index">۰۴</span> پیش‌ثبت‌نام و درخواست</button>
+ <button class="ronika-tab" data-tab="transfer"><span class="ronika-tab-index">۰۵</span> نقل و انتقال</button>
+ <button class="ronika-tab" data-tab="contact"><span class="ronika-tab-index">۰۶</span> تماس</button>
 </aside>
 <div class="ronika-content">
 <section class="ronika-pane active" id="pane-intro">
@@ -290,6 +291,16 @@
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
  <div style="overflow-x:auto"><div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
  <p class="ronika-note">مبالغ به تومان محاسبه شده‌اند. تاریخ‌های اعلامی و درصدها مبنای نمایش فعلی هستند و متن نهایی قرارداد و رسیدهای پرداخت ملاک تعهد طرفین خواهد بود.</p>
+ </div>
+</section>
+<section class="ronika-pane" id="pane-schedule">
+ <div class="ronika-pane-head"><h2>زمان‌بندی ثبت‌نام و پیش‌پرداخت</h2><p>تاریخ‌های اعلام‌شده برای اطلاع‌رسانی متقاضیان پروژه رونیکای دردشت</p></div>
+ <div class="ronika-panel">
+  <table class="ronika-schedule"><thead><tr><th>مرحله</th><th>مهلت اعلام‌شده</th><th>توضیحات</th></tr></thead><tbody>
+   <tr><td>پایان مهلت ثبت‌نام</td><td><strong>۲۰ آذر ۱۴۰۵</strong></td><td>آخرین تاریخ اعلام‌شده برای ثبت درخواست پیش‌ثبت‌نام</td></tr>
+   <tr><td>واریز وجه پیش‌پرداخت</td><td><strong>۲۹ آذر ۱۴۰۵</strong></td><td>آخرین تاریخ اعلام‌شده برای واریز پیش‌پرداخت</td></tr>
+  </tbody></table>
+  <p class="ronika-note">این تاریخ‌ها صرفاً جهت اطلاع‌رسانی درج شده‌اند و به‌تنهایی موجب بسته‌شدن فرم، رد درخواست یا غیرفعال‌شدن امکان ثبت و پرداخت نمی‌شوند.</p>
  </div>
 </section>
 <section class="ronika-pane" id="pane-register">
@@ -360,7 +371,7 @@ function calc(){
  // priceSummary از رابط کاربری حذف شده است؛ نیازی به به‌روزرسانی آن نیست.
  $('outTotal').textContent=fmt(total)+' تومان';
  $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۳۰ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
+ $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۲۹ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>'+
  schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+s.date+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(count*basePrice*s.pct/100)+' تومان</td></tr>').join('');
 }
 $('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);calc();
@@ -423,7 +434,7 @@ leadForm.addEventListener('submit',e=>{
  const notice=document.createElement('p');notice.className='ronika-note';notice.setAttribute('role','status');notice.textContent='درخواست پیش‌ثبت‌نام شما در حافظه همین مرورگر ثبت شد. اطلاعات ثبت‌شده از پنل مدیریت رونیکا در همین مرورگر قابل مشاهده است؛ برای ثبت مرکزی و دسترسی از دستگاه‌های دیگر، اتصال سرور لازم است.';leadForm.appendChild(notice);
 });
 const hash=(location.hash||'').replace('#','');
-if(['intro','catalog','calculator','register','transfer','contact'].includes(hash))activate(hash);
+if(['intro','catalog','calculator','schedule','register','transfer','contact'].includes(hash))activate(hash);
 })();
 </script>
 </body></html>
