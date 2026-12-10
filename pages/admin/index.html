@@ -790,7 +790,7 @@ const defaults={basePrice:339000000,price:339000000,fee:0,down:25,due:'۲۹ آذ
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
-let settings={...defaults},leads=[],dbPasswordDraft='';
+let settings={...defaults},leads=[];
 let ronikaDbConnected=false;
 async function ronikaApi(action,extra={}){
  const endpoint=new URL('../../api/ronika.php',location.href);
@@ -883,7 +883,7 @@ function render(){
  if(!ronikaDbConnected){settings={...defaults};leads=[];}
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
  $('setPrice').value=settings.price;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
- $('dbPassword').value='';if(!ronikaDbConnected)dbPasswordDraft='';
+ $('dbPassword').value='';
  const ct=settings.contractTemplate||{};$('contractTitle').value=ct.title||'پیش‌نویس توافق‌نامه خرید توکن متری';$('contractSeller').value=ct.seller||'';$('contractSellerId').value=ct.sellerId||'';$('contractRepresentative').value=ct.representative||'';$('contractAddress').value=ct.address||'';$('contractDispute').value=ct.dispute||'طبق توافق و بررسی حقوقی';$('contractTerms').value=ct.terms||'';
  
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
@@ -975,7 +975,6 @@ $('saveSettings').onclick=async()=>{
  catch(error){$('settingsMsg').textContent='ذخیره تنظیمات در سرور ناموفق بود: '+error.message;}
 };
 $('resetSettings').onclick=async()=>{if(!ronikaDbConnected){$('settingsMsg').textContent='برای تغییر تنظیمات مرکزی ابتدا متصل شوید.';return;}const next={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};try{await ronikaApi('admin_settings_save',{settings:next});settings=next;render();$('settingsMsg').textContent='مقادیر اولیه در پایگاه داده مرکزی ذخیره شد.';}catch(error){$('settingsMsg').textContent='بازنشانی ناموفق بود: '+error.message;}};
-$('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
 $('connectRonikaDb').onclick=connectRonikaCentral;
 $('refreshRonikaLeads').onclick=async()=>{
  const button=$('refreshRonikaLeads'),message=$('dbConfigMsg');
@@ -1004,7 +1003,7 @@ async function saveRonikaDbConfig(){
   const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
   const data=await response.json().catch(()=>null);
   if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای راه‌اندازی (HTTP '+response.status+').'));
-  dbPasswordDraft=payload.password;
+  $('dbPassword').value='';
   $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(data.connection?.database||payload.database)+'؛ نسخه سرور: '+(data.connection?.serverVersion||'نامشخص');
   $('dbLastTest').textContent=data.connection?.lastTestAt?new Date(data.connection.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
   message.textContent=data.message||'اتصال برقرار و تنظیمات روی هاست ذخیره شد.';
@@ -1066,7 +1065,7 @@ $('testDbConnection').onclick=async()=>{
  }
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی API و دیتابیس';}
  };
-$('clearDbConfig').onclick=()=>{if(confirm('رمز دیتابیس از حافظه این صفحه پاک شود؟')){$('dbPassword').value='';dbPasswordDraft='';ronikaDbConnected=false;$('dbConnectionState').textContent='وضعیت اتصال برای این نشست تأیید نشده است.';$('dbConfigMsg').textContent='رمز از حافظه این صفحه پاک شد؛ تنظیمات محرمانه ذخیره‌شده روی هاست دست‌نخورده باقی ماند.';}};
+$('clearDbConfig').onclick=()=>{if(confirm('رمز دیتابیس از فرم این صفحه پاک شود؟')){$('dbPassword').value='';ronikaDbConnected=false;$('dbConnectionState').textContent='وضعیت اتصال برای این نشست تأیید نشده است.';$('dbConfigMsg').textContent='رمز از فرم این صفحه پاک شد؛ تنظیمات محرمانه ذخیره‌شده روی هاست دست‌نخورده باقی ماند.';}};
 $('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:4,settings:settings,leads:leads,contractTemplate:getTemplate(),exportedAt:new Date().toISOString()},null,2),'application/json');
 $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ ثبت','نام و نام خانوادگی','کد ملی','تاریخ تولد','نشانی','شماره تماس','توکن','متر','درخواست','کانال','توضیحات','وضعیت درخواست','وضعیت قرارداد'],...leads.map(x=>[x.id,x.createdAt,x.name,x.nationalId,x.birthDate,x.address,x.phone,x.tokens,x.meters,x.request,x.channel,x.details,x.decision,x.contractStatus])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
