@@ -360,7 +360,7 @@ try{
   localStorage.setItem('taavonmelk_ronika_settings_v1',JSON.stringify(cfg));
  }
 }catch(e){}
-const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=Number(cfg.down)||25;
+const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=25;
 const jalaliDigits=s=>String(s||'').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
 const jalaliText=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const dateParts=s=>{const m=jalaliDigits(s).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null;};
