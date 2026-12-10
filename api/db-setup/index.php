@@ -109,6 +109,7 @@ $config['last_test_at'] = date('c');
 $configPath = dirname(__DIR__) . '/config.local.php';
 $tempPath = $configPath . '.tmp-' . bin2hex(random_bytes(6));
 $configPhp = "<?php\n" . "declare(strict_types=1);\nreturn " . var_export($config, true) . ";\n";
+umask(0077);
 if (@file_put_contents($tempPath, $configPhp, LOCK_EX) === false) setup_reply(500, ['ok' => false, 'message' => 'اتصال موفق بود، اما هاست اجازه ذخیره فایل محرمانه را نداد. مجوز نوشتن پوشه api را بررسی کنید.']);
 @chmod($tempPath, 0600);
 if (!@rename($tempPath, $configPath)) {
