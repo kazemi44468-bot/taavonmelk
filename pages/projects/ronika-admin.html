@@ -111,7 +111,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <div class="admin-card"><h2>تنظیمات عرضه و پرداخت</h2><div class="admin-fields">
 <label class="field">قیمت هر توکن (تومان)<input id="setPrice" type="number" min="0" step="1000000"></label>
 
-<label class="field">درصد پیش‌پرداخت<input id="setDown" type="number" min="0" max="100" step="0.5"></label>
+<label class="field">درصد پیش‌پرداخت<input id="setDown" type="number" value="25" readonly></label>
 <label class="field">مهلت پیش‌پرداخت<input id="setDue" value="۲۹ آذر ۱۴۰۵"></label>
 <label class="field">تاریخ فعال‌سازی نقل و انتقال<input id="setTransfer" value="پیش از ۱ تیر ۱۴۰۶"></label>
 </div>
@@ -228,7 +228,7 @@ function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
  put(SETTINGS,settings);
- $('setPrice').value=settings.price;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
+ $('setPrice').value=settings.price;$('setDown').value=25;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
  const pp={...defaults.paymentPlans,...(settings.paymentPlans||{})};
  $('semiEnabled').value=String(pp.semiannual.enabled!==false);$('semiDates').value=(pp.semiannual.dates||defaults.paymentPlans.semiannual.dates).join('\n');$('semiPcts').value=(pp.semiannual.pcts||defaults.paymentPlans.semiannual.pcts).join('\n');
  $('quarterEnabled').value=String(pp.quarterly.enabled!==false);$('quarterDates').value=(pp.quarterly.dates||defaults.paymentPlans.quarterly.dates).join('\n');$('quarterPcts').value=(pp.quarterly.pcts||[]).join('\n');
