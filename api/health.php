@@ -60,8 +60,14 @@ $password = (string)($input['password'] ?? '');
 $port = (int)($input['port'] ?? 3306);
 $charset = (string)($input['charset'] ?? 'utf8mb4');
 
-if ($host !== 'localhost' || $database !== 'taavonmelkweb_runik' || $username !== 'taavonmelkweb_runik') {
-    respond(400, ['ok' => false, 'message' => 'مشخصات میزبان، نام دیتابیس یا نام کاربری با تنظیمات اعلام‌شده مطابقت ندارد.']);
+// برای جلوگیری از تبدیل این endpoint به ابزار اتصال به میزبان‌های دلخواه،
+ // آزمون فقط به دیتابیس محلی هاست محدود است؛ در اغلب cPanelها مقدار Host برابر localhost است.
+$allowedHosts = ['localhost', '127.0.0.1', '::1'];
+if (!in_array(strtolower($host), $allowedHosts, true)) {
+    respond(400, ['ok' => false, 'message' => 'برای امنیت، آزمون اتصال فقط به پایگاه داده محلی هاست (localhost) مجاز است.']);
+}
+if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $database) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $username)) {
+    respond(400, ['ok' => false, 'message' => 'نام دیتابیس و نام کاربری فقط می‌توانند شامل حروف انگلیسی، عدد و زیرخط باشند.']);
 }
 if ($password === '' || $port < 1 || $port > 65535 || $charset !== 'utf8mb4') {
     respond(400, ['ok' => false, 'message' => 'رمز عبور یا سایر مقادیر اتصال معتبر نیستند.']);
