@@ -218,6 +218,8 @@
 }
 @media(prefers-reduced-motion:reduce){.ronika-page .ronika-pane{animation:none}.ronika-page .ronika-tab{transition:none}}
 
+
+.ronika-payment-plans{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}.ronika-plan-card{background:#fff;border:1px solid #dce9e4;border-radius:13px;padding:13px;min-width:0}.ronika-plan-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.ronika-plan-head h4{margin:0;color:#164541;font-size:14px}.ronika-plan-head small{display:block;color:#71817a;font-size:10px;margin-top:4px}.ronika-plan-head .btn{font-size:10px;padding:8px 11px;white-space:nowrap}.ronika-plan-card .ronika-table-wrap{overflow-x:auto}.ronika-plan-card .ronika-schedule{min-width:560px}.ronika-plan-card tfoot th{background:#f2f7f4;color:#17675d}@media(max-width:520px){.ronika-plan-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body><div class="topbar"></div>
@@ -290,7 +292,8 @@
  <div class="ronika-customer-total">مبلغ پیش‌پرداخت بر اساس درصد تعیین‌شده از قیمت هر توکن محاسبه می‌شود.</div>
  <h3 style="font-size:14px;margin:20px 0 9px">جدول اقساط و سررسیدها</h3>
  <div style="overflow-x:auto"><div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ برای هر توکن</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
- <p class="ronika-note">مبالغ به تومان محاسبه شده‌اند. تاریخ‌های اعلامی و درصدها مبنای نمایش فعلی هستند و متن نهایی قرارداد و رسیدهای پرداخت ملاک تعهد طرفین خواهد بود.</p>
+ <div id="paymentPlansDisplay" class="ronika-payment-plans" aria-live="polite"></div>
+ <p class="ronika-note">در هر سه روش، ۲۵٪ پیش‌پرداخت و ۷۵٪ مانده اقساط است. مبالغ بر اساس قیمت جاری پنل و تعداد توکن محاسبه می‌شوند؛ اختلاف گردکردن در قسط آخر اصلاح می‌شود. در روش شش‌ماهه برای هر قسط یک فقره چک لازم است.</p>
  </div>
 </section>
 <section class="ronika-pane" id="pane-schedule">
@@ -313,6 +316,7 @@
   <label class="ronika-field wide">نشانی محل سکونت<textarea name="address" required rows="2" maxlength="500" autocomplete="street-address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea></label>
   <label class="ronika-field">تعداد توکن درخواستی<input name="tokens" id="leadTokens" type="number" min="1" step="1" required inputmode="numeric" placeholder="مثلاً ۳"></label>
   <label class="ronika-field">متراژ درخواستی (مترمربع)<input name="meters" id="leadMeters" type="number" min="1" step="1" readonly aria-readonly="true" tabindex="-1" placeholder="خودکار بر اساس تعداد توکن"></label>
+  <label class="ronika-field">روش پرداخت انتخابی<select name="paymentPlan" id="leadPaymentPlan" required><option value="semiannual">شش‌ماهه (با ارائه چک)</option><option value="quarterly">سه‌ماهه</option><option value="monthly">ماهانه</option></select></label>
   <label class="ronika-field">نوع درخواست<select name="request"><option>پیش‌ثبت‌نام خرید</option><option>درخواست تماس و مشاوره</option><option>دریافت معرفی پروژه و شرایط</option></select></label>
   <label class="ronika-field">روش ارتباط ترجیحی<select name="channel"><option>تماس تلفنی</option><option>پیام‌رسان بله</option><option>پیام‌رسان ایتا</option></select></label>
   <label class="ronika-field wide">توضیحات تکمیلی<textarea name="details" rows="3" placeholder="زمان مناسب تماس یا توضیحات دیگر"></textarea></label>
@@ -345,7 +349,7 @@
 (function(){
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
-const defaults={basePrice:305000000,price:305000000,fee:0,down:25,schedule:[]};
+const defaults={basePrice:305000000,price:305000000,fee:0,down:25,due:'۲۹ آذر ۱۴۰۵',paymentPlans:{}};
 let cfg=defaults;
 try{
  const saved=JSON.parse(localStorage.getItem('taavonmelk_ronika_settings_v1')||'null');
@@ -356,17 +360,46 @@ try{
   localStorage.setItem('taavonmelk_ronika_settings_v1',JSON.stringify(cfg));
  }
 }catch(e){}
-const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, basePrice=price, down=Number(cfg.down)||25;
-const schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];
+const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=Number(cfg.down)||25;
+const jalaliDigits=s=>String(s||'').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+const jalaliText=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const dateParts=s=>{const m=jalaliDigits(s).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null;};
+const dateLabel=s=>{const p=dateParts(s);return p?jalaliText(p.d+'/'+String(p.m).padStart(2,'0')+'/'+p.y):s;};
+const addJalaliMonths=(s,n)=>{const p=dateParts(s);if(!p)return s;const idx=p.y*12+(p.m-1)+n;return jalaliText(p.d+'/'+String(idx%12+1).padStart(2,'0')+'/'+Math.floor(idx/12));};
+const defaultPlans={
+ semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
+ quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
+ monthly:{enabled:true,start:'۱۴۰۶/۰۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
+};
+const plans={...defaultPlans,...(cfg.paymentPlans||{})};
+function buildPlan(key,total){
+ const p=plans[key]||defaultPlans[key];if(!p.enabled)return [];
+ let dates=Array.isArray(p.dates)?p.dates.slice():[];
+ if(key==='monthly'){dates=[];const a=dateParts(p.start||defaultPlans.monthly.start),b=dateParts(p.end||defaultPlans.monthly.end);if(a&&b){let i=0,guard=0;while(guard++<60){const d=addJalaliMonths(p.start||defaultPlans.monthly.start,i++);dates.push(d);const q=dateParts(d);if(q&&q.y===b.y&&q.m===b.m)break;if(q&&(q.y>b.y||(q.y===b.y&&q.m>b.m)))break;}}}
+ const count=dates.length;if(!count)return [];
+ const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:defaultPlans.semiannual.pcts):Array(count).fill(75/count);
+ let used=0;return dates.map((date,i)=>{const amount=i===count-1?Math.round(total*.75)-used:Math.round(total*(Number(pcts[i]??(75/count))/100));used+=amount;return {number:i+1,date:dateLabel(date),pct:(i===count-1?75-(pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0)):Number(pcts[i]??75/count)),amount};});
+}
+let selectedPlan='semiannual';
+function renderPaymentPlans(){
+ const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1)),total=count*price,initial=Math.round(total*down/100);
+ $('paymentPlansDisplay').innerHTML=['semiannual','quarterly','monthly'].map(key=>{
+  const names={semiannual:'شش‌ماهه',quarterly:'سه‌ماهه',monthly:'ماهانه'},rows=buildPlan(key,total);
+  if(!rows.length)return '';
+  const sum=rows.reduce((a,r)=>a+r.amount,0);
+  return '<article class="ronika-plan-card"><div class="ronika-plan-head"><div><h4>'+names[key]+'</h4><small>'+(key==='semiannual'?'نیازمند ارائه چک برای هر قسط':'بدون الزام چک در این طرح')+'</small></div><button type="button" class="btn '+(selectedPlan===key?'btn-primary':'btn-soft')+' ronika-plan-select" data-plan="'+key+'">'+(selectedPlan===key?'روش انتخاب‌شده':'انتخاب این روش')+'</button></div><div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>شماره قسط</th><th>تاریخ سررسید</th><th>درصد از کل</th><th>مبلغ قسط</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fmt(r.number)+'</td><td>'+r.date+'</td><td>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(r.pct)+'٪</td><td>'+fmt(r.amount)+' تومان</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">جمع اقساط</th><th>'+fmt(sum)+' تومان</th></tr></tfoot></table></div><p class="ronika-customer-total">پیش‌پرداخت: '+fmt(initial)+' تومان | مانده: '+fmt(sum)+' تومان</p></article>';
+ }).join('');
+ const input=$('leadPaymentPlan');if(input)input.value=selectedPlan;
+ document.querySelectorAll('.ronika-plan-select').forEach(b=>b.addEventListener('click',()=>{selectedPlan=b.dataset.plan;renderPaymentPlans();}));
+}
 function calc(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1));
  const total=count*price, initial=count*(price*down/100);
  $('outTokens').textContent=fmt(count);
  $('tokenPrice').value=fmt(price)+' تومان';$('publicTokenPrice').textContent=fmt(price)+' تومان';
- // priceSummary از رابط کاربری حذف شده است؛ نیازی به به‌روزرسانی آن نیست.
- $('outTotal').textContent=fmt(total)+' تومان';
- $('outInitial').textContent=fmt(initial)+' تومان';
- $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'تا ۲۹ آذر ۱۴۰۵')+'</td><td>نقدی</td><td>'+fmt(initial)+' تومان</td></tr>';
+ $('outTotal').textContent=fmt(total)+' تومان';$('outInitial').textContent=fmt(initial)+' تومان';
+ $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'۲۹ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪</td><td>'+fmt(initial)+' تومان</td></tr>';
+ renderPaymentPlans();
 }
 $('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);calc();
 document.querySelectorAll('.ronika-tab').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.tab)));
@@ -410,6 +443,8 @@ leadForm.addEventListener('submit',e=>{
   name:String(d.get('name')||'').trim(),nationalId,birthDate:String(d.get('birthDate')||'').trim(),
   address:String(d.get('address')||'').trim(),phone,
   tokens:Number(d.get('tokens')||0),meters:Number(d.get('tokens')||0),
+  paymentPlan:String(d.get('paymentPlan')||selectedPlan),
+  paymentPlanSnapshot:{name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[String(d.get('paymentPlan')||selectedPlan)],downPaymentPct:down,installments:buildPlan(String(d.get('paymentPlan')||selectedPlan),Number(d.get('tokens')||0)*price),requiresCheck:String(d.get('paymentPlan')||selectedPlan)==='semiannual'},
   request:String(d.get('request')||''),channel:String(d.get('channel')||''),
   details:String(d.get('details')||''),decision:'بررسی‌نشده',contractStatus:'تنظیم‌نشده',history:[]
  };
