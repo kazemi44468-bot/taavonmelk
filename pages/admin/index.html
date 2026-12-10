@@ -780,7 +780,7 @@ renderAll();loadSharedData();
 (()=>{
 
 const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1';
-const defaults={basePrice:305000000,price:305000000,fee:0,down:25,due:'۲۹ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
+const defaults={basePrice:339000000,price:339000000,fee:0,down:25,due:'۲۹ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
@@ -805,7 +805,9 @@ async function connectRonikaCentral(){
   settings=serverSettings?{...defaults,...serverSettings}:{...defaults,...(legacySettings&&typeof legacySettings==='object'?legacySettings:{})};
   const legacyTemplate=get(CONTRACT_TEMPLATE,null);
   if(!settings.contractTemplate&&legacyTemplate&&typeof legacyTemplate==='object')settings.contractTemplate=legacyTemplate;
-  if(!serverSettings||(!serverSettings.contractTemplate&&settings.contractTemplate)){
+  const migratedDefaultPrice=Number(settings.price)===305000000&&Number(settings.basePrice||settings.price)===305000000;
+  if(migratedDefaultPrice){settings.price=339000000;settings.basePrice=339000000;settings.fee=0;}
+  if(!serverSettings||migratedDefaultPrice||(!serverSettings.contractTemplate&&settings.contractTemplate)){
    settings.updatedAt=settings.updatedAt||new Date().toISOString();
    await ronikaApi('admin_settings_save',{settings});
   }
