@@ -449,6 +449,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">نام کاربری دیتابیس<input id="dbUser" value="taavonmelkweb_runik" autocomplete="off" placeholder="نام کامل کاربر دیتابیس"></label>
 <label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="رمز دیتابیس را وارد کنید" autocomplete="new-password"></label>
 <div class="field"><b>وضعیت اتصال</b><div id="dbConnectionState" class="admin-foot" role="status" aria-live="polite">هنوز آزمون نشده است.</div></div>
+<div class="field"><b>آخرین آزمون موفق</b><div id="dbLastTest" class="admin-foot">هنوز ثبت نشده است.</div></div>
 </div>
 <button class="admin-btn" id="saveDbConfig">آزمون، ذخیره و فعال‌سازی اتصال</button>
 <button class="admin-btn secondary" id="checkDbHost">بررسی اجرای PHP و API</button>
@@ -999,14 +1000,17 @@ async function saveRonikaDbConfig(){
   if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای راه‌اندازی (HTTP '+response.status+').'));
   dbPasswordDraft=payload.password;
   $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(data.connection?.database||payload.database)+'؛ نسخه سرور: '+(data.connection?.serverVersion||'نامشخص');
+  $('dbLastTest').textContent=data.connection?.lastTestAt?new Date(data.connection.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
   message.textContent=data.message||'اتصال برقرار و تنظیمات روی هاست ذخیره شد.';
   const test=await ronikaApi('connection_status');
   ronikaDbConnected=true;
   $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(test.connection?.database||payload.database)+'؛ '+fmt(test.leadsCount||0)+' درخواست ثبت‌شده';
+  $('dbLastTest').textContent=test.connection?.lastTestAt?new Date(test.connection.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
   message.textContent='اتصال عملیاتی تأیید شد. ثبت پیش‌ثبت‌نام و مدیریت درخواست‌ها از همین پایگاه داده استفاده می‌کنند.';
  }catch(error){
   ronikaDbConnected=false;
   $('dbConnectionState').textContent='اتصال برقرار نشد یا راه‌اندازی نیازمند احراز هویت است.';
+  $('dbLastTest').textContent='آزمون ناموفق: '+new Date().toLocaleString('fa-IR');
   message.textContent=(error.message||'خطای ارتباط با سرور')+' اگر پنجره احراز هویت ظاهر نشد، ابتدا پوشه api/db-setup را در cPanel با Directory Privacy محافظت کنید.';
  }finally{button.disabled=false;button.textContent='آزمون، ذخیره و فعال‌سازی اتصال';}
 }
@@ -1046,6 +1050,7 @@ $('testDbConnection').onclick=async()=>{
   const result=await ronikaApi('connection_status');
   const c=result.connection||{};
   $('dbConnectionState').textContent='متصل؛ دیتابیس: '+(c.database||'نامشخص')+'؛ نسخه سرور: '+(c.serverVersion||'نامشخص')+'؛ درخواست‌های ثبت‌شده: '+fmt(result.leadsCount||0);
+  $('dbLastTest').textContent=c.lastTestAt?new Date(c.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
   $('dbConfigMsg').textContent='اتصال واقعی API برقرار است. همین اتصال برای ثبت پیش‌ثبت‌نام و خواندن پرونده‌ها استفاده می‌شود.';
  }catch(error){
   ronikaDbConnected=false;
