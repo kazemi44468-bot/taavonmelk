@@ -109,6 +109,7 @@ try {
         $stmt->close();
         $db->close();
         $settings = $row ? json_decode((string)$row['payload'], true) : null;
+        if (is_array($settings)) $settings = array_intersect_key($settings, array_flip(['price', 'basePrice', 'down', 'due', 'transfer', 'schedule', 'paymentPlans', 'updatedAt']));
         api_reply(200, ['ok' => true, 'settings' => is_array($settings) ? $settings : null]);
     }
 
