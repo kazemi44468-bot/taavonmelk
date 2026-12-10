@@ -84,7 +84,8 @@ try {
             'connection' => [
                 'database' => (string)($info['database_name'] ?? ''),
                 'serverVersion' => (string)($info['server_version'] ?? ''),
-                'charset' => 'utf8mb4'
+                'charset' => 'utf8mb4',
+                'lastTestAt' => (string)($config['last_test_at'] ?? '')
             ],
             'leadsCount' => (int)($countRow['total'] ?? 0),
             'message' => 'اتصال API رونیکا به همان پایگاه داده عملیاتی با موفقیت برقرار است.'
