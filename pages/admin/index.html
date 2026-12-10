@@ -415,13 +415,15 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <section id="adminApp" class="admin-wrap admin-hidden">
 
 <div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> ثبت عمومی پیش‌ثبت‌نام از طریق API روی هاست انجام می‌شود. برای مشاهده و مدیریت مرکزی پرونده‌ها، در بخش پایگاه داده رمز دیتابیس را وارد و اتصال به بانک مرکزی را برقرار کنید؛ نسخه محلی فقط نقش پشتیبان و انتقال داده‌های قدیمی را دارد.</div>
-<div class="admin-tabs"><button class="active" data-pane="overview">داشبورد</button><button data-pane="settings">تنظیمات قیمت و پرداخت</button><button data-pane="leads">پیش‌ثبت‌نام‌ها</button><button data-pane="contracts">مدل قراردادی</button><button data-pane="database">مدیریت پایگاه داده</button><button data-pane="security">تنظیم رمز محلی</button></div>
+<div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false">مدل قراردادی</button><button type="button" data-pane="database" role="tab" aria-selected="false">مدیریت پایگاه داده</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
 <div class="admin-stat"><span>تعداد درخواست‌ها</span><b id="statLeads">۰</b></div>
 <div class="admin-stat"><span>مجموع توکن درخواستی</span><b id="statTokens">۰</b></div>
 <div class="admin-stat"><span>ارزش اسمی درخواست‌ها</span><b id="statValue">۰</b></div>
-
+<div class="admin-stat"><span>قیمت هر توکن</span><b id="statBase">۳۳۹</b><small>میلیون تومان</small></div>
+<div class="admin-stat"><span>مبلغ پیش‌پرداخت هر توکن</span><b id="statFirst">۰</b><small>تومان</small></div>
+<div class="admin-stat"><span>آخرین به‌روزرسانی</span><b id="lastUpdated" style="font-size:10px">هنوز ثبت نشده</b></div>
 </div>
 </section>
 <section class="admin-pane" id="settings">
@@ -845,12 +847,23 @@ function activateRonikaPane(key){
  });
  return true;
 }
-document.querySelector('#module-ronika .admin-tabs')?.addEventListener('click',event=>{
- const button=event.target.closest('button[data-pane]');
- if(!button)return;
- event.preventDefault();
- activateRonikaPane(button.dataset.pane);
-});
+const ronikaTabBar=document.querySelector('#module-ronika .admin-tabs');
+if(ronikaTabBar){
+ ronikaTabBar.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-pane]');
+  if(!button||!ronikaTabBar.contains(button))return;
+  event.preventDefault();
+  event.stopPropagation();
+  activateRonikaPane(button.dataset.pane);
+ });
+ ronikaTabBar.querySelectorAll('button[data-pane]').forEach(button=>{
+  button.addEventListener('keydown',event=>{
+   if(event.key!=='Enter'&&event.key!==' ')return;
+   event.preventDefault();
+   activateRonikaPane(button.dataset.pane);
+  });
+ });
+}
 function render(){
  if(!ronikaDbConnected){settings={...defaults};leads=[];}
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
