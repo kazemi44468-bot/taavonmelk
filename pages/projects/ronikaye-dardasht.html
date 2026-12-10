@@ -365,7 +365,7 @@ const jalaliDigits=s=>String(s||'').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶
 const jalaliText=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const dateParts=s=>{const m=jalaliDigits(s).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null;};
 const dateLabel=s=>{const p=dateParts(s);return p?jalaliText(p.d+'/'+String(p.m).padStart(2,'0')+'/'+p.y):s;};
-const addJalaliMonths=(s,n)=>{const p=dateParts(s);if(!p)return s;const idx=p.y*12+(p.m-1)+n;return jalaliText(p.d+'/'+String(idx%12+1).padStart(2,'0')+'/'+Math.floor(idx/12));};
+const addJalaliMonths=(s,n)=>{const p=dateParts(s);if(!p)return s;const idx=p.y*12+(p.m-1)+n;return jalaliText(Math.floor(idx/12)+'/'+String(idx%12+1).padStart(2,'0')+'/'+String(p.d).padStart(2,'0'));};
 const defaultPlans={
  semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
  quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
@@ -401,7 +401,8 @@ function calc(){
  $('paymentRows').innerHTML='<tr><td>پیش‌پرداخت نقدی</td><td>'+(cfg.due||'۲۹ آذر ۱۴۰۵')+'</td><td>'+fmt(down)+'٪</td><td>'+fmt(initial)+' تومان</td></tr>';
  renderPaymentPlans();
 }
-$('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);calc();
+$('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);
+$('leadPaymentPlan').addEventListener('change',()=>{selectedPlan=$('leadPaymentPlan').value;renderPaymentPlans();});calc();
 document.querySelectorAll('.ronika-tab').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.tab)));
 window.addEventListener('storage',e=>{if(e.key==='taavonmelk_ronika_settings_v1')location.reload();});
 function activate(key){
