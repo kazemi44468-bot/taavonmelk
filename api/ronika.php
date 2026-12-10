@@ -43,6 +43,22 @@ $input = json_decode($raw ?: '', true);
 if (!is_array($input)) api_reply(400, ['ok' => false, 'message' => 'ساختار اطلاعات ارسالی معتبر نیست.']);
 $action = (string)($input['action'] ?? '');
 
+$adminActions = ['connection_status', 'admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
+if (in_array($action, $adminActions, true)) {
+    session_name('RONIKA_ADMIN_SESSION');
+    if (session_status() !== PHP_SESSION_ACTIVE && !session_start()) {
+        api_reply(500, ['ok' => false, 'message' => 'نشست امن مدیریت در دسترس نیست.']);
+    }
+    $lastActivity = (int)($_SESSION['ronika_admin_last_activity'] ?? 0);
+    $authenticated = !empty($_SESSION['ronika_admin_authenticated']) && $lastActivity > 0 && (time() - $lastActivity) <= 7200;
+    if (!$authenticated) {
+        $_SESSION = [];
+        session_destroy();
+        api_reply(401, ['ok' => false, 'code' => 'ADMIN_AUTH_REQUIRED', 'message' => 'نشست امن مدیریت پایان یافته است؛ دوباره ورود امن به مدیریت دیتابیس را انجام دهید.']);
+    }
+    $_SESSION['ronika_admin_last_activity'] = time();
+}
+
 try {
     $configPath = __DIR__ . '/config.local.php';
     if (!is_file($configPath)) api_reply(503, ['ok' => false, 'code' => 'CONFIG_MISSING', 'message' => 'تنظیمات محرمانه اتصال دیتابیس روی هاست نصب نشده است.']);
@@ -64,16 +80,6 @@ try {
         payload LONGTEXT NOT NULL,
         updated_at DATETIME NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-
-    $adminActions = ['connection_status', 'admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
-    if (in_array($action, $adminActions, true)) {
-        $configuredPassword = (string)($config['password'] ?? '');
-        $providedPassword = (string)($_SERVER['HTTP_X_RONIKA_ADMIN_PASSWORD'] ?? '');
-        if ($configuredPassword === '' || $providedPassword === '' || !hash_equals($configuredPassword, $providedPassword)) {
-            $db->close();
-            api_reply(401, ['ok' => false, 'code' => 'ADMIN_AUTH_REQUIRED', 'message' => 'رمز دیتابیس برای دسترسی مدیریتی وارد نشده یا صحیح نیست.']);
-        }
-    }
 
     if ($action === 'connection_status') {
         $info = $db->query('SELECT DATABASE() AS database_name, VERSION() AS server_version')->fetch_assoc();
