@@ -377,7 +377,7 @@ function buildPlan(key,total){
  let dates=Array.isArray(p.dates)?p.dates.slice():[];
  if(key==='monthly'){dates=[];const a=dateParts(p.start||defaultPlans.monthly.start),b=dateParts(p.end||defaultPlans.monthly.end);if(a&&b){let i=0,guard=0;while(guard++<60){const d=addJalaliMonths(p.start||defaultPlans.monthly.start,i++);dates.push(d);const q=dateParts(d);if(q&&q.y===b.y&&q.m===b.m)break;if(q&&(q.y>b.y||(q.y===b.y&&q.m>b.m)))break;}}}
  const count=dates.length;if(!count)return [];
- const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:defaultPlans.semiannual.pcts):Array(count).fill(75/count);
+ const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:defaultPlans.semiannual.pcts):(Array.isArray(p.pcts)&&p.pcts.length===count?p.pcts:Array(count).fill(75/count));
  let used=0;return dates.map((date,i)=>{const amount=i===count-1?Math.round(total*.75)-used:Math.round(total*(Number(pcts[i]??(75/count))/100));used+=amount;return {number:i+1,date:dateLabel(date),pct:(i===count-1?75-(pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0)):Number(pcts[i]??75/count)),amount};});
 }
 let selectedPlan='semiannual';
