@@ -329,7 +329,8 @@ $('saveSettings').onclick=()=>{
  monthly:{enabled:$('monthEnabled').value==='true',start:$('monthStart').value.trim(),end:$('monthEnd').value.trim(),requiresCheck:false}
 }};
  const semiSum=next.paymentPlans.semiannual.pcts.reduce((s,x)=>s+x,0);
- if(!next.price||next.price<=0||next.paymentPlans.semiannual.dates.length!==7||next.paymentPlans.semiannual.pcts.length!==7||Math.abs(semiSum-75)>.001||Math.abs(next.paymentPlans.semiannual.pcts[6]-15)>.001||next.paymentPlans.quarterly.dates.length!==14||!jalaliParts(next.paymentPlans.monthly.start)||!jalaliParts(next.paymentPlans.monthly.end)){ $('settingsMsg').textContent='قیمت، هفت تاریخ و درصد شش‌ماهه (جمع ۷۵٪ و قسط آخر ۱۵٪)، چهارده تاریخ سه‌ماهه و تاریخ‌های ماهانه را بررسی کنید.';return;}
+ const qPcts=next.paymentPlans.quarterly.pcts,qSum=qPcts.reduce((s,x)=>s+x,0);
+ if(!next.price||next.price<=0||next.paymentPlans.semiannual.dates.length!==7||next.paymentPlans.semiannual.pcts.length!==7||Math.abs(semiSum-75)>.001||Math.abs(next.paymentPlans.semiannual.pcts[6]-15)>.001||next.paymentPlans.quarterly.dates.length!==14||(qPcts.length&& (qPcts.length!==14||Math.abs(qSum-75)>.001))||!jalaliParts(next.paymentPlans.monthly.start)||!jalaliParts(next.paymentPlans.monthly.end)){ $('settingsMsg').textContent='قیمت، هفت تاریخ و درصد شش‌ماهه (جمع ۷۵٪ و قسط آخر ۱۵٪)، چهارده تاریخ سه‌ماهه و تاریخ‌های ماهانه را بررسی کنید.';return;}
  settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='قیمت و هر سه نظام پرداخت ذخیره شد؛ جدول‌های صفحه عمومی با تنظیمات جدید محاسبه می‌شوند.';render();
 };
 $('resetSettings').onclick=()=>{settings={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
