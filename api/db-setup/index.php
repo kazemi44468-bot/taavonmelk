@@ -60,6 +60,7 @@ try {
     error_log('Ronika database setup: connection validation failed (' . get_class($error) . ').');
     setup_reply(503, ['ok' => false, 'code' => 'DB_CONNECTION_FAILED', 'message' => 'اتصال با این مشخصات برقرار نشد. نام کامل دیتابیس، نام کاربری، رمز و دسترسی کاربر به دیتابیس را در cPanel بررسی کنید.']);
 }
+$config['last_test_at'] = date('c');
 $configPath = dirname(__DIR__) . '/config.local.php';
 $tempPath = $configPath . '.tmp-' . bin2hex(random_bytes(6));
 $configPhp = "<?php\n" . "declare(strict_types=1);\nreturn " . var_export($config, true) . ";\n";
