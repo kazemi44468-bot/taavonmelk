@@ -10,8 +10,8 @@ return [
     'driver'   => 'mariadb',
     'host'     => 'localhost',
     'port'     => 3306,
-    'database' => 'نام_دیتابیس_هاست',
-    'username' => 'کاربر_دیتابیس_هاست',
-    'password' => 'رمز_عبور_دیتابیس',
+    'database' => 'taavonmelkweb_runik',
+    'username' => 'taavonmelkweb_runik',
+    'password' => 'رمز_عبور_واقعی_دیتابیس_را_اینجا_وارد_کنید',
     'charset'  => 'utf8mb4',
 ];
