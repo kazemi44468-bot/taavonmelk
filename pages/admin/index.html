@@ -435,7 +435,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>قیمت ثبت‌شده در این بخش، مبنای نمایش عمومی و محاسبه مبلغ درخواست‌ها خواهد بود.</p><div id="settingsMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="leads">
-<div class="admin-card"><h2>فهرست درخواست‌ها</h2><p>برای مشاهده اطلاعات هویتی و کامل درخواست و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید. کد ملی، تاریخ تولد و نشانی فقط در جزئیات پرونده نمایش داده می‌شوند.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
+<div class="admin-card"><div class="admin-section-heading"><h2>فهرست درخواست‌ها</h2><button class="admin-btn secondary" type="button" id="refreshRonikaLeads">به‌روزرسانی فهرست از بانک مرکزی</button></div><p>برای مشاهده اطلاعات هویتی و کامل درخواست و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید. کد ملی، تاریخ تولد و نشانی فقط در جزئیات پرونده نمایش داده می‌شوند.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
@@ -942,6 +942,20 @@ $('saveSettings').onclick=async()=>{
 $('resetSettings').onclick=async()=>{if(!ronikaDbConnected){$('settingsMsg').textContent='برای تغییر تنظیمات مرکزی ابتدا متصل شوید.';return;}const next={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};try{await ronikaApi('admin_settings_save',{settings:next});settings=next;put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه در پایگاه داده مرکزی ذخیره شد.';}catch(error){$('settingsMsg').textContent='بازنشانی ناموفق بود: '+error.message;}};
 $('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
 $('connectRonikaDb').onclick=connectRonikaCentral;
+$('refreshRonikaLeads').onclick=async()=>{
+ const button=$('refreshRonikaLeads'),message=$('dbConfigMsg');
+ if(!ronikaDbConnected){message.textContent='برای دریافت فهرست، ابتدا رمز دیتابیس را در بخش مدیریت پایگاه داده وارد و اتصال به بانک مرکزی را برقرار کنید.';return;}
+ button.disabled=true;button.textContent='در حال دریافت…';
+ try{
+  const result=await ronikaApi('admin_list');
+  leads=Array.isArray(result.leads)?result.leads:[];
+  render();
+  const homeLeadStat=document.querySelector('#homeView #statLeads');
+  if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
+  message.textContent='فهرست از دیتابیس مرکزی به‌روزرسانی شد؛ '+fmt(leads.length)+' درخواست دریافت شد.';
+ }catch(error){message.textContent='دریافت فهرست ناموفق بود: '+(error.message||'خطای ارتباط با سرور');}
+ finally{button.disabled=false;button.textContent='به‌روزرسانی فهرست از بانک مرکزی';}
+};
 $('importLocalRonikaLeads').onclick=async()=>{
  if(!ronikaDbConnected){$('dbConfigMsg').textContent='ابتدا به بانک مرکزی متصل شوید.';return;}
  const localLeads=get(LEADS,[]);
