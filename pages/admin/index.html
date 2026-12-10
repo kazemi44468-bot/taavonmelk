@@ -779,12 +779,11 @@ renderAll();loadSharedData();
 
 (()=>{
 
-const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1',DBPROFILE='taavonmelk_ronika_db_profile_v1';
+const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1';
 const defaults={basePrice:305000000,price:305000000,fee:0,down:25,due:'۲۹ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
-const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let settings={...defaults},leads=[],dbPasswordDraft='';
 let ronikaDbConnected=false;
 async function ronikaApi(action,extra={}){
@@ -825,11 +824,10 @@ async function connectRonikaCentral(){
  // تنظیمات مدیریتی به‌صورت خودکار در مرورگر ذخیره نمی‌شوند.
 settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
 function login(){
- if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();return; }
- const entered=$('pinInput').value,stored=localStorage.getItem(PIN);
- if(!stored){if(entered.length<4){$('loginMsg').textContent='برای اولین ورود، رمزی حداقل ۴ رقمی انتخاب کنید.';return;}localStorage.setItem(PIN,entered);}
- else if(entered!==stored){$('loginMsg').textContent='رمز واردشده صحیح نیست.';return;}
- sessionStorage.setItem('taavonmelk_admin_session','1');sessionStorage.setItem('taavonmelk_admin_user','مدیر پروژه رونیکا');
+ if(sessionStorage.getItem('taavonmelk_admin_session')!=='1'){
+  $('loginMsg').textContent='ابتدا از درگاه ورود مرکزی گروه تعاون ملک ایرانیان وارد شوید.';
+  return;
+ }
  $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();
 }
 if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }window.addEventListener('central-admin-authenticated',()=>{$('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render()});
@@ -1027,11 +1025,11 @@ $('saveDbConfig').onclick=()=>{
  $('dbConfigMsg').textContent='اطلاعات اتصال در مرورگر ذخیره نمی‌شود. تنظیمات واقعی و محرمانه اتصال باید فقط در فایل api/config.local.php روی هاست ثبت شود.';
 };
 $('clearDbConfig').onclick=()=>{if(confirm('فیلدهای اتصال از این صفحه پاک شوند؟')){$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='فیلدهای اتصال پاک شدند؛ هیچ مشخصاتی در مرورگر ذخیره نشده بود.';}};
-$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:3,settings:get(SETTINGS,defaults),leads:leads,contractTemplate:getTemplate(),contracts:{},exportedAt:new Date().toISOString()},null,2),'application/json');
+$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:4,settings:settings,leads:leads,contractTemplate:getTemplate(),exportedAt:new Date().toISOString()},null,2),'application/json');
 $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ ثبت','نام و نام خانوادگی','کد ملی','تاریخ تولد','نشانی','شماره تماس','توکن','متر','درخواست','کانال','توضیحات','وضعیت درخواست','وضعیت قرارداد'],...leads.map(x=>[x.id,x.createdAt,x.name,x.nationalId,x.birthDate,x.address,x.phone,x.tokens,x.meters,x.request,x.channel,x.details,x.decision,x.contractStatus])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
 $('clearLeads').onclick=async()=>{if(!ronikaDbConnected){$('dbConfigMsg').textContent='برای پاک‌کردن درخواست‌ها ابتدا به بانک مرکزی متصل شوید.';return;}if(confirm('تمام درخواست‌های ثبت‌شده در پایگاه داده مرکزی پاک شود؟')){try{await ronikaApi('admin_clear');leads=[];render();}catch(error){$('dbConfigMsg').textContent='پاک‌سازی ناموفق بود: '+error.message;}}};
-$('changePin').onclick=()=>{$('pinMsg').textContent='رمز ورود این بخش هنوز به احراز هویت سروری مستقل متصل نیست؛ برای امنیت، دسترسی پنل باید از سامانه ورود مرکزی مدیریت شود.';};
+$('changePin').onclick=()=>{$('pinMsg').textContent='رمز ورود از درگاه مرکزی مدیریت می‌شود؛ این بخش رمز محلی جداگانه ندارد.';};
 $('logout').onclick=()=>{ sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');$('adminApp').classList.add('admin-hidden');$('loginBox').classList.remove('admin-hidden');$('pinInput').value='';};
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 })();
