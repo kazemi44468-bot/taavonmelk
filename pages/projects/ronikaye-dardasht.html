@@ -219,7 +219,7 @@
 @media(prefers-reduced-motion:reduce){.ronika-page .ronika-pane{animation:none}.ronika-page .ronika-tab{transition:none}}
 
 
-.ronika-payment-plans{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}.ronika-plan-card{background:#fff;border:1px solid #dce9e4;border-radius:13px;padding:13px;min-width:0}.ronika-plan-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.ronika-plan-head h4{margin:0;color:#164541;font-size:14px}.ronika-plan-head small{display:block;color:#71817a;font-size:10px;margin-top:4px}.ronika-plan-head .btn{font-size:10px;padding:8px 11px;white-space:nowrap}.ronika-plan-card .ronika-table-wrap{overflow-x:auto}.ronika-plan-card .ronika-schedule{min-width:560px}.ronika-plan-card tfoot th{background:#f2f7f4;color:#17675d}@media(max-width:520px){.ronika-plan-head{align-items:flex-start;flex-direction:column}}
+.ronika-payment-plans{display:block;margin-top:14px}.ronika-payment-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 10px;margin-bottom:8px;scrollbar-width:thin}.ronika-payment-tab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 0 auto;min-width:105px;border:1px solid #dce9e4;background:#fff;color:#557168;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;text-align:right}.ronika-payment-tab b{font-size:12px}.ronika-payment-tab small{font-size:9px;color:#809089}.ronika-payment-tab.active{background:#e8f4ef;border-color:#8fc5b2;color:#11675d;box-shadow:inset 0 0 0 1px #8fc5b2}.ronika-plan-selected{font-size:10px;color:#17675d;background:#e8f4ef;padding:6px 9px;border-radius:20px;white-space:nowrap}.ronika-month-choice{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:11px;color:#47675d;font-weight:700}.ronika-month-choice select{border:1px solid #d7e6df;border-radius:8px;padding:8px 10px;background:white;color:#1c5f54;font:inherit}.ronika-plan-card{background:#fff;border:1px solid #dce9e4;border-radius:13px;padding:13px;min-width:0}.ronika-plan-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.ronika-plan-head h4{margin:0;color:#164541;font-size:14px}.ronika-plan-head small{display:block;color:#71817a;font-size:10px;margin-top:4px}.ronika-plan-head .btn{font-size:10px;padding:8px 11px;white-space:nowrap}.ronika-plan-card .ronika-table-wrap{overflow-x:auto}.ronika-plan-card .ronika-schedule{min-width:560px}.ronika-plan-card tfoot th{background:#f2f7f4;color:#17675d}@media(max-width:520px){.ronika-plan-head{align-items:flex-start;flex-direction:column}.ronika-payment-tab{min-width:95px;padding:9px}.ronika-month-choice{align-items:flex-start;flex-direction:column}.ronika-month-choice select{width:100%}}
 </style>
 </head>
 <body><div class="topbar"></div>
@@ -369,28 +369,36 @@ const addJalaliMonths=(s,n)=>{const p=dateParts(s);if(!p)return s;const idx=p.y*
 const defaultPlans={
  semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
  quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
- monthly:{enabled:true,start:'۱۴۰۶/۰۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
+ monthly:{enabled:true,start:'۱۴۰۵/۱۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
 };
 const plans={...defaultPlans,...(cfg.paymentPlans||{})};
-function buildPlan(key,total){
+function buildPlan(key,total,startOverride){
  const p=plans[key]||defaultPlans[key];if(!p.enabled)return [];
  let dates=Array.isArray(p.dates)?p.dates.slice():[];
- if(key==='monthly'){dates=[];const a=dateParts(p.start||defaultPlans.monthly.start),b=dateParts(p.end||defaultPlans.monthly.end);if(a&&b){let i=0,guard=0;while(guard++<60){const d=addJalaliMonths(p.start||defaultPlans.monthly.start,i++);dates.push(d);const q=dateParts(d);if(q&&q.y===b.y&&q.m===b.m)break;if(q&&(q.y>b.y||(q.y===b.y&&q.m>b.m)))break;}}}
+ if(key==='monthly'){
+  dates=[];const start=startOverride||p.start||defaultPlans.monthly.start,a=dateParts(start),b=dateParts(p.end||defaultPlans.monthly.end);
+  if(a&&b){let i=0,guard=0;while(guard++<60){const d=addJalaliMonths(start,i++);dates.push(d);const q=dateParts(d);if(q&&q.y===b.y&&q.m===b.m)break;if(q&&(q.y>b.y||(q.y===b.y&&q.m>b.m)))break;}}
+ }
  const count=dates.length;if(!count)return [];
  const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:defaultPlans.semiannual.pcts):(Array.isArray(p.pcts)&&p.pcts.length===count?p.pcts:Array(count).fill(75/count));
- let used=0;return dates.map((date,i)=>{const amount=i===count-1?Math.round(total*.75)-used:Math.round(total*(Number(pcts[i]??(75/count))/100));used+=amount;return {number:i+1,date:dateLabel(date),pct:(i===count-1?75-(pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0)):Number(pcts[i]??75/count)),amount};});
+ let used=0;return dates.map((date,i)=>{const pct=i===count-1?75-pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0):Number(pcts[i]??(75/count)),amount=i===count-1?Math.round(total*.75)-used:Math.round(total*(pct/100));used+=amount;return {number:i+1,date:dateLabel(date),pct,amount};});
 }
 let selectedPlan='semiannual';
+let monthlyStartChoice=(plans.monthly.start==='۱۴۰۵/۱۲/۰۱'?'۱۴۰۵/۱۲/۰۱':'۱۴۰۵/۱۱/۰۱');
 function renderPaymentPlans(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1)),total=count*price,initial=Math.round(total*down/100);
- $('paymentPlansDisplay').innerHTML=['semiannual','quarterly','monthly'].map(key=>{
-  const names={semiannual:'شش‌ماهه',quarterly:'سه‌ماهه',monthly:'ماهانه'},rows=buildPlan(key,total);
-  if(!rows.length)return '';
-  const sum=rows.reduce((a,r)=>a+r.amount,0);
-  return '<article class="ronika-plan-card"><div class="ronika-plan-head"><div><h4>'+names[key]+'</h4><small>'+(key==='semiannual'?'نیازمند ارائه چک برای هر قسط':'بدون الزام چک در این طرح')+'</small></div><button type="button" class="btn '+(selectedPlan===key?'btn-primary':'btn-soft')+' ronika-plan-select" data-plan="'+key+'">'+(selectedPlan===key?'روش انتخاب‌شده':'انتخاب این روش')+'</button></div><div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>شماره قسط</th><th>تاریخ سررسید</th><th>درصد از کل</th><th>مبلغ قسط</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fmt(r.number)+'</td><td>'+r.date+'</td><td>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(r.pct)+'٪</td><td>'+fmt(r.amount)+' تومان</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">جمع اقساط</th><th>'+fmt(sum)+' تومان</th></tr></tfoot></table></div><p class="ronika-customer-total">پیش‌پرداخت: '+fmt(initial)+' تومان | مانده: '+fmt(sum)+' تومان</p></article>';
- }).join('');
+ const keys=['semiannual','quarterly','monthly'].filter(k=>(plans[k]||defaultPlans[k]).enabled!==false);
+ if(!keys.includes(selectedPlan))selectedPlan=keys[0]||'semiannual';
+ const names={semiannual:'شش‌ماهه',quarterly:'سه‌ماهه',monthly:'ماهانه'};
+ const tabs='<div class="ronika-payment-tabs" role="tablist" aria-label="انتخاب نظام پرداخت">'+keys.map(key=>{const rows=buildPlan(key,total,key==='monthly'?monthlyStartChoice:undefined);return '<button type="button" role="tab" aria-selected="'+(selectedPlan===key)+'" class="ronika-payment-tab '+(selectedPlan===key?'active':'')+'" data-plan-tab="'+key+'"><b>'+names[key]+'</b><small>'+fmt(rows.length)+' قسط</small></button>';}).join('')+'</div>';
+ const rows=buildPlan(selectedPlan,total,selectedPlan==='monthly'?monthlyStartChoice:undefined),sum=rows.reduce((s,r)=>s+r.amount,0);
+ const monthlyChoice=selectedPlan==='monthly'?'<label class="ronika-month-choice">شروع اقساط ماهانه<select id="monthlyStartChoice"><option value="۱۴۰۵/۱۱/۰۱" '+(monthlyStartChoice==='۱۴۰۵/۱۱/۰۱'?'selected':'')+'>بهمن ۱۴۰۵</option><option value="۱۴۰۵/۱۲/۰۱" '+(monthlyStartChoice==='۱۴۰۵/۱۲/۰۱'?'selected':'')+'>اسفند ۱۴۰۵</option></select></label>':'';
+ const note=selectedPlan==='semiannual'?'نیازمند ارائه چک برای هر قسط':'بدون الزام چک در این طرح';
+ const card='<article class="ronika-plan-card"><div class="ronika-plan-head"><div><h4>طرح '+names[selectedPlan]+'</h4><small>'+note+'</small></div><span class="ronika-plan-selected">روش انتخاب‌شده</span></div>'+monthlyChoice+'<div class="ronika-table-wrap"><table class="ronika-schedule"><thead><tr><th>شماره قسط</th><th>تاریخ سررسید</th><th>درصد از کل</th><th>مبلغ قسط</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fmt(r.number)+'</td><td>'+r.date+'</td><td>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(r.pct)+'٪</td><td>'+fmt(r.amount)+' تومان</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">جمع اقساط</th><th>'+fmt(sum)+' تومان</th></tr></tfoot></table></div><p class="ronika-customer-total">پیش‌پرداخت: '+fmt(initial)+' تومان | مانده اقساط: '+fmt(sum)+' تومان</p></article>';
+ $('paymentPlansDisplay').innerHTML=tabs+card;
  const input=$('leadPaymentPlan');if(input)input.value=selectedPlan;
- document.querySelectorAll('.ronika-plan-select').forEach(b=>b.addEventListener('click',()=>{selectedPlan=b.dataset.plan;renderPaymentPlans();}));
+ document.querySelectorAll('[data-plan-tab]').forEach(b=>b.addEventListener('click',()=>{selectedPlan=b.dataset.planTab;renderPaymentPlans();}));
+ const monthSelect=$('monthlyStartChoice');if(monthSelect)monthSelect.addEventListener('change',()=>{monthlyStartChoice=monthSelect.value;renderPaymentPlans();});
 }
 function calc(){
  const count=Math.max(1,Math.floor(Number($('tokenCount').value)||1));
@@ -445,7 +453,7 @@ leadForm.addEventListener('submit',e=>{
   address:String(d.get('address')||'').trim(),phone,
   tokens:Number(d.get('tokens')||0),meters:Number(d.get('tokens')||0),
   paymentPlan:String(d.get('paymentPlan')||selectedPlan),
-  paymentPlanSnapshot:{name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[String(d.get('paymentPlan')||selectedPlan)],downPaymentPct:down,installments:buildPlan(String(d.get('paymentPlan')||selectedPlan),Number(d.get('tokens')||0)*price),requiresCheck:String(d.get('paymentPlan')||selectedPlan)==='semiannual'},
+  paymentPlanSnapshot:{name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[String(d.get('paymentPlan')||selectedPlan)],downPaymentPct:down,totalAmount:Number(d.get('tokens')||0)*price,downPaymentAmount:Math.round(Number(d.get('tokens')||0)*price*down/100),installments:buildPlan(String(d.get('paymentPlan')||selectedPlan),Number(d.get('tokens')||0)*price,String(d.get('paymentPlan')||selectedPlan)==='monthly'?monthlyStartChoice:undefined),monthlyStart:String(d.get('paymentPlan')||selectedPlan)==='monthly'?monthlyStartChoice:null,requiresCheck:String(d.get('paymentPlan')||selectedPlan)==='semiannual'},
   request:String(d.get('request')||''),channel:String(d.get('channel')||''),
   details:String(d.get('details')||''),decision:'بررسی‌نشده',contractStatus:'تنظیم‌نشده',history:[]
  };
