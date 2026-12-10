@@ -427,7 +427,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">قیمت پایه هر توکن بدون کارمزد (تومان)<input id="setPrice" type="number" min="0" step="1000000"></label>
 <label class="field">کارمزد خدمات هر توکن (تومان)<input id="setFee" type="number" min="0" step="1000000"></label>
 <label class="field">درصد پیش‌پرداخت<input id="setDown" type="number" min="0" max="100" step="0.5"></label>
-<label class="field">مهلت پیش‌پرداخت<input id="setDue" value="۳۰ آذر ۱۴۰۵"></label>
+<label class="field">مهلت پیش‌پرداخت<input id="setDue" value="۲۹ آذر ۱۴۰۵"></label>
 <label class="field">تاریخ فعال‌سازی نقل و انتقال<input id="setTransfer" value="پیش از ۱ تیر ۱۴۰۶"></label>
 </div><h2 style="margin-top:20px">اقساط دوره‌ای</h2><div class="admin-table-wrap"><table><thead><tr><th>ردیف</th><th>سررسید</th><th>درصد</th></tr></thead><tbody id="scheduleEditor"></tbody></table></div>
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>مجموع درصد پیش‌پرداخت و اقساط باید ۱۰۰٪ باشد. مبلغ نهایی هر توکن = قیمت پایه + کل کارمزد؛ پیش‌پرداخت = درصد پیش‌پرداخت از قیمت پایه + کل کارمزد؛ اقساط = درصد هر قسط از قیمت پایه.</p><div id="settingsMsg" class="admin-foot"></div></div>
@@ -778,7 +778,7 @@ renderAll();loadSharedData();
 (()=>{
 
 const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1',PIN='taavonmelk_ronika_admin_pin_v1',DBPROFILE='taavonmelk_ronika_db_profile_v1';
-const defaults={basePrice:290000000,price:305000000,fee:15000000,down:25,due:'۳۰ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
+const defaults={basePrice:290000000,price:305000000,fee:15000000,down:25,due:'۲۹ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',schedule:[
 {date:'۱ تیر ۱۴۰۶',pct:10},{date:'۱ دی ۱۴۰۶',pct:10},{date:'۱ تیر ۱۴۰۷',pct:10},{date:'۱ دی ۱۴۰۷',pct:10},{date:'۱ تیر ۱۴۰۸',pct:10},{date:'۱ دی ۱۴۰۸',pct:10},{date:'۱ تیر ۱۴۰۹',pct:15}]};
 const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
