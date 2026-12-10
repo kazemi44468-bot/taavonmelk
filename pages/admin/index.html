@@ -812,8 +812,9 @@ async function connectRonikaCentral(){
   render();
   const homeLeadStat=document.querySelector('#homeView #statLeads');
   if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
-  message.textContent='اتصال به پایگاه داده مرکزی برقرار شد؛ '+fmt(leads.length)+' درخواست از سرور دریافت شد. فهرست زیر مستقیماً از دیتابیس خوانده شده است.';
- }catch(error){ronikaDbConnected=false;message.textContent='اتصال مرکزی برقرار نشد: '+(error.message||'خطای ارتباط با سرور');}
+  $('dbConnectionState').textContent='متصل؛ '+fmt(leads.length)+' درخواست در دیتابیس ثبت شده است.';
+  message.textContent='اتصال به پایگاه داده عملیاتی برقرار شد؛ '+fmt(leads.length)+' درخواست از همان دیتابیسی دریافت شد که فرم عمومی در آن ثبت می‌کند.';
+ }catch(error){ronikaDbConnected=false;$('dbConnectionState').textContent='قطع یا ناموفق';message.textContent='اتصال مرکزی برقرار نشد: '+(error.message||'خطای ارتباط با سرور');}
  finally{button.disabled=false;button.textContent='اتصال به بانک مرکزی و دریافت درخواست‌ها';}
 }
 
