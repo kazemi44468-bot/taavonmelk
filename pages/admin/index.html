@@ -457,7 +457,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <button class="admin-btn" id="connectRonikaDb">دریافت درخواست‌ها و تنظیمات از دیتابیس</button>
 <button class="admin-btn danger" id="clearDbConfig">پاک‌کردن رمز از این نشست</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
-<div class="admin-alert" style="margin-top:14px">برای محافظت از عملیات راه‌اندازی، پوشه <b>api/db-setup</b> باید در cPanel از مسیر Directory Privacy با نام کاربری و رمز مستقل محافظت شود. هنگام اولین ذخیره، مرورگر پنجره ورود این حفاظت را نمایش می‌دهد. آزمون اتصال با همان تابع <b>ronika_db()</b> انجام می‌شود که API ثبت درخواست‌ها استفاده می‌کند.</div>
+<div class="admin-alert" style="margin-top:14px">برای محافظت از عملیات راه‌اندازی، پوشه <b>api/db-setup</b> باید در cPanel از مسیر Directory Privacy با نام کاربری و رمز مستقل محافظت شود. هنگام ذخیره یا ورود مجدد امن، مرورگر پنجره ورود این حفاظت را نمایش می‌دهد. رمز دیتابیس فقط برای اتصال استفاده می‌شود و رمز ورود مدیر نیست. آزمون اتصال با همان تابع <b>ronika_db()</b> انجام می‌شود که API ثبت درخواست‌ها استفاده می‌کند.</div>
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
@@ -793,18 +793,24 @@ const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){ret
 let settings={...defaults},leads=[],dbPasswordDraft='';
 let ronikaDbConnected=false;
 async function ronikaApi(action,extra={}){
- const password=dbPasswordDraft||$('dbPassword').value;
- if(!password)throw new Error('ابتدا رمز دیتابیس را وارد کنید.');
  const endpoint=new URL('../../api/ronika.php',location.href);
- const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json','X-Ronika-Admin-Password':password},body:JSON.stringify({action,...extra}),credentials:'same-origin',cache:'no-store'});
+ const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),credentials:'same-origin',cache:'no-store'});
  const data=await response.json().catch(()=>null);
  if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای API (HTTP '+response.status+').'));
+ return data;
+}
+async function authorizeRonikaAdmin(){
+ const endpoint=new URL('../../api/db-setup/index.php',location.href);
+ const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'authorize'}),credentials:'same-origin',cache:'no-store'});
+ const data=await response.json().catch(()=>null);
+ if(!response.ok||!data?.ok)throw new Error(data?.message||('ورود امن ناموفق بود (HTTP '+response.status+').'));
  return data;
 }
 async function connectRonikaCentral(){
  const button=$('connectRonikaDb'),message=$('dbConfigMsg');button.disabled=true;button.textContent='در حال دریافت اطلاعات مرکزی…';
  try{
-  const [leadResult,settingsResult]=await Promise.all([ronikaApi('admin_list'),ronikaApi('admin_settings_get')]);
+  await authorizeRonikaAdmin();
+ const [leadResult,settingsResult]=await Promise.all([ronikaApi('admin_list'),ronikaApi('admin_settings_get')]);
   leads=Array.isArray(leadResult.leads)?leadResult.leads:[];
   const serverSettings=settingsResult.settings&&typeof settingsResult.settings==='object'?settingsResult.settings:null;
   const legacySettings=get(SETTINGS,null);
@@ -1047,7 +1053,8 @@ $('testDbConnection').onclick=async()=>{
  }
  $('testDbConnection').disabled=true;$('testDbConnection').textContent='در حال آزمون اتصال...';$('dbConfigMsg').textContent='در حال آزمون اتصال با تنظیمات واقعی سرور...';
  try{
-  const result=await ronikaApi('connection_status');
+  await authorizeRonikaAdmin();
+ const result=await ronikaApi('connection_status');
   const c=result.connection||{};
   $('dbConnectionState').textContent='متصل؛ دیتابیس: '+(c.database||'نامشخص')+'؛ نسخه سرور: '+(c.serverVersion||'نامشخص')+'؛ درخواست‌های ثبت‌شده: '+fmt(result.leadsCount||0);
   $('dbLastTest').textContent=c.lastTestAt?new Date(c.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
