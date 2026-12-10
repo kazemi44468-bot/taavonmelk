@@ -65,7 +65,7 @@ try {
         updated_at DATETIME NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-    $adminActions = ['admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
+    $adminActions = ['connection_status', 'admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
     if (in_array($action, $adminActions, true)) {
         $configuredPassword = (string)($config['password'] ?? '');
         $providedPassword = (string)($_SERVER['HTTP_X_RONIKA_ADMIN_PASSWORD'] ?? '');
@@ -73,6 +73,22 @@ try {
             $db->close();
             api_reply(401, ['ok' => false, 'code' => 'ADMIN_AUTH_REQUIRED', 'message' => 'رمز دیتابیس برای دسترسی مدیریتی وارد نشده یا صحیح نیست.']);
         }
+    }
+
+    if ($action === 'connection_status') {
+        $info = $db->query('SELECT DATABASE() AS database_name, VERSION() AS server_version')->fetch_assoc();
+        $countRow = $db->query('SELECT COUNT(*) AS total FROM ronika_leads')->fetch_assoc();
+        $db->close();
+        api_reply(200, [
+            'ok' => true,
+            'connection' => [
+                'database' => (string)($info['database_name'] ?? ''),
+                'serverVersion' => (string)($info['server_version'] ?? ''),
+                'charset' => 'utf8mb4'
+            ],
+            'leadsCount' => (int)($countRow['total'] ?? 0),
+            'message' => 'اتصال API رونیکا به همان پایگاه داده عملیاتی با موفقیت برقرار است.'
+        ]);
     }
 
     if ($action === 'submit') {
