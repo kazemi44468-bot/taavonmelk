@@ -17,7 +17,7 @@ function setup_https(): bool {
         || strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0])) === 'https');
 }
 function setup_require_directory_auth(): void {
-    $user = trim((string)($_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? ''));
+    $user = trim((string)($_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? $_SERVER['PHP_AUTH_USER'] ?? ''));
     if ($user === '') {
         header('WWW-Authenticate: Basic realm="Ronika Database Setup", charset="UTF-8"');
         setup_reply(401, ['ok' => false, 'code' => 'SETUP_AUTH_REQUIRED', 'message' => 'برای ورود امن، پوشه api/db-setup باید در cPanel با Directory Privacy محافظت شود.']);
