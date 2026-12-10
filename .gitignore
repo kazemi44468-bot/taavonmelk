@@ -1,0 +1,5 @@
+# Credentials and runtime-only configuration
+/api/config.local.php
+/api/config.local.php.tmp-*
+/api/db-setup/.htaccess
+/api/db-setup/.htpasswd
