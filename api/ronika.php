@@ -209,6 +209,19 @@ try {
     api_reply(400, ['ok' => false, 'message' => 'عملیات درخواستی شناخته نشد.']);
 } catch (Throwable $error) {
     if (isset($db) && $db instanceof mysqli) { try { $db->close(); } catch (Throwable $ignored) {} }
-    error_log('Ronika API error: ' . $error->getMessage());
-    api_reply(500, ['ok' => false, 'message' => 'خطای سرور هنگام کار با پایگاه داده رخ داد. گزارش خطا در error log هاست ثبت شد.']);
+    $detail = $error->getMessage();
+    error_log('Ronika API error: ' . $detail);
+    $publicMessage = 'عملیات پایگاه داده ناموفق بود. گزارش فنی در error log هاست ثبت شد.';
+    if (stripos($detail, 'Access denied') !== false) {
+        $publicMessage = 'اتصال به سرور برقرار شد، اما کاربر دیتابیس اجازه ورود ندارد؛ رمز و دسترسی کاربر به همین دیتابیس را در cPanel بررسی کنید.';
+    } elseif (stripos($detail, 'Unknown database') !== false) {
+        $publicMessage = 'نام دیتابیس در config.local.php پیدا نشد؛ نام کامل دیتابیس هاست را بررسی کنید.';
+    } elseif (stripos($detail, 'Connection refused') !== false || stripos($detail, 'No such file or directory') !== false) {
+        $publicMessage = 'سرویس دیتابیس در میزبان یا درگاه تعریف‌شده پاسخ نمی‌دهد؛ Host و Port در config.local.php را بررسی کنید.';
+    } elseif (stripos($detail, 'getaddrinfo') !== false || stripos($detail, 'php_network_getaddresses') !== false) {
+        $publicMessage = 'نام میزبان دیتابیس قابل شناسایی نیست؛ مقدار Host در config.local.php را بررسی کنید.';
+    } elseif (stripos($detail, 'config.local.php') !== false) {
+        $publicMessage = 'فایل محرمانه config.local.php موجود یا معتبر نیست؛ مسیر و ساختار آن را بررسی کنید.';
+    }
+    api_reply(500, ['ok' => false, 'code' => 'DATABASE_OPERATION_FAILED', 'message' => $publicMessage]);
 }
