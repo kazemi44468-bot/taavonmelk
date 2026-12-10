@@ -449,7 +449,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="رمز هاست را وارد کنید" autocomplete="new-password"></label>
 <label class="field">کدگذاری اتصال<select id="dbCharset"><option value="utf8mb4" selected>utf8mb4</option></select></label>
 </div>
-<button class="admin-btn secondary" id="checkDbHost">بررسی آمادگی هاست</button><button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی</button><button class="admin-btn" id="connectRonikaDb">اتصال به بانک مرکزی و دریافت درخواست‌ها</button><button class="admin-btn secondary" id="importLocalRonikaLeads">انتقال درخواست‌های قدیمی این مرورگر</button><button class="admin-btn secondary" id="saveDbConfig">ذخیره مشخصات غیرمحرمانه در این مرورگر</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
+<button class="admin-btn secondary" id="checkDbHost">بررسی آمادگی هاست</button><button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی</button><button class="admin-btn" id="connectRonikaDb">اتصال به بانک مرکزی و دریافت درخواست‌ها</button><button class="admin-btn secondary" id="importLocalRonikaLeads">انتقال درخواست‌های قدیمی این مرورگر</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن فیلدهای اتصال</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
 <div class="admin-alert" style="margin-top:14px">ابتدا اجرای PHP و HTTPS را بررسی و سپس رمز دیتابیس را وارد کنید. رمز فقط در حافظه همین صفحه باقی می‌ماند و برای آزمون اتصال و عملیات مدیریتی روی HTTPS ارسال می‌شود؛ در localStorage یا فایل پشتیبان ذخیره نمی‌شود. بعد از آزمون موفق، «اتصال به بانک مرکزی و دریافت درخواست‌ها» را بزنید. تنظیمات دائمی اتصال فقط از فایل محرمانه api/config.local.php روی هاست خوانده می‌شود.</div>
 </div>
@@ -1019,11 +1019,6 @@ $('testDbConnection').onclick=async()=>{
  }catch(error){$('dbConfigMsg').textContent='اتصال برقرار نشد: '+(error.message||'خطای ارتباط با API');}
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی';}
  };
-$('saveDbConfig').onclick=()=>{
- const profile={host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim()};
- if(!profile.host||!profile.name||!profile.user||profile.port<1||profile.port>65535){$('dbConfigMsg').textContent='میزبان، پورت معتبر، نام دیتابیس و نام کاربری را کامل کنید.';return;}
- $('dbConfigMsg').textContent='اطلاعات اتصال در مرورگر ذخیره نمی‌شود. تنظیمات واقعی و محرمانه اتصال باید فقط در فایل api/config.local.php روی هاست ثبت شود.';
-};
 $('clearDbConfig').onclick=()=>{if(confirm('فیلدهای اتصال از این صفحه پاک شوند؟')){$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='فیلدهای اتصال پاک شدند؛ هیچ مشخصاتی در مرورگر ذخیره نشده بود.';}};
 $('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:4,settings:settings,leads:leads,contractTemplate:getTemplate(),exportedAt:new Date().toISOString()},null,2),'application/json');
 $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
