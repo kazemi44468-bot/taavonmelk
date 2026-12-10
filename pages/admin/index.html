@@ -452,7 +452,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="field"><b>آخرین آزمون موفق</b><div id="dbLastTest" class="admin-foot">هنوز ثبت نشده است.</div></div>
 </div>
 <button class="admin-btn" id="saveDbConfig">آزمون، ذخیره و فعال‌سازی اتصال</button>
-<button class="admin-btn secondary" id="checkDbHost">بررسی اجرای PHP و API</button>
+<button class="admin-btn secondary" id="checkDbHost">بررسی اتصال واقعی دیتابیس</button>
 <button class="admin-btn secondary" id="testDbConnection">آزمون مجدد اتصال فعال</button>
 <button class="admin-btn" id="connectRonikaDb">دریافت درخواست‌ها و تنظیمات از دیتابیس</button>
 <button class="admin-btn danger" id="clearDbConfig">پاک‌کردن رمز از این نشست</button>
@@ -1032,18 +1032,25 @@ $('checkDbHost').onclick=async()=>{
   const response=await fetch(dbHealthUrl.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
   const raw=await response.text();
   let result=null;try{result=JSON.parse(raw)}catch(e){}
-  if(response.ok&&result&&result.ok===true&&result.php===true){
-   $('dbConfigMsg').textContent='آمادگی اولیه تأیید شد: PHP فعال است و مسیر API پاسخ معتبر می‌دهد. این بررسی هنوز اتصال دیتابیس را تأیید نمی‌کند.';
+  if(response.ok&&result&&result.ok===true&&result.dbConnected===true){
+   $('dbConnectionState').textContent='متصل به دیتابیس مرکزی سرور';
+   $('dbConfigMsg').textContent='تأیید شد: اتصال واقعی دیتابیس روی هاست برقرار است. ثبت سفارش از تمام دستگاه‌ها به همین بانک مرکزی می‌رود.';
+  }else if(response.ok&&result&&result.code==='CONFIG_MISSING'){
+   $('dbConnectionState').textContent='تنظیمات مرکزی روی هاست نصب نشده است';
+   $('dbConfigMsg').textContent='فایل api/config.local.php روی هاست وجود ندارد؛ تا نصب آن، ثبت سفارش از هیچ دستگاهی در دیتابیس مرکزی ذخیره نمی‌شود.';
+  }else if(response.ok&&result&&result.code==='DB_CONNECTION_FAILED'){
+   $('dbConnectionState').textContent='تنظیمات موجود است؛ اتصال دیتابیس ناموفق است';
+   $('dbConfigMsg').textContent=result.message||'نام دیتابیس، کاربر، رمز و مجوز دسترسی را در cPanel بررسی کنید.';
   }else if(response.status===404){
    $('dbConfigMsg').textContent='فایل API در مسیر مورد انتظار پیدا نشد: '+dbHealthUrl.pathname+'؛ پوشه api باید کنار پوشه pages قرار داشته باشد.';
   }else if(!result){
-   $('dbConfigMsg').textContent='پاسخ API قابل شناسایی نیست؛ احتمالاً PHP اجرا نمی‌شود یا سرور به‌جای JSON یک صفحه HTML برمی‌گرداند. اجرای PHP و مسیر فایل health.php را بررسی کنید.';
+   $('dbConfigMsg').textContent='پاسخ API قابل شناسایی نیست؛ احتمالاً PHP اجرا نمی‌شود یا سرور به‌جای JSON یک صفحه HTML برمی‌گرداند.';
   }else{
-   $('dbConfigMsg').textContent=result.message||('پاسخ هاست دریافت شد (HTTP '+response.status+'). فایل PHP و تنظیمات هاست را بررسی کنید.');
+   $('dbConfigMsg').textContent=result.message||('پاسخ هاست دریافت شد (HTTP '+response.status+').');
   }
  }catch(error){
-  $('dbConfigMsg').textContent='ارتباط با API برقرار نشد. بررسی کنید پوشه api در کنار pages بارگذاری شده و دامنه با HTTPS در دسترس است. جزئیات: '+(error.message||'خطای شبکه');
- }finally{$('checkDbHost').disabled=false;$('checkDbHost').textContent='بررسی آمادگی هاست';}
+  $('dbConfigMsg').textContent='ارتباط با API برقرار نشد. مسیر پوشه api و HTTPS را بررسی کنید. جزئیات: '+(error.message||'خطای شبکه');
+ }finally{$('checkDbHost').disabled=false;$('checkDbHost').textContent='بررسی اتصال واقعی دیتابیس';}
 };
 $('testDbConnection').onclick=async()=>{
  if(window.location.protocol!=='https:'){
