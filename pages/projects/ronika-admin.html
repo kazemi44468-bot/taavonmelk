@@ -245,7 +245,8 @@ function render(){
  $('monthEnabled').value=String(pp.monthly.enabled!==false);$('monthStart').value=(pp.monthly.start==='۱۴۰۵/۱۲/۰۱'?'۱۴۰۵/۱۲/۰۱':'۱۴۰۵/۱۱/۰۱');$('monthEnd').value=pp.monthly.end||defaults.paymentPlans.monthly.end;renderPlanPreview();
  renderPlanPreview();
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'});
- $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'';$('dbUser').value=db.user||'';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
+ const savedDbName=db.name==='taavonmelkweb_runik'?'':(db.name||''),savedDbUser=db.user==='taavonmelkweb_runik'?'':(db.user||'');
+ $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=savedDbName;$('dbUser').value=savedDbUser;$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
  const ct=get(CONTRACT_TEMPLATE,{});$('contractTitle').value=ct.title||'پیش‌نویس توافق‌نامه خرید توکن متری';$('contractSeller').value=ct.seller||'';$('contractSellerId').value=ct.sellerId||'';$('contractRepresentative').value=ct.representative||'';$('contractAddress').value=ct.address||'';$('contractDispute').value=ct.dispute||'طبق توافق و بررسی حقوقی';if(ct.terms)$('contractTerms').value=ct.terms;
  
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
