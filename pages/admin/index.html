@@ -805,7 +805,7 @@ async function connectRonikaCentral(){
   settings=serverSettings?{...defaults,...serverSettings}:{...defaults,...(legacySettings&&typeof legacySettings==='object'?legacySettings:{})};
   const legacyTemplate=get(CONTRACT_TEMPLATE,null);
   if(!settings.contractTemplate&&legacyTemplate&&typeof legacyTemplate==='object')settings.contractTemplate=legacyTemplate;
-  const migratedDefaultPrice=Number(settings.price)===305000000&&Number(settings.basePrice||settings.price)===305000000;
+  const migratedDefaultPrice=Number(settings.price)===305000000&&(!serverSettings||!Object.prototype.hasOwnProperty.call(serverSettings,'basePrice')||Number(serverSettings.basePrice)===305000000);
   if(migratedDefaultPrice){settings.price=339000000;settings.basePrice=339000000;settings.fee=0;}
   if(!serverSettings||migratedDefaultPrice||(!serverSettings.contractTemplate&&settings.contractTemplate)){
    settings.updatedAt=settings.updatedAt||new Date().toISOString();
