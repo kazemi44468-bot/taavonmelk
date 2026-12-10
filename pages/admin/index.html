@@ -873,7 +873,7 @@ function saveTemplate(){
 }
 $('saveContractTemplate').onclick=saveTemplate;
 $('previewContractTemplate').onclick=()=>{saveTemplate();const t=getTemplate();showContract(null,t);};
-function showContract(lead,t){
+async function showContract(lead,t){
  const seller=t.seller||'........................................';
  const buyer=lead?lead.name:'........................................';
  const phone=lead?lead.phone:'........................................';
@@ -885,10 +885,10 @@ function showContract(lead,t){
  activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||'پیش‌نویس توافق‌نامه خرید توکن متری')+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>۱. مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | کد ملی: '+esc(lead?.nationalId||'................................')+' | تاریخ تولد: '+esc(lead?.birthDate||'................................')+' | شماره تماس: '+esc(phone)+'</p><p>نشانی متقاضی: '+esc(lead?.address||'................................')+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>۲. موضوع و مشخصات درخواست</h3><p>درخواست خرید '+fmt(tokens)+' توکن، معادل '+fmt(lead?.meters||tokens)+' مترمربع، در پروژه رونیکای دردشت. مشخصات ثبتی، محل دقیق، حقوق قابل انتقال و نحوه تخصیص باید در سند نهایی به‌طور کامل تعیین شود.</p><h3>۳. مبلغ و برنامه پرداخت</h3><p>قیمت هر توکن: '+fmt(base)+' تومان.</p><p>مبلغ کل برآوردی این درخواست: '+fmt(total)+' تومان | پیش‌پرداخت نقدی: '+fmt(initial)+' تومان.</p><table>'+paymentRows+'</table><h3>۴. شروط و توضیحات</h3>'+terms+'<h3>۵. حل اختلاف و نشانی ابلاغ</h3><p>مرجع حل اختلاف و شیوه ابلاغ: '+esc(t.dispute||'طبق توافق طرفین و قوانین لازم‌الاجرا')+'</p><p><b>تذکر وضعیت سند:</b> این نسخه پیش‌نویس اولیه برای بررسی و تکمیل است و تا زمان احراز اختیار فروشنده، بررسی مستندات، تکمیل مشخصات حقوقی و امضای نسخه نهایی، به‌تنهایی تعهد قطعی انتقال مالکیت یا رسید پرداخت محسوب نمی‌شود.</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
  $('contractPreviewBody').innerHTML=activeContractHtml;
  $('contractPreviewModal').classList.remove('admin-hidden');
- if(lead){const all=get(CONTRACTS,{});all[lead.id]={html:activeContractHtml,updatedAt:new Date().toISOString(),status:'پیش‌نویس'};put(CONTRACTS,all);lead.contractStatus='پیش‌نویس';lead.contractUpdatedAt=new Date().toISOString();put(LEADS,leads);render();$('leadContractStatus').value='پیش‌نویس';$('leadActionMsg').textContent='پیش‌نویس اختصاصی ایجاد شد و در این مرورگر نگهداری می‌شود.';}
+ if(lead){if(!ronikaDbConnected){$('leadActionMsg').textContent='برای ثبت پیش‌نویس در پرونده مرکزی، ابتدا به بانک مرکزی متصل شوید.';return;}lead.contractStatus='پیش‌نویس';lead.contractUpdatedAt=new Date().toISOString();lead.contractHtml=activeContractHtml;try{await ronikaApi('admin_update',{lead});$('leadContractStatus').value='پیش‌نویس';$('leadActionMsg').textContent='پیش‌نویس و وضعیت قرارداد در پایگاه داده مرکزی ذخیره شد.';render();}catch(error){$('leadActionMsg').textContent='ذخیره پیش‌نویس در سرور ناموفق بود: '+error.message;}}
 }
-$('createLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;showContract(lead,getTemplate());};
-$('printLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;showContract(lead,getTemplate());setTimeout(printContract,80);};
+$('createLeadContract').onclick=async()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;await showContract(lead,getTemplate());};
+$('printLeadContract').onclick=async()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;await showContract(lead,getTemplate());setTimeout(printContract,80);};
 $('printContractPreview').onclick=printContract;
 function printContract(){
  const w=window.open('','_blank');if(!w){alert('مرورگر بازشدن پنجره چاپ را مسدود کرده است.');return;}
