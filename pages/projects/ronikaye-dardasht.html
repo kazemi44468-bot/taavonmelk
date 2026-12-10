@@ -360,7 +360,7 @@ try{
   localStorage.setItem('taavonmelk_ronika_settings_v1',JSON.stringify(cfg));
  }
 }catch(e){}
-const price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=25;
+let price=Number(cfg.price)>0?Number(cfg.price):defaults.price, down=Number(cfg.down)||25;
 const jalaliDigits=s=>String(s||'').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
 const jalaliText=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const dateParts=s=>{const m=jalaliDigits(s).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null;};
@@ -411,6 +411,13 @@ function calc(){
 }
 $('tokenCount').addEventListener('input',calc);$('tokenCount').addEventListener('change',calc);$('tokenCount').addEventListener('keyup',calc);
 $('leadPaymentPlan').addEventListener('change',()=>{selectedPlan=$('leadPaymentPlan').value;renderPaymentPlans();});calc();
+const ronikaApiUrl=new URL('../../api/ronika.php',location.href);
+fetch(ronikaApiUrl.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'public_settings'}),credentials:'same-origin',cache:'no-store'})
+ .then(r=>r.json().then(data=>({ok:r.ok,data}))).then(({ok,data})=>{
+  if(!ok||!data?.ok||!data.settings)return;
+  cfg={...cfg,...data.settings};price=Number(cfg.price)>0?Number(cfg.price):(Number(cfg.basePrice)||defaults.price);down=Number(cfg.down)>0?Number(cfg.down):25;calc();
+ }).catch(()=>{});
+
 document.querySelectorAll('.ronika-tab').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.tab)));
 window.addEventListener('storage',e=>{if(e.key==='taavonmelk_ronika_settings_v1')location.reload();});
 function activate(key){
@@ -439,37 +446,33 @@ function validJalaliDate(value){
  const leap=[1,5,9,13,17,22,26,30].includes(year%33),maxDay=month<=6?31:month<=11?30:(leap?30:29);
  return month>=1&&month<=12&&day>=1&&day<=maxDay&&year<=1405;
 }
-leadForm.addEventListener('submit',e=>{
+leadForm.addEventListener('submit',async e=>{
  e.preventDefault();
  const d=new FormData(leadForm),nationalId=digits(d.get('nationalId'));let phone=digits(d.get('phone'));if(phone.startsWith('98')&&phone.length===12)phone='0'+phone.slice(2);else if(phone.length===10&&phone.startsWith('9'))phone='0'+phone;
- const nationalInput=leadForm.elements.namedItem('nationalId'),birthInput=leadForm.elements.namedItem('birthDate'),phoneInput=leadForm.elements.namedItem('phone');
+ const nationalInput=leadForm.elements.namedItem('nationalId'),birthField=leadForm.elements.namedItem('birthDate'),phoneInput=leadForm.elements.namedItem('phone');
  nationalInput.setCustomValidity(validIranNationalId(nationalId)?'':'کد ملی واردشده معتبر نیست.');
- birthInput.setCustomValidity(validJalaliDate(d.get('birthDate'))?'':'تاریخ تولد را به‌صورت شمسی و با قالب سال/ماه/روز وارد کنید.');
+ birthField.setCustomValidity(validJalaliDate(d.get('birthDate'))?'':'تاریخ تولد را به‌صورت شمسی و با قالب سال/ماه/روز وارد کنید.');
  phoneInput.setCustomValidity(/^09\d{9}$/.test(phone)?'':'شماره همراه باید ۱۱ رقم و با ۰۹ شروع شود.');
  if(!leadForm.reportValidity())return;
- const lead={
-  id:'R'+Date.now(),createdAt:new Date().toISOString(),
-  name:String(d.get('name')||'').trim(),nationalId,birthDate:String(d.get('birthDate')||'').trim(),
-  address:String(d.get('address')||'').trim(),phone,
-  tokens:Number(d.get('tokens')||0),meters:Number(d.get('tokens')||0),
-  paymentPlan:String(d.get('paymentPlan')||selectedPlan),
-  paymentPlanSnapshot:{name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[String(d.get('paymentPlan')||selectedPlan)],downPaymentPct:down,totalAmount:Number(d.get('tokens')||0)*price,downPaymentAmount:Math.round(Number(d.get('tokens')||0)*price*down/100),installments:buildPlan(String(d.get('paymentPlan')||selectedPlan),Number(d.get('tokens')||0)*price,String(d.get('paymentPlan')||selectedPlan)==='monthly'?monthlyStartChoice:undefined),monthlyStart:String(d.get('paymentPlan')||selectedPlan)==='monthly'?monthlyStartChoice:null,requiresCheck:String(d.get('paymentPlan')||selectedPlan)==='semiannual'},
-  request:String(d.get('request')||''),channel:String(d.get('channel')||''),
-  details:String(d.get('details')||''),decision:'بررسی‌نشده',contractStatus:'تنظیم‌نشده',history:[]
- };
- if(!lead.tokens||lead.tokens<1){leadForm.elements.namedItem('tokens').setCustomValidity('تعداد توکن باید حداقل یک باشد.');leadForm.reportValidity();return;}
+ const tokenCount=Number(d.get('tokens')||0);
+ if(!tokenCount||tokenCount<1){leadForm.elements.namedItem('tokens').setCustomValidity('تعداد توکن باید حداقل یک باشد.');leadForm.reportValidity();return;}
+ const planKey=String(d.get('paymentPlan')||selectedPlan);
+ const lead={name:String(d.get('name')||'').trim(),nationalId,birthDate:String(d.get('birthDate')||'').trim(),address:String(d.get('address')||'').trim(),phone,tokens:tokenCount,meters:tokenCount,paymentPlan:planKey,paymentPlanSnapshot:{name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[planKey],downPaymentPct:down,totalAmount:tokenCount*price,downPaymentAmount:Math.round(tokenCount*price*down/100),installments:buildPlan(planKey,tokenCount*price,planKey==='monthly'?monthlyStartChoice:undefined),monthlyStart:planKey==='monthly'?monthlyStartChoice:null,requiresCheck:planKey==='semiannual'},request:String(d.get('request')||''),channel:String(d.get('channel')||''),details:String(d.get('details')||'')};
+ const submitButton=leadForm.querySelector('[type="submit"]'),oldLabel=submitButton.textContent;submitButton.disabled=true;submitButton.textContent='در حال ثبت امن درخواست…';
+ let notice=leadForm.querySelector('.ronika-submit-notice');if(notice)notice.remove();
  try{
-  const key='taavonmelk_ronika_leads_v1';
-  const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(lead);localStorage.setItem(key,JSON.stringify(all));
- }catch(err){
-  const notice=document.createElement('p');notice.className='ronika-note';notice.textContent='ذخیره درخواست در این مرورگر ممکن نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید و دوباره تلاش کنید.';leadForm.appendChild(notice);return;
- }
- let url='';
- if(lead.channel==='پیام‌رسان بله')url='https://ble.ir/09394384241';
- if(lead.channel==='پیام‌رسان ایتا')url='https://eitaa.com/09394384241';
- if(url)window.open(url,'_blank','noopener');
- leadForm.reset();syncLeadMeters();
- const notice=document.createElement('p');notice.className='ronika-note';notice.setAttribute('role','status');notice.textContent='درخواست پیش‌ثبت‌نام شما در حافظه همین مرورگر ثبت شد. اطلاعات ثبت‌شده از پنل مدیریت رونیکا در همین مرورگر قابل مشاهده است؛ برای ثبت مرکزی و دسترسی از دستگاه‌های دیگر، اتصال سرور لازم است.';leadForm.appendChild(notice);
+  if(location.protocol!=='https:')throw new Error('برای ارسال امن اطلاعات هویتی، صفحه باید با HTTPS باز شود.');
+  const apiUrl=new URL('../../api/ronika.php',location.href);
+  const response=await fetch(apiUrl.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',lead}),credentials:'same-origin',cache:'no-store'});
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result?.ok)throw new Error(result?.message||'ثبت درخواست در سرور انجام نشد. تنظیمات PHP و دیتابیس هاست را بررسی کنید.');
+  let url='';if(lead.channel==='پیام‌رسان بله')url='https://ble.ir/09394384241';if(lead.channel==='پیام‌رسان ایتا')url='https://eitaa.com/09394384241';
+  leadForm.reset();syncLeadMeters();calc();
+  notice=document.createElement('p');notice.className='ronika-note ronika-submit-notice';notice.setAttribute('role','status');notice.textContent='درخواست شما با موفقیت در پایگاه داده مرکزی ثبت شد. کد رهگیری: '+result.id+'؛ این درخواست از پنل مدیریت متصل به همین دیتابیس قابل مشاهده است.';leadForm.appendChild(notice);
+  if(url)window.open(url,'_blank','noopener');
+ }catch(error){
+  notice=document.createElement('p');notice.className='ronika-note ronika-submit-notice';notice.setAttribute('role','alert');notice.textContent='درخواست ثبت نشد و اطلاعاتی در مرورگر ذخیره نشده است. '+(error.message||'ارتباط با سرور برقرار نشد.');leadForm.appendChild(notice);
+ }finally{submitButton.disabled=false;submitButton.textContent=oldLabel;}
 });
 const hash=(location.hash||'').replace('#','');
 if(['intro','catalog','calculator','schedule','register','transfer','contact'].includes(hash))activate(hash);
