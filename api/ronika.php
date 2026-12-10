@@ -1,0 +1,197 @@
+<?php
+declare(strict_types=1);
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
+
+function api_reply(int $status, array $data): never {
+    http_response_code($status);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+function api_json(array $value): string {
+    return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    api_reply(405, ['ok' => false, 'message' => 'فقط درخواست POST مجاز است.']);
+}
+$forwardedProto = strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+$cfVisitor = json_decode((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), true);
+$isHttps = ((!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || (string)($_SERVER['SERVER_PORT'] ?? '') === '443'
+    || strtolower((string)($_SERVER['REQUEST_SCHEME'] ?? '')) === 'https'
+    || $forwardedProto === 'https'
+    || (is_array($cfVisitor) && strtolower((string)($cfVisitor['scheme'] ?? '')) === 'https'));
+if (!$isHttps) api_reply(400, ['ok' => false, 'code' => 'HTTPS_REQUIRED', 'message' => 'برای ثبت امن اطلاعات، سایت باید با HTTPS باز شود.']);
+
+$origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+if ($origin !== '') {
+    $originHost = strtolower((string)(parse_url($origin, PHP_URL_HOST) ?? ''));
+    $requestHost = strtolower((string)(parse_url('//' . (string)($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST) ?? ''));
+    if ($originHost === '' || $requestHost === '' || !hash_equals($requestHost, $originHost)) {
+        api_reply(403, ['ok' => false, 'message' => 'مبدأ درخواست معتبر نیست.']);
+    }
+}
+$contentType = strtolower((string)($_SERVER['CONTENT_TYPE'] ?? ''));
+if (strpos($contentType, 'application/json') === false) api_reply(415, ['ok' => false, 'message' => 'نوع داده ارسالی معتبر نیست.']);
+$raw = file_get_contents('php://input');
+if ($raw === false || strlen($raw) > 1048576) api_reply(413, ['ok' => false, 'message' => 'حجم اطلاعات ارسالی بیش از حد مجاز است.']);
+$input = json_decode($raw ?: '', true);
+if (!is_array($input)) api_reply(400, ['ok' => false, 'message' => 'ساختار اطلاعات ارسالی معتبر نیست.']);
+$action = (string)($input['action'] ?? '');
+
+try {
+    $configPath = __DIR__ . '/config.local.php';
+    if (!is_file($configPath)) api_reply(503, ['ok' => false, 'code' => 'CONFIG_MISSING', 'message' => 'تنظیمات محرمانه اتصال دیتابیس روی هاست نصب نشده است.']);
+    $config = require $configPath;
+    if (!is_array($config)) api_reply(503, ['ok' => false, 'message' => 'فایل تنظیمات دیتابیس معتبر نیست.']);
+
+    require_once __DIR__ . '/db.php';
+    $db = ronika_db();
+
+    $db->query("CREATE TABLE IF NOT EXISTS ronika_leads (
+        id VARCHAR(48) NOT NULL PRIMARY KEY,
+        created_at DATETIME NOT NULL,
+        updated_at DATETIME NOT NULL,
+        payload LONGTEXT NOT NULL,
+        INDEX idx_ronika_created (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $db->query("CREATE TABLE IF NOT EXISTS ronika_settings (
+        setting_key VARCHAR(64) NOT NULL PRIMARY KEY,
+        payload LONGTEXT NOT NULL,
+        updated_at DATETIME NOT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $adminActions = ['admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
+    if (in_array($action, $adminActions, true)) {
+        $configuredPassword = (string)($config['password'] ?? '');
+        $providedPassword = (string)($_SERVER['HTTP_X_RONIKA_ADMIN_PASSWORD'] ?? '');
+        if ($configuredPassword === '' || $providedPassword === '' || !hash_equals($configuredPassword, $providedPassword)) {
+            $db->close();
+            api_reply(401, ['ok' => false, 'code' => 'ADMIN_AUTH_REQUIRED', 'message' => 'رمز دیتابیس برای دسترسی مدیریتی وارد نشده یا صحیح نیست.']);
+        }
+    }
+
+    if ($action === 'submit') {
+        $lead = $input['lead'] ?? null;
+        if (!is_array($lead)) { $db->close(); api_reply(400, ['ok' => false, 'message' => 'اطلاعات متقاضی ناقص است.']); }
+        $name = trim((string)($lead['name'] ?? ''));
+        $nationalId = preg_replace('/\D+/', '', (string)($lead['nationalId'] ?? ''));
+        $phone = preg_replace('/\D+/', '', (string)($lead['phone'] ?? ''));
+        $tokens = (int)($lead['tokens'] ?? 0);
+        if ($name === '' || !preg_match('/^\d{10}$/', $nationalId) || !preg_match('/^09\d{9}$/', $phone) || $tokens < 1) {
+            $db->close();
+            api_reply(422, ['ok' => false, 'message' => 'نام، کد ملی، شماره همراه یا تعداد توکن معتبر نیست.']);
+        }
+        $id = 'R' . strtoupper(bin2hex(random_bytes(6)));
+        $lead['id'] = $id;
+        $lead['createdAt'] = date('c');
+        $lead['decision'] = 'بررسی‌نشده';
+        $lead['contractStatus'] = 'تنظیم‌نشده';
+        $lead['history'] = [];
+        $payload = api_json($lead);
+        $now = date('Y-m-d H:i:s');
+        $stmt = $db->prepare('INSERT INTO ronika_leads (id, created_at, updated_at, payload) VALUES (?, ?, ?, ?)');
+        $stmt->bind_param('ssss', $id, $now, $now, $payload);
+        $stmt->execute();
+        $stmt->close();
+        $db->close();
+        api_reply(201, ['ok' => true, 'id' => $id, 'createdAt' => $lead['createdAt'], 'message' => 'درخواست در پایگاه داده مرکزی ثبت شد.']);
+    }
+
+    if ($action === 'public_settings') {
+        $stmt = $db->prepare("SELECT payload FROM ronika_settings WHERE setting_key='project' LIMIT 1");
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        $db->close();
+        $settings = $row ? json_decode((string)$row['payload'], true) : null;
+        api_reply(200, ['ok' => true, 'settings' => is_array($settings) ? $settings : null]);
+    }
+
+    if ($action === 'admin_list') {
+        $result = $db->query('SELECT payload FROM ronika_leads ORDER BY created_at DESC');
+        $leads = [];
+        while ($row = $result->fetch_assoc()) {
+            $lead = json_decode((string)$row['payload'], true);
+            if (is_array($lead)) $leads[] = $lead;
+        }
+        $db->close();
+        api_reply(200, ['ok' => true, 'leads' => $leads]);
+    }
+
+    if ($action === 'admin_update') {
+        $lead = $input['lead'] ?? null;
+        if (!is_array($lead) || trim((string)($lead['id'] ?? '')) === '') { $db->close(); api_reply(400, ['ok' => false, 'message' => 'پرونده برای به‌روزرسانی معتبر نیست.']); }
+        $id = (string)$lead['id'];
+        $payload = api_json($lead);
+        $now = date('Y-m-d H:i:s');
+        $stmt = $db->prepare('UPDATE ronika_leads SET payload=?, updated_at=? WHERE id=?');
+        $stmt->bind_param('sss', $payload, $now, $id);
+        $stmt->execute();
+        $changed = $stmt->affected_rows;
+        $stmt->close();
+        $db->close();
+        api_reply(200, ['ok' => true, 'updated' => $changed >= 0]);
+    }
+
+    if ($action === 'admin_settings_get') {
+        $stmt = $db->prepare("SELECT payload FROM ronika_settings WHERE setting_key='project' LIMIT 1");
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        $db->close();
+        api_reply(200, ['ok' => true, 'settings' => $row ? json_decode((string)$row['payload'], true) : null]);
+    }
+
+    if ($action === 'admin_settings_save') {
+        $settings = $input['settings'] ?? null;
+        if (!is_array($settings)) { $db->close(); api_reply(400, ['ok' => false, 'message' => 'تنظیمات ارسالی معتبر نیست.']); }
+        $payload = api_json($settings);
+        $now = date('Y-m-d H:i:s');
+        $stmt = $db->prepare("INSERT INTO ronika_settings (setting_key, payload, updated_at) VALUES ('project', ?, ?) ON DUPLICATE KEY UPDATE payload=VALUES(payload), updated_at=VALUES(updated_at)");
+        $stmt->bind_param('ss', $payload, $now);
+        $stmt->execute();
+        $stmt->close();
+        $db->close();
+        api_reply(200, ['ok' => true, 'message' => 'تنظیمات در پایگاه داده مرکزی ذخیره شد.']);
+    }
+
+    if ($action === 'admin_import') {
+        $items = $input['leads'] ?? null;
+        if (!is_array($items) || count($items) > 5000) { $db->close(); api_reply(400, ['ok' => false, 'message' => 'فهرست انتقالی معتبر نیست.']); }
+        $stmt = $db->prepare('INSERT IGNORE INTO ronika_leads (id, created_at, updated_at, payload) VALUES (?, ?, ?, ?)');
+        $count = 0;
+        foreach ($items as $lead) {
+            if (!is_array($lead)) continue;
+            $id = trim((string)($lead['id'] ?? ''));
+            if ($id === '') continue;
+            $created = (string)($lead['createdAt'] ?? date('c'));
+            $timestamp = strtotime($created);
+            $createdAt = $timestamp ? date('Y-m-d H:i:s', $timestamp) : date('Y-m-d H:i:s');
+            $payload = api_json($lead);
+            $stmt->bind_param('ssss', $id, $createdAt, $createdAt, $payload);
+            $stmt->execute();
+            if ($stmt->affected_rows > 0) $count++;
+        }
+        $stmt->close();
+        $db->close();
+        api_reply(200, ['ok' => true, 'imported' => $count, 'message' => 'انتقال درخواست‌های قدیمی انجام شد.']);
+    }
+
+    if ($action === 'admin_clear') {
+        $db->query('DELETE FROM ronika_leads');
+        $db->close();
+        api_reply(200, ['ok' => true, 'message' => 'درخواست‌ها از پایگاه داده مرکزی پاک شدند.']);
+    }
+
+    $db->close();
+    api_reply(400, ['ok' => false, 'message' => 'عملیات درخواستی شناخته نشد.']);
+} catch (Throwable $error) {
+    if (isset($db) && $db instanceof mysqli) { try { $db->close(); } catch (Throwable $ignored) {} }
+    error_log('Ronika API error: ' . $error->getMessage());
+    api_reply(500, ['ok' => false, 'message' => 'خطای سرور هنگام کار با پایگاه داده رخ داد. گزارش خطا در error log هاست ثبت شد.']);
+}
