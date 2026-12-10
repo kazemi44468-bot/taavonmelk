@@ -407,7 +407,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </div>
 <section id="adminApp" class="admin-wrap admin-hidden">
 
-<div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> اطلاعات این نسخه در مرورگر فعلی نگهداری می‌شود. برای دسترسی چندکاربره و ثبت مرکزی، اتصال عملیاتی پایگاه داده و احراز هویت سروری باید تکمیل شود.</div>
+<div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> ثبت عمومی پیش‌ثبت‌نام از طریق API روی هاست انجام می‌شود. برای مشاهده و مدیریت مرکزی پرونده‌ها، در بخش پایگاه داده رمز دیتابیس را وارد و اتصال به بانک مرکزی را برقرار کنید؛ نسخه محلی فقط نقش پشتیبان و انتقال داده‌های قدیمی را دارد.</div>
 <div class="admin-tabs"><button class="active" data-pane="overview">داشبورد</button><button data-pane="settings">تنظیمات قیمت و پرداخت</button><button data-pane="leads">پیش‌ثبت‌نام‌ها</button><button data-pane="contracts">مدل قراردادی</button><button data-pane="database">مدیریت پایگاه داده</button><button data-pane="security">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
@@ -432,7 +432,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
-<p>تنظیمات اتصال مطابق اطلاعات هاست شما تکمیل شده است. رمز عبور را خودتان وارد کنید؛ رمز در مرورگر، فایل پشتیبان یا مخزن ذخیره نخواهد شد.</p>
+<p>تنظیمات اتصال مطابق اطلاعات هاست شما تکمیل شده است. رمز دیتابیس را فقط در همین نشست وارد کنید؛ برای آزمون اتصال و عملیات مدیریتی روی HTTPS استفاده می‌شود و در مرورگر یا فایل پشتیبان ذخیره نخواهد شد.</p>
 <div class="admin-fields">
 <label class="field">نوع پایگاه داده<select id="dbDriver"><option value="mariadb" selected>MariaDB</option><option value="mysql">MySQL</option></select></label>
 <label class="field">میزبان / Host<input id="dbHost" type="text" value="localhost" autocomplete="off"></label>
@@ -444,7 +444,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </div>
 <button class="admin-btn secondary" id="checkDbHost">بررسی آمادگی هاست</button><button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی</button><button class="admin-btn" id="connectRonikaDb">اتصال به بانک مرکزی و دریافت درخواست‌ها</button><button class="admin-btn secondary" id="importLocalRonikaLeads">انتقال درخواست‌های قدیمی این مرورگر</button><button class="admin-btn secondary" id="saveDbConfig">ذخیره مشخصات غیرمحرمانه در این مرورگر</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن مشخصات ذخیره‌شده</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
-<div class="admin-alert" style="margin-top:14px">ابتدا «بررسی آمادگی هاست» را بزنید. پس از تأیید اجرای PHP و فعال‌بودن HTTPS، رمز را وارد و «آزمون اتصال واقعی» را انتخاب کنید. رمز فقط برای همان درخواست امن ارسال می‌شود و ذخیره نخواهد شد. این آزمون باید از نسخه بارگذاری‌شده روی هاست دارای PHP اجرا شود. دکمه ذخیره مشخصات فقط میزبان، پورت، نام دیتابیس و نام کاربری را در همین مرورگر نگه می‌دارد و تنظیمات سمت سرور را تغییر نمی‌دهد.</div>
+<div class="admin-alert" style="margin-top:14px">ابتدا اجرای PHP و HTTPS را بررسی و سپس رمز دیتابیس را وارد کنید. رمز فقط در حافظه همین صفحه باقی می‌ماند و برای آزمون اتصال و عملیات مدیریتی روی HTTPS ارسال می‌شود؛ در localStorage یا فایل پشتیبان ذخیره نمی‌شود. بعد از آزمون موفق، «اتصال به بانک مرکزی و دریافت درخواست‌ها» را بزنید. تنظیمات دائمی اتصال فقط از فایل محرمانه api/config.local.php روی هاست خوانده می‌شود.</div>
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
