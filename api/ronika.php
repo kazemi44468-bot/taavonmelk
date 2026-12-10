@@ -87,7 +87,7 @@ try {
         $testedAt = date('c');
         $config['last_test_at'] = $testedAt;
         $tempConfig = $configPath . '.tmp-' . bin2hex(random_bytes(6));
-        $configSource = "<?php\\n" . "declare(strict_types=1);\\nreturn " . var_export($config, true) . ";\\n";
+        $configSource = "<?php\n" . "declare(strict_types=1);\nreturn " . var_export($config, true) . ";\n";
         if (@file_put_contents($tempConfig, $configSource, LOCK_EX) !== false) {
             @chmod($tempConfig, 0600);
             if (!@rename($tempConfig, $configPath)) @unlink($tempConfig);
