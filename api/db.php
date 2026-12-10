@@ -5,16 +5,19 @@ declare(strict_types=1);
  * اتصال مرکزی API به MariaDB.
  * اطلاعات محرمانه فقط از config.local.php خوانده می‌شود.
  */
-function ronika_db(): mysqli
+function ronika_db(?array $overrideConfig = null): mysqli
 {
-    $configFile = __DIR__ . '/config.local.php';
-    if (!is_file($configFile)) {
-        throw new RuntimeException('فایل تنظیمات محرمانه پایگاه داده روی هاست نصب نشده است.');
-    }
-
-    $config = require $configFile;
-    if (!is_array($config)) {
-        throw new RuntimeException('ساختار فایل تنظیمات پایگاه داده معتبر نیست.');
+    if ($overrideConfig !== null) {
+        $config = $overrideConfig;
+    } else {
+        $configFile = __DIR__ . '/config.local.php';
+        if (!is_file($configFile)) {
+            throw new RuntimeException('فایل تنظیمات محرمانه پایگاه داده روی هاست نصب نشده است.');
+        }
+        $config = require $configFile;
+        if (!is_array($config)) {
+            throw new RuntimeException('ساختار فایل تنظیمات پایگاه داده معتبر نیست.');
+        }
     }
 
     $host = (string)($config['host'] ?? 'localhost');
