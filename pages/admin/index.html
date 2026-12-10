@@ -956,7 +956,7 @@ $('testDbConnection').onclick=async()=>{
  }
  const payload={driver:$('dbDriver').value,host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim(),password:$('dbPassword').value,charset:$('dbCharset').value};
  if(!payload.password){$('dbConfigMsg').textContent='ابتدا رمز عبور دیتابیس را وارد کنید.';return;}
- if(payload.host!=='localhost'||payload.name!=='taavonmelkweb_runik'||payload.user!=='taavonmelkweb_runik'){$('dbConfigMsg').textContent='مقادیر میزبان، نام دیتابیس و نام کاربری را مطابق اطلاعات هاست بررسی کنید.';return;}
+ 
  $('testDbConnection').disabled=true;$('testDbConnection').textContent='در حال آزمون اتصال...';$('dbConfigMsg').textContent='در حال برقراری ارتباط با MariaDB از طریق PHP هاست...';
  try{
   const response=await fetch(dbHealthUrl.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
