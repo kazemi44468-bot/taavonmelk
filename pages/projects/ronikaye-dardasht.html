@@ -362,7 +362,7 @@ const defaultPlans={
  quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
  monthly:{enabled:true,start:'۱۴۰۵/۱۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
 };
-const plans={...defaultPlans,...(cfg.paymentPlans||{})};
+let plans={...defaultPlans,...(cfg.paymentPlans||{})};
 function buildPlan(key,total,startOverride){
  const p=plans[key]||defaultPlans[key];if(!p.enabled)return [];
  let dates=Array.isArray(p.dates)?p.dates.slice():[];
@@ -406,7 +406,7 @@ const ronikaApiUrl=new URL('../../api/ronika.php',location.href);
 fetch(ronikaApiUrl.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'public_settings'}),credentials:'same-origin',cache:'no-store'})
  .then(r=>r.json().then(data=>({ok:r.ok,data}))).then(({ok,data})=>{
   if(!ok||!data?.ok||!data.settings)return;
-  cfg={...cfg,...data.settings};price=Number(cfg.price)>0?Number(cfg.price):(Number(cfg.basePrice)||defaults.price);down=Number(cfg.down)>0?Number(cfg.down):25;calc();
+  cfg={...cfg,...data.settings};price=Number(cfg.price)>0?Number(cfg.price):(Number(cfg.basePrice)||defaults.price);down=Number(cfg.down)>0?Number(cfg.down):25;plans={...defaultPlans,...(cfg.paymentPlans||{})};calc();
  }).catch(()=>{});
 
 document.querySelectorAll('.ronika-tab').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.tab)));
