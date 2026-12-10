@@ -12,7 +12,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 .admin-alert{background:#fff8e9;border:1px solid #ecd9a9;color:#7a5a20;padding:12px 14px;border-radius:11px;font-size:11px;line-height:2;margin-bottom:16px}
 .admin-tabs{display:flex;gap:7px;overflow:auto;background:white;border:1px solid #dfeae5;padding:8px;border-radius:13px;margin-bottom:16px}
 .admin-tabs button{border:0;background:transparent;padding:10px 13px;border-radius:9px;white-space:nowrap;color:#64776e;cursor:pointer;font:inherit;font-size:11px}
-.admin-tabs button.active{background:#e5f3ed;color:#17675b;font-weight:800}
+.admin-tabs button.active{background:#e5f3ed;color:#17675b;font-weight:800}.admin-lead-filters{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px;margin-bottom:8px}.admin-lead-filters button{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #dfeae5;background:#fff;color:#60756b;border-radius:9px;padding:8px 11px;font:inherit;font-size:10px;cursor:pointer}.admin-lead-filters button b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:20px;background:#f0f5f2;color:#37685c}.admin-lead-filters button.active{background:#e7f4ee;border-color:#a9d2c0;color:#17675b;font-weight:800}
 .admin-pane{display:none}.admin-pane.active{display:block;animation:fade .2s ease}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -68,7 +68,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 .admin-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #e8efeb}
 .admin-modal-head h2{margin:0;color:#17483f;font-size:17px}.admin-modal-head small{font-size:10px;color:#829189}
 .admin-modal-close{width:34px;height:34px;border:0;border-radius:10px;background:#f1f6f3;color:#46685d;font-size:22px;cursor:pointer}
-.admin-modal-body{padding:14px 0}.admin-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.admin-plan-title{font-size:13px;color:#17483f;margin:18px 0 9px}.admin-modal-body{padding:14px 0}.admin-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .admin-detail{padding:10px 12px;border:1px solid #e5eee9;border-radius:10px;background:#fbfdfc;min-width:0}
 .admin-detail span{display:block;color:#809087;font-size:10px}.admin-detail b{display:block;color:#28594c;font-size:12px;overflow-wrap:anywhere}
 .admin-detail.wide{grid-column:1/-1}
@@ -126,7 +126,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <label class="field">تاریخ‌های سررسید سه‌ماهه (هر خط یک تاریخ شمسی)<textarea id="quarterDates" rows="14"></textarea></label>
 <label class="field">درصد هر قسط سه‌ماهه (هر خط یک درصد؛ خالی = تقسیم مساوی)<textarea id="quarterPcts" rows="7" placeholder="خالی بماند تا ۷۵٪ مساوی تقسیم شود"></textarea></label>
 <label class="field">فعال بودن روش ماهانه<select id="monthEnabled"><option value="true">فعال</option><option value="false">غیرفعال</option></select></label>
-<label class="field">اولین سررسید ماهانه<input id="monthStart" placeholder="۱۴۰۶/۰۱/۰۱"></label>
+<label class="field">اولین سررسید ماهانه<select id="monthStart"><option value="۱۴۰۵/۱۱/۰۱">بهمن ۱۴۰۵</option><option value="۱۴۰۵/۱۲/۰۱">اسفند ۱۴۰۵</option></select></label>
 <label class="field">آخرین سررسید ماهانه<input id="monthEnd" placeholder="۱۴۰۹/۰۴/۰۱"></label>
 </div>
 <p class="admin-foot">در مدل شش‌ماهه جمع درصدها باید دقیقاً ۷۵ باشد و قسط آخر ۱۵٪ باقی بماند. در مدل سه‌ماهه، اگر درصدها خالی باشند، ۷۵٪ به‌طور مساوی تقسیم می‌شود. مبالغ آخرین قسط برای تطبیق جمع کل اصلاح می‌شوند.</p>
@@ -135,7 +135,7 @@ body{background:#f4f8f6;color:#21463e}.admin-wrap{max-width:1180px;margin:28px a
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>قیمت ثبت‌شده در این بخش، مبنای نمایش عمومی و محاسبه مبلغ درخواست‌ها خواهد بود.</p><div id="settingsMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="leads">
-<div class="admin-card"><h2>فهرست درخواست‌ها</h2><p>برای مشاهده اطلاعات کامل و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
+<div class="admin-card"><h2>فهرست پیش‌ثبت‌نام‌ها</h2><p>درخواست‌ها بر اساس وضعیت تفکیک شده‌اند. برای مشاهده برنامه پرداخت انتخابی و جزئیات اقساط، پرونده هر متقاضی را باز کنید.</p><div id="leadFilters" class="admin-lead-filters"><button type="button" class="active" data-lead-filter="all">همه <b id="countAll">۰</b></button><button type="button" data-lead-filter="بررسی‌نشده">بررسی‌نشده <b id="countNew">۰</b></button><button type="button" data-lead-filter="در حال بررسی">در حال بررسی <b id="countReview">۰</b></button><button type="button" data-lead-filter="تأیید اولیه">تأیید اولیه <b id="countApproved">۰</b></button><button type="button" data-lead-filter="عدم تأیید">عدم تأیید <b id="countRejected">۰</b></button></div><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>روش پرداخت</th><th>تعداد اقساط</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
 <div class="admin-card"><h2>مشخصات اتصال پایگاه داده</h2>
@@ -204,7 +204,7 @@ const SETTINGS='taavonmelk_ronika_settings_v1',LEADS='taavonmelk_ronika_leads_v1
 const defaults={basePrice:305000000,price:305000000,fee:0,down:25,due:'۲۹ آذر ۱۴۰۵',transfer:'پیش از ۱ تیر ۱۴۰۶',paymentPlans:{
 semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
 quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[],requiresCheck:false},
-monthly:{enabled:true,start:'۱۴۰۶/۰۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
+monthly:{enabled:true,start:'۱۴۰۵/۱۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
 }};
 const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
@@ -224,6 +224,16 @@ function login(){
 if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }
 $('loginBtn').onclick=login;$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
+let leadFilter='all';
+function renderLeadList(){
+ const counts={'all':leads.length,'بررسی‌نشده':0,'در حال بررسی':0,'تأیید اولیه':0,'عدم تأیید':0};
+ leads.forEach(x=>{const s=x.decision||'بررسی‌نشده';if(Object.prototype.hasOwnProperty.call(counts,s))counts[s]++;});
+ $('countAll').textContent=fmt(counts.all);$('countNew').textContent=fmt(counts['بررسی‌نشده']);$('countReview').textContent=fmt(counts['در حال بررسی']);$('countApproved').textContent=fmt(counts['تأیید اولیه']);$('countRejected').textContent=fmt(counts['عدم تأیید']);
+ document.querySelectorAll('[data-lead-filter]').forEach(b=>b.classList.toggle('active',b.dataset.leadFilter===leadFilter));
+ const visible=leadFilter==='all'?leads:leads.filter(x=>(x.decision||'بررسی‌نشده')===leadFilter);
+ $('leadRows').innerHTML=visible.length?visible.map(x=>{const snap=x.paymentPlanSnapshot||{},items=Array.isArray(snap.installments)?snap.installments:[];return '<tr><td>'+esc(x.id)+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td>'+esc(snap.name||({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[x.paymentPlan]||'ثبت نشده')+'</td><td>'+fmt(items.length)+'</td><td><span class="admin-status">'+esc(x.decision||'بررسی‌نشده')+'</span></td><td>'+esc(x.contractStatus||'تنظیم‌نشده')+'</td><td><button type="button" class="admin-btn secondary lead-open" data-lead-id="'+esc(x.id)+'" style="margin:0;padding:7px 10px">پرونده</button></td></tr>';}).join(''):'<tr><td colspan="10" class="admin-empty">'+(leads.length?'در این وضعیت پیش‌ثبت‌نامی وجود ندارد.':'هنوز پیش‌ثبت‌نامی در حافظه این مرورگر ثبت نشده است.')+'</td></tr>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lead-filter]');if(b){leadFilter=b.dataset.leadFilter;renderLeadList();}});
 function render(){
  settings=get(SETTINGS,defaults);leads=get(LEADS,[]);
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
@@ -232,7 +242,7 @@ function render(){
  const pp={...defaults.paymentPlans,...(settings.paymentPlans||{})};
  $('semiEnabled').value=String(pp.semiannual.enabled!==false);$('semiDates').value=(pp.semiannual.dates||defaults.paymentPlans.semiannual.dates).join('\n');$('semiPcts').value=(pp.semiannual.pcts||defaults.paymentPlans.semiannual.pcts).join('\n');
  $('quarterEnabled').value=String(pp.quarterly.enabled!==false);$('quarterDates').value=(pp.quarterly.dates||defaults.paymentPlans.quarterly.dates).join('\n');$('quarterPcts').value=(pp.quarterly.pcts||[]).join('\n');
- $('monthEnabled').value=String(pp.monthly.enabled!==false);$('monthStart').value=pp.monthly.start||defaults.paymentPlans.monthly.start;$('monthEnd').value=pp.monthly.end||defaults.paymentPlans.monthly.end;renderPlanPreview();
+ $('monthEnabled').value=String(pp.monthly.enabled!==false);$('monthStart').value=(pp.monthly.start==='۱۴۰۵/۱۲/۰۱'?'۱۴۰۵/۱۲/۰۱':'۱۴۰۵/۱۱/۰۱');$('monthEnd').value=pp.monthly.end||defaults.paymentPlans.monthly.end;renderPlanPreview();
  renderPlanPreview();
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
  $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
@@ -244,7 +254,7 @@ function render(){
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';
  $('statFirst').textContent=fmt(settings.price*settings.down/100)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
- $('leadRows').innerHTML=leads.length?leads.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+fmt(x.tokens)+'</td><td><span class="admin-status">'+esc(x.decision||'بررسی‌نشده')+'</span></td><td>'+esc(x.contractStatus||'تنظیم‌نشده')+'</td><td><button type="button" class="admin-btn secondary lead-open" data-lead-id="'+esc(x.id)+'" style="margin:0;padding:7px 10px">پیش‌نمایش و اقدامات</button></td></tr>').join(''):'<tr><td colspan="8" class="admin-empty">هنوز درخواستی در این مرورگر ثبت نشده است.</td></tr>';
+ renderLeadList();
 }
 
 let activeLeadId=null,activeContractHtml='';
@@ -256,8 +266,10 @@ function openLead(id){
  $('leadDecision').value=lead.decision||'بررسی‌نشده';
  $('leadContractStatus').value=lead.contractStatus||'تنظیم‌نشده';
  $('leadAdminNote').value=lead.adminNote||'';
- const fields=[['نام و نام خانوادگی',lead.name],['شماره تماس',lead.phone],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['روش پرداخت',lead.paymentPlanSnapshot?.name||'ثبت نشده'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
- $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map((x,i)=>'<div class="admin-detail '+(i===7?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
+ const snap=lead.paymentPlanSnapshot||{},installments=Array.isArray(snap.installments)?snap.installments:[];
+ const fields=[['نام و نام خانوادگی',lead.name],['شماره تماس',lead.phone],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['روش پرداخت',snap.name||lead.paymentPlan||'ثبت نشده'],['پیش‌پرداخت',fmt(snap.downPaymentAmount||0)+' تومان (۲۵٪)'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
+ const planTable=installments.length?'<h3 class="admin-plan-title">برنامه اقساط ثبت‌شده هنگام پیش‌ثبت‌نام</h3><div class="admin-table-wrap"><table><thead><tr><th>شماره قسط</th><th>سررسید</th><th>درصد</th><th>مبلغ</th></tr></thead><tbody>'+installments.map((r,i)=>'<tr><td>'+fmt(r.number||i+1)+'</td><td>'+esc(r.date)+'</td><td>'+fmt(r.pct)+'٪</td><td>'+fmt(r.amount)+' تومان</td></tr>').join('')+'</tbody></table></div><p class="admin-foot">'+(snap.requiresCheck?'این روش نیازمند ارائه چک برای هر قسط است.':'این روش بدون الزام چک ثبت شده است.')+'</p>':'<p class="admin-foot">برای این پیش‌ثبت‌نام، تصویر برنامه اقساط ذخیره نشده است (درخواست قدیمی یا نسخه قبلی فرم).</p>';
+ $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map((x,i)=>'<div class="admin-detail '+([8,9].includes(i)?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>'+planTable;
  $('leadActionMsg').textContent='';
  $('leadModal').classList.remove('admin-hidden');
 }
@@ -326,11 +338,11 @@ $('saveSettings').onclick=()=>{
  const next={basePrice:Number($('setPrice').value),price:Number($('setPrice').value),fee:0,down:25,due:$('setDue').value,transfer:$('setTransfer').value,updatedAt:new Date().toISOString(),paymentPlans:{
  semiannual:{enabled:$('semiEnabled').value==='true',dates:planDates($('semiDates').value),pcts:planPcts($('semiPcts').value),requiresCheck:true},
  quarterly:{enabled:$('quarterEnabled').value==='true',dates:planDates($('quarterDates').value),pcts:planPcts($('quarterPcts').value),requiresCheck:false},
- monthly:{enabled:$('monthEnabled').value==='true',start:$('monthStart').value.trim(),end:$('monthEnd').value.trim(),requiresCheck:false}
+ monthly:{enabled:$('monthEnabled').value==='true',start:$('monthStart').value,end:$('monthEnd').value.trim(),requiresCheck:false}
 }};
  const semiSum=next.paymentPlans.semiannual.pcts.reduce((s,x)=>s+x,0);
  const qPcts=next.paymentPlans.quarterly.pcts,qSum=qPcts.reduce((s,x)=>s+x,0);
- if(!next.price||next.price<=0||next.paymentPlans.semiannual.dates.length!==7||next.paymentPlans.semiannual.pcts.length!==7||Math.abs(semiSum-75)>.001||Math.abs(next.paymentPlans.semiannual.pcts[6]-15)>.001||next.paymentPlans.quarterly.dates.length!==14||(qPcts.length&& (qPcts.length!==14||Math.abs(qSum-75)>.001))||!jalaliParts(next.paymentPlans.monthly.start)||!jalaliParts(next.paymentPlans.monthly.end)){ $('settingsMsg').textContent='قیمت، هفت تاریخ و درصد شش‌ماهه (جمع ۷۵٪ و قسط آخر ۱۵٪)، چهارده تاریخ سه‌ماهه و تاریخ‌های ماهانه را بررسی کنید.';return;}
+ if(!next.price||next.price<=0||next.paymentPlans.semiannual.dates.length!==7||next.paymentPlans.semiannual.pcts.length!==7||Math.abs(semiSum-75)>.001||Math.abs(next.paymentPlans.semiannual.pcts[6]-15)>.001||next.paymentPlans.quarterly.dates.length!==14||(qPcts.length&& (qPcts.length!==14||Math.abs(qSum-75)>.001))||!['۱۴۰۵/۱۱/۰۱','۱۴۰۵/۱۲/۰۱'].includes(next.paymentPlans.monthly.start)||!jalaliParts(next.paymentPlans.monthly.end)){ $('settingsMsg').textContent='قیمت، هفت تاریخ و درصد شش‌ماهه (جمع ۷۵٪ و قسط آخر ۱۵٪)، چهارده تاریخ سه‌ماهه و تاریخ‌های ماهانه را بررسی کنید.';return;}
  settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='قیمت و هر سه نظام پرداخت ذخیره شد؛ جدول‌های صفحه عمومی با تنظیمات جدید محاسبه می‌شوند.';render();
 };
 $('resetSettings').onclick=()=>{settings={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
