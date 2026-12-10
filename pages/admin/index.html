@@ -215,6 +215,13 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <link rel="stylesheet" href="../../qarardadmelk/assets/css/admin.css?v=20261208-3">
 <link rel="stylesheet" href="../../assets/css/admin-operations.css?v=20261208-3">
 <link rel="stylesheet" href="../../assets/css/admin-shell.css?v=20261208-3">
+<style id="ronika-admin-tabs-isolation">
+#module-ronika .admin-tabs{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+#module-ronika .admin-tabs button{position:relative;z-index:4;pointer-events:auto;cursor:pointer}
+#module-ronika .admin-pane{display:none!important}
+#module-ronika .admin-pane.active{display:block!important}
+#module-ronika .admin-pane[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <div class="admin-shell">
@@ -796,8 +803,10 @@ async function connectRonikaCentral(){
   leads=Array.isArray(leadResult.leads)?leadResult.leads:[];
   if(settingsResult.settings&&typeof settingsResult.settings==='object')settings=settingsResult.settings;
   else await ronikaApi('admin_settings_save',{settings});
-  ronikaDbConnected=true;put(SETTINGS,settings);render();
-  message.textContent='اتصال به پایگاه داده مرکزی برقرار شد؛ '+fmt(leads.length)+' درخواست از سرور دریافت شد. عملیات مدیریت از این پس در دیتابیس ثبت می‌شود.';
+  ronikaDbConnected=true;render();
+  const homeLeadStat=document.querySelector('#homeView #statLeads');
+  if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
+  message.textContent='اتصال به پایگاه داده مرکزی برقرار شد؛ '+fmt(leads.length)+' درخواست از سرور دریافت شد. فهرست زیر مستقیماً از دیتابیس خوانده شده است.';
  }catch(error){ronikaDbConnected=false;message.textContent='اتصال مرکزی برقرار نشد: '+(error.message||'خطای ارتباط با سرور');}
  finally{button.disabled=false;button.textContent='اتصال به بانک مرکزی و دریافت درخواست‌ها';}
 }
@@ -815,11 +824,31 @@ function login(){
 }
 if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render(); }window.addEventListener('central-admin-authenticated',()=>{$('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render()});
 $('loginBtn').onclick=login;$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-document.querySelectorAll('#module-ronika .admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#module-ronika .admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#module-ronika .admin-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.pane));});
+function activateRonikaPane(key){
+ const target=$(key);
+ if(!target||!target.classList.contains('admin-pane'))return false;
+ document.querySelectorAll('#module-ronika .admin-tabs button[data-pane]').forEach(button=>{
+  const active=button.dataset.pane===key;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-selected',active?'true':'false');
+ });
+ document.querySelectorAll('#module-ronika .admin-pane').forEach(pane=>{
+  const active=pane===target;
+  pane.classList.toggle('active',active);
+  pane.hidden=!active;
+ });
+ return true;
+}
+document.querySelector('#module-ronika .admin-tabs')?.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-pane]');
+ if(!button)return;
+ event.preventDefault();
+ activateRonikaPane(button.dataset.pane);
+});
 function render(){
- settings=get(SETTINGS,defaults);if(!ronikaDbConnected)leads=get(LEADS,[]);
+ if(!ronikaDbConnected){settings=get(SETTINGS,defaults);leads=get(LEADS,[]);}
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
- put(SETTINGS,settings);
+ if(!ronikaDbConnected)put(SETTINGS,settings);
  $('setPrice').value=settings.price;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
  $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';if(!ronikaDbConnected)dbPasswordDraft='';
