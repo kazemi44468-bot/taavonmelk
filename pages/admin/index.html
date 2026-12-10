@@ -440,15 +440,23 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="admin-card"><div class="admin-section-heading" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>فهرست درخواست‌ها</h2><button class="admin-btn secondary" type="button" id="refreshRonikaLeads">به‌روزرسانی فهرست از بانک مرکزی</button></div><p>برای مشاهده اطلاعات هویتی و کامل درخواست و ثبت تصمیم یا اقدام، گزینه «پیش‌نمایش و اقدامات» را انتخاب کنید. کد ملی، تاریخ تولد و نشانی فقط در جزئیات پرونده نمایش داده می‌شوند.</p><div class="admin-table-wrap"><table><thead><tr><th>کد</th><th>تاریخ ثبت</th><th>نام</th><th>شماره تماس</th><th>توکن</th><th>وضعیت درخواست</th><th>وضعیت قرارداد</th><th>اقدامات</th></tr></thead><tbody id="leadRows"></tbody></table></div><button class="admin-btn secondary" id="exportLeads">خروجی درخواست‌ها (CSV)</button><button class="admin-btn danger" id="clearLeads">پاک‌کردن درخواست‌ها</button></div>
 </section>
 <section class="admin-pane" id="database">
-<div class="admin-card"><h2>وضعیت اتصال پایگاه داده رونیکا</h2>
-<p>مشخصات واقعی اتصال فقط از فایل محرمانه <b>api/config.local.php</b> روی هاست خوانده می‌شود. فیلدهای نام دیتابیس و میزبان در این صفحه تنظیم اتصال نیستند؛ برای جلوگیری از نمایش وضعیت اشتباه حذف شده‌اند.</p>
+<div class="admin-card"><h2>تنظیم و وضعیت اتصال پایگاه داده رونیکا</h2>
+<p>اطلاعات زیر فقط پس از آزمون موفق، در فایل محرمانه <b>api/config.local.php</b> روی هاست ذخیره می‌شود. رمز دیتابیس در مرورگر یا فایل پشتیبان ذخیره نخواهد شد.</p>
 <div class="admin-fields">
-<label class="field">رمز مدیریتی دیتابیس<input id="dbPassword" type="password" placeholder="رمز تعریف‌شده در config.local.php" autocomplete="new-password"></label>
-<div class="field"><b>وضعیت فعلی</b><div id="dbConnectionState" class="admin-foot">هنوز آزمون نشده است.</div></div>
+<label class="field">میزبان دیتابیس / Host<input id="dbHost" value="localhost" autocomplete="off" placeholder="localhost"></label>
+<label class="field">درگاه / Port<input id="dbPort" type="number" min="1" max="65535" value="3306" inputmode="numeric"></label>
+<label class="field">نام کامل دیتابیس<input id="dbName" value="taavonmelkweb_runik" autocomplete="off" placeholder="نام کامل دیتابیس در cPanel"></label>
+<label class="field">نام کاربری دیتابیس<input id="dbUser" value="taavonmelkweb_runik" autocomplete="off" placeholder="نام کامل کاربر دیتابیس"></label>
+<label class="field">رمز عبور دیتابیس<input id="dbPassword" type="password" placeholder="رمز دیتابیس را وارد کنید" autocomplete="new-password"></label>
+<div class="field"><b>وضعیت اتصال</b><div id="dbConnectionState" class="admin-foot" role="status" aria-live="polite">هنوز آزمون نشده است.</div></div>
 </div>
-<button class="admin-btn secondary" id="checkDbHost">بررسی اجرای PHP و API</button><button class="admin-btn" id="testDbConnection">آزمون اتصال واقعی API و دیتابیس</button><button class="admin-btn" id="connectRonikaDb">دریافت درخواست‌ها و تنظیمات از دیتابیس</button><button class="admin-btn danger" id="clearDbConfig">پاک‌کردن رمز از این نشست</button>
+<button class="admin-btn" id="saveDbConfig">آزمون، ذخیره و فعال‌سازی اتصال</button>
+<button class="admin-btn secondary" id="checkDbHost">بررسی اجرای PHP و API</button>
+<button class="admin-btn secondary" id="testDbConnection">آزمون مجدد اتصال فعال</button>
+<button class="admin-btn" id="connectRonikaDb">دریافت درخواست‌ها و تنظیمات از دیتابیس</button>
+<button class="admin-btn danger" id="clearDbConfig">پاک‌کردن رمز از این نشست</button>
 <div id="dbConfigMsg" class="admin-foot"></div>
-<div class="admin-alert" style="margin-top:14px">آزمون اتصال واقعی اکنون همان فایل تنظیمات و همان تابع اتصال را بررسی می‌کند که ثبت پیش‌ثبت‌نام از آن استفاده می‌کند؛ دیگر یک اتصال جداگانه با مشخصات واردشده در فرم را آزمایش نمی‌کند. رمز فقط برای احراز دسترسی مدیریتی روی HTTPS ارسال می‌شود و در مرورگر یا فایل پشتیبان ذخیره نمی‌شود.</div>
+<div class="admin-alert" style="margin-top:14px">برای محافظت از عملیات راه‌اندازی، پوشه <b>api/db-setup</b> باید در cPanel از مسیر Directory Privacy با نام کاربری و رمز مستقل محافظت شود. هنگام اولین ذخیره، مرورگر پنجره ورود این حفاظت را نمایش می‌دهد. آزمون اتصال با همان تابع <b>ronika_db()</b> انجام می‌شود که API ثبت درخواست‌ها استفاده می‌کند.</div>
 </div>
 <div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
@@ -978,6 +986,31 @@ $('refreshRonikaLeads').onclick=async()=>{
 };
 /* انتقال داده‌های محلی طبق دامنه فعلی پروژه غیرفعال است؛ داده‌ای از مرورگر مهاجرت نمی‌شود. */
 
+async function saveRonikaDbConfig(){
+ const button=$('saveDbConfig'),message=$('dbConfigMsg');
+ const payload={host:$('dbHost').value.trim(),port:Number($('dbPort').value||3306),database:$('dbName').value.trim(),username:$('dbUser').value.trim(),password:$('dbPassword').value};
+ if(!payload.host||!payload.database||!payload.username||!payload.password){message.textContent='میزبان، نام دیتابیس، نام کاربری و رمز عبور را کامل کنید.';return;}
+ if(window.location.protocol!=='https:'){const u=new URL(window.location.href);u.protocol='https:';message.textContent='برای ذخیره امن، پنل را با HTTPS باز کنید: '+u.href;return;}
+ button.disabled=true;button.textContent='در حال آزمون و ذخیره امن روی هاست…';message.textContent='در حال بررسی اتصال واقعی با همان تابع اتصال سامانه…';
+ try{
+  const endpoint=new URL('../../api/db-setup/index.php',location.href);
+  const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای راه‌اندازی (HTTP '+response.status+').'));
+  dbPasswordDraft=payload.password;
+  $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(data.connection?.database||payload.database)+'؛ نسخه سرور: '+(data.connection?.serverVersion||'نامشخص');
+  message.textContent=data.message||'اتصال برقرار و تنظیمات روی هاست ذخیره شد.';
+  const test=await ronikaApi('connection_status');
+  ronikaDbConnected=true;
+  $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(test.connection?.database||payload.database)+'؛ '+fmt(test.leadsCount||0)+' درخواست ثبت‌شده';
+  message.textContent='اتصال عملیاتی تأیید شد. ثبت پیش‌ثبت‌نام و مدیریت درخواست‌ها از همین پایگاه داده استفاده می‌کنند.';
+ }catch(error){
+  ronikaDbConnected=false;
+  $('dbConnectionState').textContent='اتصال برقرار نشد یا راه‌اندازی نیازمند احراز هویت است.';
+  message.textContent=(error.message||'خطای ارتباط با سرور')+' اگر پنجره احراز هویت ظاهر نشد، ابتدا پوشه api/db-setup را در cPanel با Directory Privacy محافظت کنید.';
+ }finally{button.disabled=false;button.textContent='آزمون، ذخیره و فعال‌سازی اتصال';}
+}
+$('saveDbConfig').onclick=saveRonikaDbConfig;
 const dbHealthUrl=new URL('../../api/health.php',window.location.href);
 $('checkDbHost').onclick=async()=>{
  $('checkDbHost').disabled=true;$('checkDbHost').textContent='در حال بررسی...';
@@ -990,8 +1023,8 @@ $('checkDbHost').onclick=async()=>{
   const response=await fetch(dbHealthUrl.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
   const raw=await response.text();
   let result=null;try{result=JSON.parse(raw)}catch(e){}
-  if(response.status===405&&result&&result.ok===false&&result.message){
-   $('dbConfigMsg').textContent='آمادگی اولیه تأیید شد: PHP فعال است و API پاسخ معتبر می‌دهد. اکنون رمز دیتابیس را وارد و آزمون اتصال واقعی را اجرا کنید.';
+  if(response.ok&&result&&result.ok===true&&result.php===true){
+   $('dbConfigMsg').textContent='آمادگی اولیه تأیید شد: PHP فعال است و مسیر API پاسخ معتبر می‌دهد. این بررسی هنوز اتصال دیتابیس را تأیید نمی‌کند.';
   }else if(response.status===404){
    $('dbConfigMsg').textContent='فایل API در مسیر مورد انتظار پیدا نشد: '+dbHealthUrl.pathname+'؛ پوشه api باید کنار پوشه pages قرار داشته باشد.';
   }else if(!result){
@@ -1021,7 +1054,7 @@ $('testDbConnection').onclick=async()=>{
  }
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی API و دیتابیس';}
  };
-$('clearDbConfig').onclick=()=>{if(confirm('رمز مدیریتی از این نشست پاک شود؟')){$('dbPassword').value='';dbPasswordDraft='';ronikaDbConnected=false;$('dbConnectionState').textContent='هنوز آزمون نشده است.';$('dbConfigMsg').textContent='رمز از حافظه این صفحه پاک شد.';}};
+$('clearDbConfig').onclick=()=>{if(confirm('رمز دیتابیس از حافظه این صفحه پاک شود؟')){$('dbPassword').value='';dbPasswordDraft='';ronikaDbConnected=false;$('dbConnectionState').textContent='وضعیت اتصال برای این نشست تأیید نشده است.';$('dbConfigMsg').textContent='رمز از حافظه این صفحه پاک شد؛ تنظیمات محرمانه ذخیره‌شده روی هاست دست‌نخورده باقی ماند.';}};
 $('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:4,settings:settings,leads:leads,contractTemplate:getTemplate(),exportedAt:new Date().toISOString()},null,2),'application/json');
 $('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ ثبت','نام و نام خانوادگی','کد ملی','تاریخ تولد','نشانی','شماره تماس','توکن','متر','درخواست','کانال','توضیحات','وضعیت درخواست','وضعیت قرارداد'],...leads.map(x=>[x.id,x.createdAt,x.name,x.nationalId,x.birthDate,x.address,x.phone,x.tokens,x.meters,x.request,x.channel,x.details,x.decision,x.contractStatus])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
