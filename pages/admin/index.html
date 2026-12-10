@@ -418,7 +418,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">درصد پیش‌پرداخت<input id="setDown" type="number" min="0" max="100" step="0.5"></label>
 <label class="field">مهلت پیش‌پرداخت<input id="setDue" value="۲۹ آذر ۱۴۰۵"></label>
 <label class="field">تاریخ فعال‌سازی نقل و انتقال<input id="setTransfer" value="پیش از ۱ تیر ۱۴۰۶"></label>
-</div><h2 style="margin-top:20px">اقساط دوره‌ای</h2><div class="admin-table-wrap"><table><thead><tr><th>ردیف</th><th>سررسید</th><th>درصد</th></tr></thead><tbody id="scheduleEditor"></tbody></table></div>
+</div>
 <button class="admin-btn" id="saveSettings">ذخیره تنظیمات</button><button class="admin-btn secondary" id="resetSettings">بازگشت به مقادیر اولیه</button><p>قیمت ثبت‌شده در این بخش، مبنای نمایش عمومی و محاسبه مبلغ درخواست‌ها خواهد بود.</p><div id="settingsMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="leads">
@@ -455,7 +455,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </div>
 <label class="field" style="margin-top:13px">متن شروط و توضیحات اختصاصی الگو<textarea id="contractTerms" rows="7" style="line-height:2">۱. موضوع توافق، درخواست و تعهدات طرفین درباره خرید تعداد توکن درج‌شده در پیش‌نویس اختصاصی است.
 ۲. هر توکن در این طرح معادل یک مترمربع اعلام شده است؛ مشخصات ثبتی، حقوقی و نحوه تخصیص مورد معامله باید در قرارداد نهایی به‌طور دقیق درج شود.
-۳. قیمت پایه هر توکن، کارمزد خدمات و برنامه پرداخت مطابق جدول مالی پیش‌نویس اختصاصی درج می‌شود.
+۳. قیمت هر توکن و مبلغ پرداختی مطابق تنظیمات و توافق نهایی طرفین درج می‌شود.
 ۴. هرگونه انتقال، واگذاری یا تغییر دارنده تابع ضوابط رسمی و مفاد قرارداد نهایی خواهد بود.
 ۵. این پیش‌نویس تا زمان تکمیل مشخصات، بررسی مدارک، تأیید طرفین و امضای نسخه نهایی، به‌تنهایی سند انتقال مالکیت یا دلیل دریافت وجه محسوب نمی‌شود.</textarea></label>
 <button class="admin-btn" id="saveContractTemplate">ذخیره الگوی قراردادی</button><button class="admin-btn secondary" id="previewContractTemplate">پیش‌نمایش الگو</button>
@@ -796,14 +796,10 @@ function render(){
  const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
  $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';dbPasswordDraft='';
  const ct=get(CONTRACT_TEMPLATE,{});$('contractTitle').value=ct.title||'پیش‌نویس توافق‌نامه خرید توکن متری';$('contractSeller').value=ct.seller||'';$('contractSellerId').value=ct.sellerId||'';$('contractRepresentative').value=ct.representative||'';$('contractAddress').value=ct.address||'';$('contractDispute').value=ct.dispute||'طبق توافق و بررسی حقوقی';if(ct.terms)$('contractTerms').value=ct.terms;
- $('scheduleEditor').innerHTML=settings.schedule.map((s,i)=>'<tr><td>'+fmt(i+1)+'</td><td><input data-date="'+i+'" value="'+s.date+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:150px"></td><td><input data-pct="'+i+'" type="number" min="0" max="100" step=".5" value="'+s.pct+'" style="padding:7px;border:1px solid #d8e5df;border-radius:7px;width:75px"></td></tr>').join('');
+ 
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
  $('statValue').textContent=fmt(tokens*settings.price)+' تومان';
- $('feeLeadCount').textContent=fmt(leads.length);
- $('feeTokenCount').textContent=fmt(tokens);
- $('feeProvisional').textContent=fmt(tokens*settings.fee)+' تومان';
- $('feeFinalEstimate').textContent=fmt(tokens*settings.fee)+' تومان';
  $('statBase').textContent=fmt(settings.price/1000000)+' میلیون تومان';
  $('statFirst').textContent=fmt(settings.price*settings.down/100)+' تومان';
  $('lastUpdated').textContent='آخرین به‌روزرسانی تنظیمات: '+(settings.updatedAt?new Date(settings.updatedAt).toLocaleString('fa-IR'):'هنوز ثبت نشده');
@@ -853,8 +849,8 @@ function showContract(lead,t){
  const phone=lead?lead.phone:'........................................';
  const tokens=lead?Number(lead.tokens)||0:0,base=Number(settings.basePrice)||defaults.basePrice,fee=Number(settings.fee)||defaults.fee,down=Number(settings.down)||25;
  const total=tokens*(base+fee),initial=tokens*((base+fee)*down/100);
- const schedule=Array.isArray(settings.schedule)?settings.schedule:defaults.schedule;
- const paymentRows='<tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ کل</th></tr><tr><td>پیش‌پرداخت نقدی</td><td>'+esc(settings.due||defaults.due)+'</td><td>—</td><td>'+fmt(initial)+' تومان</td></tr>'+schedule.map((s,i)=>'<tr><td>قسط '+fmt(i+1)+'</td><td>'+esc(s.date)+'</td><td>'+fmt(s.pct)+'٪</td><td>'+fmt(tokens*base*s.pct/100)+' تومان</td></tr>').join('');
+ const schedule=[];
+ const paymentRows='<tr><th>شرح</th><th>مبلغ</th></tr><tr><td>پیش‌پرداخت</td><td>'+fmt(initial)+' تومان</td></tr>';
  const terms=String(t.terms||'').split('\n').map(line=>'<p>'+esc(line)+'</p>').join('');
  activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||'پیش‌نویس توافق‌نامه خرید توکن متری')+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>۱. مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | کد ملی: '+esc(lead?.nationalId||'................................')+' | تاریخ تولد: '+esc(lead?.birthDate||'................................')+' | شماره تماس: '+esc(phone)+'</p><p>نشانی متقاضی: '+esc(lead?.address||'................................')+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>۲. موضوع و مشخصات درخواست</h3><p>درخواست خرید '+fmt(tokens)+' توکن، معادل '+fmt(lead?.meters||tokens)+' مترمربع، در پروژه رونیکای دردشت. مشخصات ثبتی، محل دقیق، حقوق قابل انتقال و نحوه تخصیص باید در سند نهایی به‌طور کامل تعیین شود.</p><h3>۳. مبلغ و برنامه پرداخت</h3><p>قیمت هر توکن: '+fmt(base+fee)+' تومان.</p><p>مبلغ کل برآوردی این درخواست: '+fmt(total)+' تومان | پیش‌پرداخت نقدی: '+fmt(initial)+' تومان.</p><table>'+paymentRows+'</table><h3>۴. شروط و توضیحات</h3>'+terms+'<h3>۵. حل اختلاف و نشانی ابلاغ</h3><p>مرجع حل اختلاف و شیوه ابلاغ: '+esc(t.dispute||'طبق توافق طرفین و قوانین لازم‌الاجرا')+'</p><p><b>تذکر وضعیت سند:</b> این نسخه پیش‌نویس اولیه برای بررسی و تکمیل است و تا زمان احراز اختیار فروشنده، بررسی مستندات، تکمیل مشخصات حقوقی و امضای نسخه نهایی، به‌تنهایی تعهد قطعی انتقال مالکیت یا رسید پرداخت محسوب نمی‌شود.</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
  $('contractPreviewBody').innerHTML=activeContractHtml;
@@ -878,13 +874,13 @@ $('prepareLeadSms').onclick=()=>{
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('saveSettings').onclick=()=>{
- const next={basePrice:Number($('setPrice').value),price:Number($('setPrice').value),fee:0,down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,schedule:settings.schedule.map((s,i)=>({date:document.querySelector('[data-date="'+i+'"]').value,pct:Number(document.querySelector('[data-pct="'+i+'"]').value)})),updatedAt:new Date().toISOString()};
+ const next={basePrice:Number($('setPrice').value),price:Number($('setPrice').value),fee:0,down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,updatedAt:new Date().toISOString()};
  next.price=next.basePrice+next.fee;
  const sum=next.down+next.schedule.reduce((a,s)=>a+s.pct,0);
- if(!next.price||next.price<0||next.down<0||sum!==100){$('settingsMsg').textContent='مقادیر نامعتبر است؛ مجموع درصد پیش‌پرداخت و اقساط باید دقیقاً ۱۰۰٪ باشد.';return;}
+ if(!next.price||next.price<0||next.down<0||next.down>100){$('settingsMsg').textContent='مبلغ توکن و درصد پیش‌پرداخت را بررسی کنید.';return;}
  settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات ذخیره شد؛ قیمت جدید در صفحه عمومی و محاسبه‌گر اعمال می‌شود.';render();
 };
-$('resetSettings').onclick=()=>{settings={...defaults,price:defaults.basePrice+defaults.fee,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
+$('resetSettings').onclick=()=>{settings={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه بازگردانده شد.';};
 $('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
 const dbHealthUrl=new URL('../../api/health.php',window.location.href);
 $('checkDbHost').onclick=async()=>{
