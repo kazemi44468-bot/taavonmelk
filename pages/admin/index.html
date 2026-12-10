@@ -785,7 +785,7 @@ const defaults={basePrice:305000000,price:305000000,fee:0,down:25,due:'۲۹ آذ
 const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(n));
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let settings=get(SETTINGS,defaults),leads=get(LEADS,[]),dbPasswordDraft='';
+let settings={...defaults},leads=[],dbPasswordDraft='';
 let ronikaDbConnected=false;
 async function ronikaApi(action,extra={}){
  const password=dbPasswordDraft||$('dbPassword').value;
@@ -801,9 +801,19 @@ async function connectRonikaCentral(){
  try{
   const [leadResult,settingsResult]=await Promise.all([ronikaApi('admin_list'),ronikaApi('admin_settings_get')]);
   leads=Array.isArray(leadResult.leads)?leadResult.leads:[];
-  if(settingsResult.settings&&typeof settingsResult.settings==='object')settings=settingsResult.settings;
-  else await ronikaApi('admin_settings_save',{settings});
-  ronikaDbConnected=true;render();
+  const serverSettings=settingsResult.settings&&typeof settingsResult.settings==='object'?settingsResult.settings:null;
+  const legacySettings=get(SETTINGS,null);
+  settings=serverSettings?{...defaults,...serverSettings}:{...defaults,...(legacySettings&&typeof legacySettings==='object'?legacySettings:{})};
+  const legacyTemplate=get(CONTRACT_TEMPLATE,null);
+  if(!settings.contractTemplate&&legacyTemplate&&typeof legacyTemplate==='object')settings.contractTemplate=legacyTemplate;
+  if(!serverSettings||(!serverSettings.contractTemplate&&settings.contractTemplate)){
+   settings.updatedAt=settings.updatedAt||new Date().toISOString();
+   await ronikaApi('admin_settings_save',{settings});
+  }
+  ronikaDbConnected=true;
+  localStorage.removeItem(SETTINGS);
+  localStorage.removeItem(CONTRACT_TEMPLATE);
+  render();
   const homeLeadStat=document.querySelector('#homeView #statLeads');
   if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
   message.textContent='اتصال به پایگاه داده مرکزی برقرار شد؛ '+fmt(leads.length)+' درخواست از سرور دریافت شد. فهرست زیر مستقیماً از دیتابیس خوانده شده است.';
@@ -811,9 +821,9 @@ async function connectRonikaCentral(){
  finally{button.disabled=false;button.textContent='اتصال به بانک مرکزی و دریافت درخواست‌ها';}
 }
 
-// قیمت نهایی توکن از مقدار ذخیره‌شده در تنظیمات خوانده می‌شود.
+// تا زمان اتصال به بانک مرکزی فقط مقادیر پیش‌فرض نمایشی استفاده می‌شود؛
+ // تنظیمات مدیریتی به‌صورت خودکار در مرورگر ذخیره نمی‌شوند.
 settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
-put(SETTINGS,settings);
 function login(){
  if(sessionStorage.getItem('taavonmelk_admin_session')==='1'){ $('loginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');render();return; }
  const entered=$('pinInput').value,stored=localStorage.getItem(PIN);
@@ -846,13 +856,11 @@ document.querySelector('#module-ronika .admin-tabs')?.addEventListener('click',e
  activateRonikaPane(button.dataset.pane);
 });
 function render(){
- if(!ronikaDbConnected){settings=get(SETTINGS,defaults);leads=get(LEADS,[]);}
+ if(!ronikaDbConnected){settings={...defaults};leads=[];}
  settings.price=Number(settings.price)>0?Number(settings.price):(Number(settings.basePrice)||defaults.price);settings.basePrice=settings.price;settings.fee=0;
- if(!ronikaDbConnected)put(SETTINGS,settings);
  $('setPrice').value=settings.price;$('setDown').value=settings.down;$('setDue').value=settings.due;$('setTransfer').value=settings.transfer;
- const db=get(DBPROFILE,{driver:'mariadb',host:'localhost',port:3306,name:'taavonmelkweb_runik',user:'taavonmelkweb_runik',charset:'utf8mb4'});
- $('dbDriver').value=db.driver==='mysql'?'mariadb':(db.driver||'mariadb');$('dbHost').value=db.host||'localhost';$('dbPort').value=db.port||3306;$('dbName').value=db.name||'taavonmelkweb_runik';$('dbUser').value=db.user||'taavonmelkweb_runik';$('dbCharset').value=db.charset||'utf8mb4';$('dbPassword').value='';if(!ronikaDbConnected)dbPasswordDraft='';
- const ct=get(CONTRACT_TEMPLATE,{});$('contractTitle').value=ct.title||'پیش‌نویس توافق‌نامه خرید توکن متری';$('contractSeller').value=ct.seller||'';$('contractSellerId').value=ct.sellerId||'';$('contractRepresentative').value=ct.representative||'';$('contractAddress').value=ct.address||'';$('contractDispute').value=ct.dispute||'طبق توافق و بررسی حقوقی';if(ct.terms)$('contractTerms').value=ct.terms;
+ $('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbCharset').value='utf8mb4';$('dbPassword').value='';if(!ronikaDbConnected)dbPasswordDraft='';
+ const ct=settings.contractTemplate||{};$('contractTitle').value=ct.title||'پیش‌نویس توافق‌نامه خرید توکن متری';$('contractSeller').value=ct.seller||'';$('contractSellerId').value=ct.sellerId||'';$('contractRepresentative').value=ct.representative||'';$('contractAddress').value=ct.address||'';$('contractDispute').value=ct.dispute||'طبق توافق و بررسی حقوقی';$('contractTerms').value=ct.terms||'';
  
  const tokens=leads.reduce((a,x)=>a+(Number(x.tokens)||0),0);
  $('statLeads').textContent=fmt(leads.length);$('statTokens').textContent=fmt(tokens);
@@ -894,14 +902,17 @@ $('saveLeadWorkflow').onclick=async()=>{
  catch(error){$('leadActionMsg').textContent='ذخیره در سرور انجام نشد: '+error.message;}
 };
 function getTemplate(){
- return get(CONTRACT_TEMPLATE,{title:'پیش‌نویس توافق‌نامه خرید توکن متری',seller:'',sellerId:'',representative:'',address:'',dispute:'طبق توافق و بررسی حقوقی',terms:$('contractTerms')?.value||''});
+ return settings.contractTemplate||{title:'پیش‌نویس توافق‌نامه خرید توکن متری',seller:'',sellerId:'',representative:'',address:'',dispute:'طبق توافق و بررسی حقوقی',terms:''};
 }
-function saveTemplate(){
+async function saveTemplate(){
+ if(!ronikaDbConnected){$('contractTemplateMsg').textContent='برای ذخیره الگوی قرارداد در بانک مرکزی، ابتدا اتصال دیتابیس را برقرار کنید.';return false;}
  const t={title:$('contractTitle').value.trim(),seller:$('contractSeller').value.trim(),sellerId:$('contractSellerId').value.trim(),representative:$('contractRepresentative').value.trim(),address:$('contractAddress').value.trim(),dispute:$('contractDispute').value.trim(),terms:$('contractTerms').value.trim(),updatedAt:new Date().toISOString()};
- put(CONTRACT_TEMPLATE,t);$('contractTemplateMsg').textContent='الگوی قراردادی در همین مرورگر ذخیره شد.';
+ const next={...settings,contractTemplate:t,updatedAt:new Date().toISOString()};
+ try{await ronikaApi('admin_settings_save',{settings:next});settings=next;$('contractTemplateMsg').textContent='الگوی قراردادی در پایگاه داده مرکزی ذخیره شد و از همه دستگاه‌ها در دسترس است.';return true;}
+ catch(error){$('contractTemplateMsg').textContent='ذخیره الگو در دیتابیس ناموفق بود: '+error.message;return false;}
 }
 $('saveContractTemplate').onclick=saveTemplate;
-$('previewContractTemplate').onclick=()=>{saveTemplate();const t=getTemplate();showContract(null,t);};
+$('previewContractTemplate').onclick=()=>{const t={title:$('contractTitle').value.trim(),seller:$('contractSeller').value.trim(),sellerId:$('contractSellerId').value.trim(),representative:$('contractRepresentative').value.trim(),address:$('contractAddress').value.trim(),dispute:$('contractDispute').value.trim(),terms:$('contractTerms').value.trim()};showContract(null,t);};
 async function showContract(lead,t){
  const seller=t.seller||'........................................';
  const buyer=lead?lead.name:'........................................';
@@ -936,10 +947,10 @@ $('saveSettings').onclick=async()=>{
  const next={...settings,basePrice:Number($('setPrice').value),price:Number($('setPrice').value),fee:0,down:Number($('setDown').value),due:$('setDue').value,transfer:$('setTransfer').value,updatedAt:new Date().toISOString()};
  if(!next.price||next.price<0||next.down<0||next.down>100){$('settingsMsg').textContent='مبلغ توکن و درصد پیش‌پرداخت را بررسی کنید.';return;}
  if(!ronikaDbConnected){$('settingsMsg').textContent='برای انتشار تنظیمات در صفحه عمومی، ابتدا به بانک مرکزی متصل شوید.';return;}
- try{await ronikaApi('admin_settings_save',{settings:next});settings=next;put(SETTINGS,settings);$('settingsMsg').textContent='تنظیمات در دیتابیس مرکزی ذخیره شد و صفحه عمومی آن‌ها را از سرور دریافت می‌کند.';render();}
+ try{await ronikaApi('admin_settings_save',{settings:next});settings=next;$('settingsMsg').textContent='تنظیمات در دیتابیس مرکزی ذخیره شد و صفحه عمومی آن‌ها را از سرور دریافت می‌کند.';render();}
  catch(error){$('settingsMsg').textContent='ذخیره تنظیمات در سرور ناموفق بود: '+error.message;}
 };
-$('resetSettings').onclick=async()=>{if(!ronikaDbConnected){$('settingsMsg').textContent='برای تغییر تنظیمات مرکزی ابتدا متصل شوید.';return;}const next={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};try{await ronikaApi('admin_settings_save',{settings:next});settings=next;put(SETTINGS,settings);render();$('settingsMsg').textContent='مقادیر اولیه در پایگاه داده مرکزی ذخیره شد.';}catch(error){$('settingsMsg').textContent='بازنشانی ناموفق بود: '+error.message;}};
+$('resetSettings').onclick=async()=>{if(!ronikaDbConnected){$('settingsMsg').textContent='برای تغییر تنظیمات مرکزی ابتدا متصل شوید.';return;}const next={...defaults,price:defaults.price,basePrice:defaults.price,fee:0,updatedAt:new Date().toISOString()};try{await ronikaApi('admin_settings_save',{settings:next});settings=next;render();$('settingsMsg').textContent='مقادیر اولیه در پایگاه داده مرکزی ذخیره شد.';}catch(error){$('settingsMsg').textContent='بازنشانی ناموفق بود: '+error.message;}};
 $('dbPassword').addEventListener('input',e=>{dbPasswordDraft=e.target.value;});
 $('connectRonikaDb').onclick=connectRonikaCentral;
 $('refreshRonikaLeads').onclick=async()=>{
@@ -1011,16 +1022,16 @@ $('testDbConnection').onclick=async()=>{
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی';}
  };
 $('saveDbConfig').onclick=()=>{
- const profile={driver:$('dbDriver').value,host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim(),charset:$('dbCharset').value,updatedAt:new Date().toISOString()};
+ const profile={host:$('dbHost').value.trim(),port:Number($('dbPort').value)||3306,name:$('dbName').value.trim(),user:$('dbUser').value.trim()};
  if(!profile.host||!profile.name||!profile.user||profile.port<1||profile.port>65535){$('dbConfigMsg').textContent='میزبان، پورت معتبر، نام دیتابیس و نام کاربری را کامل کنید.';return;}
- put(DBPROFILE,profile);$('dbConfigMsg').textContent='مشخصات غیرمحرمانه ذخیره شد. رمز عبور ذخیره نشده و برای استفاده بعدی باید دوباره وارد شود.'; 
+ $('dbConfigMsg').textContent='اطلاعات اتصال در مرورگر ذخیره نمی‌شود. تنظیمات واقعی و محرمانه اتصال باید فقط در فایل api/config.local.php روی هاست ثبت شود.';
 };
-$('clearDbConfig').onclick=()=>{if(confirm('مشخصات اتصال ذخیره‌شده از این مرورگر پاک شود؟')){localStorage.removeItem(DBPROFILE);$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='taavonmelkweb_runik';$('dbUser').value='taavonmelkweb_runik';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='مشخصات اتصال پاک شد.';}};
-$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:3,settings:get(SETTINGS,defaults),leads:leads,dbProfile:get(DBPROFILE,{driver:'mysql',host:'localhost',port:3306,name:'',user:'',charset:'utf8mb4'}),contractTemplate:get(CONTRACT_TEMPLATE,{}),contracts:get(CONTRACTS,{}),exportedAt:new Date().toISOString()},null,2),'application/json');
-$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error();if(ronikaDbConnected){await ronikaApi('admin_settings_save',{settings:d.settings});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=d.settings;put(SETTINGS,settings);$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان به پایگاه داده مرکزی منتقل شدند.';}else{put(SETTINGS,d.settings);put(LEADS,d.leads);$('dbMsg').textContent='اطلاعات در حافظه محلی این مرورگر بازیابی شد؛ برای انتقال به سرور، اتصال مرکزی را برقرار کنید.';}if(d.dbProfile&&typeof d.dbProfile==='object')put(DBPROFILE,d.dbProfile);if(d.contractTemplate)put(CONTRACT_TEMPLATE,d.contractTemplate);if(d.contracts)put(CONTRACTS,d.contracts);render();}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
+$('clearDbConfig').onclick=()=>{if(confirm('فیلدهای اتصال از این صفحه پاک شوند؟')){$('dbDriver').value='mariadb';$('dbHost').value='localhost';$('dbPort').value='3306';$('dbName').value='';$('dbUser').value='';$('dbPassword').value='';dbPasswordDraft='';$('dbConfigMsg').textContent='فیلدهای اتصال پاک شدند؛ هیچ مشخصاتی در مرورگر ذخیره نشده بود.';}};
+$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:3,settings:get(SETTINGS,defaults),leads:leads,contractTemplate:getTemplate(),contracts:{},exportedAt:new Date().toISOString()},null,2),'application/json');
+$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ ثبت','نام و نام خانوادگی','کد ملی','تاریخ تولد','نشانی','شماره تماس','توکن','متر','درخواست','کانال','توضیحات','وضعیت درخواست','وضعیت قرارداد'],...leads.map(x=>[x.id,x.createdAt,x.name,x.nationalId,x.birthDate,x.address,x.phone,x.tokens,x.meters,x.request,x.channel,x.details,x.decision,x.contractStatus])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
-$('clearLeads').onclick=async()=>{if(!ronikaDbConnected){$('dbConfigMsg').textContent='برای پاک‌کردن درخواست‌ها ابتدا به بانک مرکزی متصل شوید.';return;}if(confirm('تمام درخواست‌های ثبت‌شده در پایگاه داده مرکزی پاک شود؟')){try{await ronikaApi('admin_clear');leads=[];localStorage.removeItem(LEADS);render();}catch(error){$('dbConfigMsg').textContent='پاک‌سازی ناموفق بود: '+error.message;}}};
-$('changePin').onclick=()=>{const old=localStorage.getItem(PIN)||'',n=$('newPin').value;if($('oldPin').value!==old||n.length<4||n!==$('confirmPin').value){$('pinMsg').textContent='رمز فعلی یا تکرار رمز جدید صحیح نیست.';return;}localStorage.setItem(PIN,n);$('pinMsg').textContent='رمز محلی تغییر کرد.';};
+$('clearLeads').onclick=async()=>{if(!ronikaDbConnected){$('dbConfigMsg').textContent='برای پاک‌کردن درخواست‌ها ابتدا به بانک مرکزی متصل شوید.';return;}if(confirm('تمام درخواست‌های ثبت‌شده در پایگاه داده مرکزی پاک شود؟')){try{await ronikaApi('admin_clear');leads=[];render();}catch(error){$('dbConfigMsg').textContent='پاک‌سازی ناموفق بود: '+error.message;}}};
+$('changePin').onclick=()=>{$('pinMsg').textContent='رمز ورود این بخش هنوز به احراز هویت سروری مستقل متصل نیست؛ برای امنیت، دسترسی پنل باید از سامانه ورود مرکزی مدیریت شود.';};
 $('logout').onclick=()=>{ sessionStorage.removeItem('taavonmelk_admin_session');sessionStorage.removeItem('taavonmelk_admin_user');$('adminApp').classList.add('admin-hidden');$('loginBox').classList.remove('admin-hidden');$('pinInput').value='';};
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 })();
