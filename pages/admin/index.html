@@ -827,7 +827,6 @@ async function connectRonikaCentral(){
   localStorage.removeItem(SETTINGS);
   localStorage.removeItem(CONTRACT_TEMPLATE);
   render();
-  await refreshDbOverview();
    const homeLeadStat=document.querySelector('#homeView #statLeads');
   if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
   $('dbConnectionState').textContent='متصل؛ '+fmt(leads.length)+' درخواست در دیتابیس ثبت شده است.';
@@ -1022,6 +1021,26 @@ async function saveRonikaDbConfig(){
 }
 $('saveDbConfig').onclick=saveRonikaDbConfig;
 const dbHealthUrl=new URL('../../api/health.php',window.location.href);
+async function refreshDbConnectionIndicator(){
+ try{
+  const response=await fetch(dbHealthUrl.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data||data.ok!==true)throw new Error('پاسخ معتبر از API دریافت نشد.');
+  if(data.dbConnected===true){
+   if(!ronikaDbConnected)$('dbConnectionState').textContent='متصل به بانک مرکزی؛ ورود امن مدیریت برای مشاهده رکوردها لازم است.';
+   $('dbLastTest').textContent='بررسی خودکار: '+new Date().toLocaleString('fa-IR');
+  }else{
+   ronikaDbConnected=false;
+   $('dbConnectionState').textContent=data.code==='CONFIG_MISSING'?'تنظیمات اتصال روی هاست نصب نشده است':'تنظیمات وجود دارد؛ اتصال دیتابیس برقرار نیست';
+   $('dbLastTest').textContent='بررسی خودکار: '+new Date().toLocaleString('fa-IR');
+  }
+ }catch(error){
+  if(!ronikaDbConnected)$('dbConnectionState').textContent='وضعیت اتصال نامشخص؛ ارتباط با API برقرار نشد.';
+  $('dbLastTest').textContent='آخرین بررسی: '+new Date().toLocaleString('fa-IR');
+ }
+}
+refreshDbConnectionIndicator();
+setInterval(refreshDbConnectionIndicator,60000);
 $('checkDbHost').onclick=async()=>{
  $('checkDbHost').disabled=true;$('checkDbHost').textContent='در حال بررسی...';
  try{
