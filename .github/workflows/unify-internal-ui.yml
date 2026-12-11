@@ -39,4 +39,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pages assets
           git diff --cached --quiet || git commit -m "Add video gallery navigation link"
+          git fetch origin main
+          git rebase origin/main
           git push
