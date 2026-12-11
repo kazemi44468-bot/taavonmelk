@@ -489,6 +489,11 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">مرجع حل اختلاف<input id="contractDispute" placeholder="طبق توافق و بررسی حقوقی"></label>
 </div>
 <label class="field" style="margin-top:13px">متن حقوقی و شروط قالب<textarea id="contractTerms" rows="9" style="line-height:2" placeholder="متن واقعی قرارداد را مدیر وارد می‌کند. تا پیش از دریافت و درج متن حقوقی، این قسمت خالی می‌ماند."></textarea></label>
+<div class="admin-alert" style="margin-top:14px"><strong>ساختار مواد و تبصره‌ها</strong><div class="admin-fields" style="margin-top:10px">
+<label class="field">نوع بخش<select id="adminClauseKind"><option value="ماده">ماده</option><option value="تبصره">تبصره</option><option value="بخش">بخش</option><option value="پیوست">پیوست</option><option value="جدول">جدول</option><option value="توضیح">توضیح</option></select></label>
+<label class="field">عنوان / شماره<input id="adminClauseTitle" placeholder="عنوان یا شماره بخش"></label>
+<label class="field admin-modal-wide">متن بخش<textarea id="adminClauseBody" rows="3" placeholder="متن واقعی ماده یا تبصره"></textarea></label>
+</div><button class="admin-btn secondary" type="button" id="addAdminClause">افزودن ماده یا بخش</button><div id="adminClauseRows" style="margin-top:10px"></div></div>
 <button class="admin-btn" id="saveContractTemplate">ذخیره الگوی قراردادی</button><button class="admin-btn secondary" id="previewContractTemplate">پیش‌نمایش الگو</button>
 <div id="contractTemplateMsg" class="admin-foot"></div>
 <div class="admin-alert" style="margin-top:14px">این الگو نمونه اولیه اجرایی است، نه قرارداد حقوقی نهایی. پیش از استفاده برای امضا باید هویت و اختیار طرفین، مستندات مالکیت و تخصیص، ماهیت حقوقی توکن، تعهدات، ضمانت اجرا، شرایط فسخ و مرجع حل اختلاف توسط مسئول حقوقی بررسی و تکمیل شود.</div>
@@ -953,23 +958,31 @@ $('saveLeadWorkflow').onclick=async()=>{
  try{await ronikaApi('admin_update',{lead});render();$('leadActionMsg').textContent='وضعیت و اقدام پرونده در پایگاه داده مرکزی ذخیره شد.';}
  catch(error){$('leadActionMsg').textContent='ذخیره در سرور انجام نشد: '+error.message;}
 };
+let contractEditorClauses=[];
+function renderAdminClauseRows(){
+ const host=$('adminClauseRows');if(!host)return;
+ host.innerHTML=contractEditorClauses.length?contractEditorClauses.map((c,i)=>'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px;border-bottom:1px solid #e4ece8;font-size:10px"><span style="flex:1"><b>'+esc(c.kind||'بخش')+' · '+esc(c.title||'بدون عنوان')+'</b><small style="display:block;color:#71827b;margin-top:3px">'+esc((c.body||'').slice(0,160))+'</small></span><span style="display:flex;gap:4px;flex-wrap:wrap"><button type="button" class="admin-btn secondary" data-admin-clause-up="'+i+'" '+(i===0?'disabled':'')+'>بالا</button><button type="button" class="admin-btn secondary" data-admin-clause-down="'+i+'" '+(i===contractEditorClauses.length-1?'disabled':'')+'>پایین</button><button type="button" class="admin-btn secondary" data-admin-clause-edit="'+i+'">ویرایش</button><button type="button" class="admin-btn secondary" data-admin-clause-delete="'+i+'">حذف</button></span></div>').join(''):'<p class="admin-foot">هنوز ماده یا بخشی ثبت نشده است.</p>';
+}
 function getTemplate(type='a'){
  const templates=settings.contractTemplates&&typeof settings.contractTemplates==='object'?settings.contractTemplates:{};
- if(templates[type])return templates[type];
- return {type,title:type==='b'?'قرارداد ب ـ رونیکا دردشت':'قرارداد الف ـ رونیکا دردشت',seller:'',sellerId:'',representative:'',address:'',dispute:'',terms:'',version:0};
+ const t=templates[type]||{type,title:type==='b'?'قرارداد ب ـ رونیکا دردشت':'قرارداد الف ـ رونیکا دردشت',seller:'',sellerId:'',representative:'',address:'',dispute:'',terms:'',clauses:[],version:0};
+ return {...t,clauses:Array.isArray(t.clauses)?t.clauses:[]};
 }
 function loadContractTemplateEditor(){
  const type=$('contractTemplateType').value||'a',t=getTemplate(type);
  $('contractTitle').value=t.title||'';$('contractSeller').value=t.seller||'';$('contractSellerId').value=t.sellerId||'';
  $('contractRepresentative').value=t.representative||'';$('contractAddress').value=t.address||'';
  $('contractDispute').value=t.dispute||'';$('contractTerms').value=t.terms||'';
+ contractEditorClauses=Array.isArray(t.clauses)?t.clauses.slice():[];renderAdminClauseRows();
  $('contractTemplateMsg').textContent='ویرایش قالب '+(type==='b'?'ب':'الف')+' · نسخه '+(t.version||0);
 }
 $('contractTemplateType').addEventListener('change',loadContractTemplateEditor);
+$('addAdminClause').addEventListener('click',()=>{contractEditorClauses.push({id:'clause-'+Date.now(),kind:$('adminClauseKind').value,title:$('adminClauseTitle').value.trim(),body:$('adminClauseBody').value.trim(),active:true});$('adminClauseTitle').value='';$('adminClauseBody').value='';renderAdminClauseRows()});
+$('adminClauseRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const up=b.dataset.adminClauseUp,down=b.dataset.adminClauseDown,edit=b.dataset.adminClauseEdit,del=b.dataset.adminClauseDelete;if(del!==undefined){contractEditorClauses.splice(Number(del),1);renderAdminClauseRows();return}if(edit!==undefined){const i=Number(edit),c=contractEditorClauses[i];if(!c)return;$('adminClauseKind').value=c.kind||'ماده';$('adminClauseTitle').value=c.title||'';$('adminClauseBody').value=c.body||'';contractEditorClauses.splice(i,1);renderAdminClauseRows();return}if(up!==undefined&&Number(up)>0){const i=Number(up);[contractEditorClauses[i-1],contractEditorClauses[i]]=[contractEditorClauses[i],contractEditorClauses[i-1]];renderAdminClauseRows()}if(down!==undefined&&Number(down)<contractEditorClauses.length-1){const i=Number(down);[contractEditorClauses[i+1],contractEditorClauses[i]]=[contractEditorClauses[i],contractEditorClauses[i+1]];renderAdminClauseRows()}});
 function currentTemplateForm(type){
  return {type,title:$('contractTitle').value.trim(),seller:$('contractSeller').value.trim(),sellerId:$('contractSellerId').value.trim(),
  representative:$('contractRepresentative').value.trim(),address:$('contractAddress').value.trim(),dispute:$('contractDispute').value.trim(),
- terms:$('contractTerms').value.trim(),updatedAt:new Date().toISOString()};
+ terms:$('contractTerms').value.trim(),clauses:contractEditorClauses.slice(),updatedAt:new Date().toISOString()};
 }
 async function saveTemplate(){
  if(!ronikaDbConnected){$('contractTemplateMsg').textContent='برای ذخیره قالب در بانک مرکزی، ابتدا اتصال دیتابیس را برقرار کنید.';return false;}
@@ -1002,7 +1015,7 @@ async function showContract(lead,t,type='a'){
   ?'<tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ</th></tr><tr><td>پیش‌پرداخت</td><td>طبق پیش‌ثبت‌نام</td><td>'+fmt(snapshot.downPaymentPct)+'٪</td><td>'+fmt(snapshot.downPaymentAmount)+' تومان</td></tr>'+snapshot.installments.map(row=>'<tr><td>قسط '+fmt(row.number)+'</td><td>'+esc(row.date)+'</td><td>'+fmt(row.pct)+'٪</td><td>'+fmt(row.amount)+' تومان</td></tr>').join('')
   :type==='b'?'<tr><td colspan="4">در پیش‌نمایش قالب، برنامه پرداخت واقعی پس از انتخاب پرونده پیش‌ثبت‌نام درج می‌شود.</td></tr>':'<tr><th>شرح</th><th>مبلغ</th></tr><tr><td>مبلغ برآوردی درخواست</td><td>'+fmt(estimatedTotal)+' تومان</td></tr><tr><td>پیش‌پرداخت برآوردی</td><td>'+fmt(estimatedInitial)+' تومان</td></tr>';
  const paymentTitle=type==='b'?'برنامه پرداخت ثبت‌شده در پیش‌ثبت‌نام':'برآورد مالی درخواست';
- const terms=String(t.terms||'').split('\n').map(line=>'<p>'+esc(line)+'</p>').join('');
+ const terms=String(t.terms||'').split('\n').map(line=>'<p>'+esc(line)+'</p>').join('')+(Array.isArray(t.clauses)?t.clauses.map(c=>'<h3>'+esc(c.kind||'بخش')+' · '+esc(c.title||'')+'</h3><p>'+esc(c.body||'').replace(/\n/g,'<br>')+'</p>').join(''):'');
  activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکای دردشت'))+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | کد ملی: '+esc(lead?.nationalId||'................................')+' | تاریخ تولد: '+esc(lead?.birthDate||'................................')+' | شماره تماس: '+esc(phone)+'</p><p>نشانی متقاضی: '+esc(lead?.address||'................................')+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>موضوع و مشخصات درخواست</h3><p>تعداد توکن: '+fmt(tokens)+' | متراژ: '+fmt(lead?.meters||tokens)+' مترمربع</p><h3>'+paymentTitle+'</h3>'+(type==='b'?'<p>نام برنامه: '+esc(snapshot?.name||lead?.paymentPlan||'—')+' | مبلغ کل ثبت‌شده: '+(snapshot?fmt(snapshot.totalAmount)+' تومان':'پس از انتخاب پرونده ثبت می‌شود')+'</p><table>'+paymentRows+'</table>':'<p>قیمت جاری هر توکن: '+fmt(base)+' تومان | مبلغ کل برآوردی: '+fmt(estimatedTotal)+' تومان.</p><table>'+paymentRows+'</table>')+'<h3>متن حقوقی و شروط قرارداد</h3>'+terms+'<h3>مرجع حل اختلاف و نشانی ابلاغ</h3><p>'+esc(t.dispute||'')+'</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
  $('contractPreviewBody').innerHTML=activeContractHtml;$('contractPreviewModal').classList.remove('admin-hidden');
  if(lead){
