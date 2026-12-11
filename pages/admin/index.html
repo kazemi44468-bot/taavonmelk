@@ -983,7 +983,7 @@ function loadContractTemplateEditor(){
  $('contractTitle').value=t.title||'';$('contractSeller').value=t.seller||'';$('contractSellerId').value=t.sellerId||'';
  $('contractRepresentative').value=t.representative||'';$('contractAddress').value=t.address||'';
  $('contractDispute').value=t.dispute||'';$('contractTerms').value=t.terms||'';
- contractEditorClauses=Array.isArray(t.clauses)?t.clauses.slice():[];renderAdminClauseRows();
+ contractEditorClauses=Array.isArray(t.clauses)?t.clauses.slice():[];editingAdminClauseIndex=null;$('addAdminClause').textContent='افزودن ماده یا بخش';renderAdminClauseRows();
  refreshContractTemplateHistory(type);$('contractTemplateMsg').textContent='ویرایش قالب '+(type==='b'?'ب':'الف')+' · نسخه '+(t.version||0);
 }
 $('contractTemplateType').addEventListener('change',loadContractTemplateEditor);
