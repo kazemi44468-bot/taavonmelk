@@ -1442,7 +1442,7 @@ async function centralMigrateContracts(){
   const leads=Array.isArray(result.leads)?result.leads:[];
   let moved=0,skipped=0,failed=0;
   for(const lead of leads){
-   if(!lead.contractHtml||!lead.contractSnapshot){continue;}
+   if(!lead.contractHtml||!lead.contractSnapshot||lead.contractId){continue;}
    const legacySigned=lead.contractStatus==='امضاشده';
    try{
     const person=await centralPost('contracts.php',{action:'person_save',person:{id:lead.personId||'',name:lead.name||'نامشخص',nationalId:lead.nationalId||'',phone:lead.phone||'',data:{leadId:lead.id,birthDate:lead.birthDate||'',address:lead.address||'',tokens:lead.tokens||0}}});
