@@ -60,7 +60,7 @@ API مرکزی ثبت و خواندن پیش‌ثبت‌نام‌ها، ذخیر
 ## بانک مستقل اشخاص و قراردادهای رونیکا (نسخه API اولیه)
 - endpoint: `POST /api/contracts.php`؛ همه عملیات فقط با HTTPS و نشست مدیریتی معتبر ایجادشده از `api/db-setup/index.php` مجاز است.
 - عملیات `init` چهار جدول مستقل را ایجاد/بررسی می‌کند: `ronika_people`، `ronika_contracts`، `ronika_contract_versions` و `ronika_contract_events`.
-- عملیات‌های فعلی: `people_list`، `person_save`، `contracts_list`، `contract_get`، `contract_save` و `contract_event`.
+- عملیات‌های فعلی: `people_list`، `person_save`، `contracts_list`، `contract_get`، `contract_versions`، `contract_save` و `contract_event`.
 - کد رهگیری قرارداد در زمان ایجاد تولید و در ویرایش‌های بعدی ثابت نگه داشته می‌شود. هر ذخیره قرارداد یک نسخه مستقل در جدول نسخه‌ها و یک رویداد در تاریخچه ایجاد می‌کند.
 - قرارداد با وضعیت «امضاشده» از بازنویسی مستقیم محافظت می‌شود؛ تغییر آن باید در قالب اصلاحیه/الحاقیه مستقل پیاده‌سازی شود.
 - ارتباط قرارداد با شخص از طریق `person_id` و ارتباط اختیاری آن با پیش‌ثبت‌نام از طریق `lead_id` برقرار می‌شود. حذف شخص، قرارداد را حذف نمی‌کند و رابطه شخص به‌صورت امن تهی می‌شود.
