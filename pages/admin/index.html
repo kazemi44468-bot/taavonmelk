@@ -459,7 +459,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div id="dbConfigMsg" class="admin-foot"></div>
 <div class="admin-alert" style="margin-top:14px">برای محافظت از عملیات راه‌اندازی، پوشه <b>api/db-setup</b> باید در cPanel از مسیر Directory Privacy با نام کاربری و رمز مستقل محافظت شود. هنگام ذخیره یا ورود مجدد امن، مرورگر پنجره ورود این حفاظت را نمایش می‌دهد. رمز دیتابیس فقط برای اتصال استفاده می‌شود و رمز ورود مدیر نیست. آزمون اتصال با همان تابع <b>ronika_db()</b> انجام می‌شود که API ثبت درخواست‌ها استفاده می‌کند.</div>
 </div>
-<div class="admin-card"><h2>پشتیبان‌گیری و بازیابی اطلاعات محلی</h2><p>این پشتیبان شامل تنظیمات قیمت، شرایط پرداخت و درخواست‌های ذخیره‌شده در همین مرورگر است؛ اطلاعات اتصال محرمانه در آن قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان کامل JSON</button><label class="field" style="margin-top:16px">بازیابی اطلاعات از فایل JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی فایل انتخاب‌شده</button><div id="dbMsg" class="admin-foot"></div></div>
+<div class="admin-card"><h2>نمای کلی بانک مرکزی و جدول‌های عملیاتی</h2><p>این بخش اطلاعات واقعی ذخیره‌شده روی MariaDB هاست را نمایش می‌دهد؛ نه داده‌های موقت مرورگر.</p><div class="admin-fields"><div class="field"><b>نام بانک فعال</b><div id="dbOverviewName" class="admin-foot">پس از بررسی اتصال نمایش داده می‌شود.</div></div><div class="field"><b>تعداد پرونده‌های رونیکا</b><div id="dbOverviewLeads" class="admin-foot">—</div></div><div class="field"><b>تعداد تنظیمات مرکزی</b><div id="dbOverviewSettings" class="admin-foot">—</div></div><div class="field"><b>آخرین بررسی بانک</b><div id="dbOverviewChecked" class="admin-foot">—</div></div></div><div class="admin-table-wrap"><table><thead><tr><th>جدول</th><th>تعداد رکورد</th><th>حجم تقریبی</th><th>آخرین تغییر</th></tr></thead><tbody id="dbTableRows"><tr><td colspan="4">برای دریافت اطلاعات، اتصال را بررسی کنید.</td></tr></tbody></table></div><button class="admin-btn secondary" id="refreshDbOverview">به‌روزرسانی اطلاعات بانک</button></div><div class="admin-card"><h2>پشتیبان‌گیری و بازیابی بانک مرکزی</h2><p>نسخه پشتیبان از تنظیمات مرکزی و همه پرونده‌های ثبت‌شده در دیتابیس سرور تهیه می‌شود. رمز و مشخصات اتصال داخل فایل پشتیبان قرار نمی‌گیرد.</p><button class="admin-btn" id="backup">دریافت پشتیبان از دیتابیس سرور</button><label class="field" style="margin-top:16px">بازیابی فایل پشتیبان JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="admin-btn secondary" id="restore">بازیابی اطلاعات در بانک مرکزی</button><div id="dbMsg" class="admin-foot"></div></div>
 </section>
 <section class="admin-pane" id="contracts">
 <div class="admin-card"><h2>مدل قراردادی پروژه رونیکای دردشت</h2>
@@ -501,7 +501,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="admin-modal-head"><div><h2 id="contractPreviewTitle">پیش‌نمایش پیش‌قرارداد</h2><small>نسخه بررسی و تکمیل اطلاعات</small></div><button type="button" class="admin-modal-close" data-close-contract aria-label="بستن">×</button></div>
 <div id="contractPreviewBody" class="contract-paper"></div><div class="admin-modal-footer"><button class="admin-btn" id="printContractPreview">چاپ / ذخیره PDF</button><button class="admin-btn secondary" data-close-contract>بستن</button></div>
 </div></div>
-<div class="admin-foot">آخرین نسخه تنظیمات و درخواست‌ها در localStorage مرورگر ذخیره می‌شود. برای حفظ اطلاعات، مرتباً پشتیبان JSON بگیرید.</div>
+<div class="admin-foot">منبع اصلی اطلاعات رونیکا، بانک مرکزی MariaDB روی هاست است. فایل‌های پشتیبان فقط نسخه‌ای مستقل برای نگهداری و بازیابی هستند.</div>
 </section>
 </section>
 <section class="admin-module-view admin-body" id="module-workflow"><div class="admin-wrap">
@@ -539,12 +539,12 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
     <form id="accountForm" class="settings-grid"><label>نام کاربری فعلی<input id="accountUsername" disabled></label><label>نام کاربری جدید<input id="newUsername" autocomplete="username" required></label><label>رمز عبور فعلی<input id="currentPassword" type="password" required></label><label>رمز عبور جدید<input id="newPassword" type="password" minlength="6" required></label><label>تکرار رمز جدید<input id="repeatPassword" type="password" minlength="6" required></label><button class="btn btn-gold" type="submit">ذخیره تغییرات حساب</button></form><p id="accountMessage" class="inline-message"></p>
   </section>
   <section class="admin-panel" id="tab-database" hidden>
-    <div class="panel-heading"><div><h2>مدیریت پایگاه داده و پشتیبان‌گیری</h2><p>ذخیره‌سازی محلی، دریافت نسخه پشتیبان و بازیابی اطلاعات</p></div></div>
+    <div class="panel-heading"><div><h2>مدیریت پایگاه داده و پشتیبان‌گیری</h2><p>این ماژول قراردادها فعلاً از مخزن محلی مرورگر استفاده می‌کند و هنوز به بانک مرکزی رونیکا منتقل نشده است.</p></div></div>
     <div class="database-cards">
       <article class="database-card"><h3>پشتیبان‌گیری محلی</h3><p>خروجی کامل پرونده‌ها و فایل‌های پیوست از پایگاه داده همین مرورگر تهیه کنید.</p><button id="exportBackup" class="btn btn-gold">دریافت نسخه پشتیبان</button></article>
       <article class="database-card"><h3>بازیابی اطلاعات</h3><p>فایل پشتیبان JSON که قبلاً از همین سامانه گرفته‌اید وارد کنید.</p><input id="importBackupFile" type="file" accept="application/json,.json"><button id="importBackup" class="btn btn-outline">بررسی و واردکردن پشتیبان</button></article>
     </div>
-    <div class="local-db-status"><strong>پایگاه داده فعال:</strong> IndexedDB محلی مرورگر <span id="dbCount"></span><p>اطلاعات این نسخه بین مرورگرها یا دستگاه‌های مختلف همگام نمی‌شود. پاک‌کردن داده‌های سایت یا تغییر مرورگر ممکن است دسترسی به پرونده‌ها را از بین ببرد؛ نسخه پشتیبان منظم تهیه کنید.</p></div>
+    <div class="local-db-status"><strong>مخزن فعلی این ماژول:</strong> IndexedDB محلی مرورگر <span id="dbCount"></span><p>پرونده‌های قرارداد در این ماژول هنوز روی سرور مرکزی ذخیره نمی‌شوند و با دیتابیس رونیکا یکپارچه نیستند. برای جلوگیری از تصور اتصال کامل، این وضعیت جداگانه نمایش داده می‌شود.</p></div>
     <div class="remote-config"><h3>مشخصات پایگاه داده</h3>
       <p>مشخصات اتصال را در فرم زیر وارد و ذخیره کنید. همچنین می‌توانید فایل پشتیبان اطلاعات را دریافت کرده و در پوشه پروژه نگهداری کنید.</p>
       <form id="connectionForm" class="settings-grid">
@@ -827,10 +827,11 @@ async function connectRonikaCentral(){
   localStorage.removeItem(SETTINGS);
   localStorage.removeItem(CONTRACT_TEMPLATE);
   render();
-  const homeLeadStat=document.querySelector('#homeView #statLeads');
+  await refreshDbOverview();
+   const homeLeadStat=document.querySelector('#homeView #statLeads');
   if(homeLeadStat)homeLeadStat.textContent=fmt(leads.length);
   $('dbConnectionState').textContent='متصل؛ '+fmt(leads.length)+' درخواست در دیتابیس ثبت شده است.';
-  message.textContent='اتصال به پایگاه داده عملیاتی برقرار شد؛ '+fmt(leads.length)+' درخواست از همان دیتابیسی دریافت شد که فرم عمومی در آن ثبت می‌کند.';
+  message.textContent='اتصال به پایگاه داده عملیاتی برقرار شد؛ '+fmt(leads.length)+' درخواست از همان دیتابیسی دریافت شد که فرم عمومی در آن ثبت می‌کند.';await refreshDbOverview();
  }catch(error){ronikaDbConnected=false;$('dbConnectionState').textContent='قطع یا ناموفق';message.textContent='اتصال مرکزی برقرار نشد: '+(error.message||'خطای ارتباط با سرور');}
  finally{button.disabled=false;button.textContent='اتصال به بانک مرکزی و دریافت درخواست‌ها';}
 }
@@ -1011,7 +1012,7 @@ async function saveRonikaDbConfig(){
   ronikaDbConnected=true;
   $('dbConnectionState').textContent='متصل و فعال؛ دیتابیس: '+(test.connection?.database||payload.database)+'؛ '+fmt(test.leadsCount||0)+' درخواست ثبت‌شده';
   $('dbLastTest').textContent=test.connection?.lastTestAt?new Date(test.connection.lastTestAt).toLocaleString('fa-IR'):new Date().toLocaleString('fa-IR');
-  message.textContent='اتصال عملیاتی تأیید شد. ثبت پیش‌ثبت‌نام و مدیریت درخواست‌ها از همین پایگاه داده استفاده می‌کنند.';
+  message.textContent='اتصال عملیاتی تأیید شد. ثبت پیش‌ثبت‌نام و مدیریت درخواست‌ها از همین پایگاه داده استفاده می‌کنند.';await refreshDbOverview();
  }catch(error){
   ronikaDbConnected=false;
   $('dbConnectionState').textContent='اتصال برقرار نشد یا راه‌اندازی نیازمند احراز هویت است.';
@@ -1073,8 +1074,31 @@ $('testDbConnection').onclick=async()=>{
  finally{$('testDbConnection').disabled=false;$('testDbConnection').textContent='آزمون اتصال واقعی API و دیتابیس';}
  };
 $('clearDbConfig').onclick=()=>{if(confirm('رمز دیتابیس از فرم این صفحه پاک شود؟')){$('dbPassword').value='';ronikaDbConnected=false;$('dbConnectionState').textContent='وضعیت اتصال برای این نشست تأیید نشده است.';$('dbConfigMsg').textContent='رمز از فرم این صفحه پاک شد؛ تنظیمات محرمانه ذخیره‌شده روی هاست دست‌نخورده باقی ماند.';}};
-$('backup').onclick=()=>download('ronika-local-backup.json',JSON.stringify({version:4,settings:settings,leads:leads,contractTemplate:getTemplate(),exportedAt:new Date().toISOString()},null,2),'application/json');
-$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در پایگاه داده مرکزی بازیابی شدند.';}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
+async function refreshDbOverview(){
+ if(!ronikaDbConnected){$('dbTableRows').innerHTML='<tr><td colspan="4">ابتدا اتصال امن مدیریت را برقرار کنید.</td></tr>';return;}
+ try{
+  const d=await ronikaApi('admin_database_overview');
+  $('dbOverviewName').textContent=d.database||'بانک مرکزی';
+  $('dbOverviewLeads').textContent=fmt(d.totalLeads||0);
+  $('dbOverviewSettings').textContent=fmt(d.totalSettings||0);
+  $('dbOverviewChecked').textContent=d.checkedAt?new Date(d.checkedAt).toLocaleString('fa-IR'):'—';
+  $('dbTableRows').innerHTML=(d.tables||[]).map(t=>'<tr><td>'+String(t.name).replace(/[&<>"]/g,'')+'</td><td>'+fmt(t.rows||0)+'</td><td>'+fmt(Math.round((t.sizeBytes||0)/1024))+' کیلوبایت</td><td>'+(t.updatedAt?new Date(t.updatedAt.replace(' ','T')).toLocaleString('fa-IR'):'—')+'</td></tr>').join('')||'<tr><td colspan="4">جدولی برای نمایش وجود ندارد.</td></tr>';
+ }catch(e){$('dbOverviewChecked').textContent='خطا در دریافت اطلاعات';$('dbTableRows').innerHTML='<tr><td colspan="4">دریافت اطلاعات ناموفق بود: '+String(e.message||'خطا').replace(/[&<>"]/g,'')+'</td></tr>';}
+}
+$('refreshDbOverview').onclick=refreshDbOverview;
+async function makeServerBackup(){
+ if(!ronikaDbConnected){$('dbMsg').textContent='ابتدا اتصال امن مدیریت به بانک مرکزی را برقرار کنید.';return;}
+ $('backup').disabled=true;$('backup').textContent='در حال تهیه نسخه پشتیبان…';
+ try{
+  const [l,s]=await Promise.all([ronikaApi('admin_list'),ronikaApi('admin_settings_get')]);
+  const pack={format:'ronika-central-backup-v1',database:'ronika',exportedAt:new Date().toISOString(),settings:s.settings||{},leads:Array.isArray(l.leads)?l.leads:[]};
+  download('ronika-central-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(pack,null,2),'application/json');
+  $('dbMsg').textContent='پشتیبان بانک مرکزی با '+fmt(pack.leads.length)+' پرونده و تنظیمات مرکزی آماده شد.';
+ }catch(e){$('dbMsg').textContent='تهیه پشتیبان ناموفق بود: '+(e.message||'خطای ارتباط');}
+ finally{$('backup').disabled=false;$('backup').textContent='دریافت پشتیبان از دیتابیس سرور';}
+}
+$('backup').onclick=makeServerBackup;
+$('restore').onclick=async()=>{const f=$('restoreFile').files[0];if(!f){$('dbMsg').textContent='ابتدا فایل پشتیبان را انتخاب کنید.';return;}if(!ronikaDbConnected){$('dbMsg').textContent='برای بازیابی اطلاعات، ابتدا به بانک مرکزی متصل شوید؛ بازیابی محلی غیرفعال است.';return;}try{const d=JSON.parse(await f.text());if(!d.settings||!Array.isArray(d.leads)||!['ronika-central-backup-v1',undefined].includes(d.format))throw Error('ساختار فایل پشتیبان معتبر نیست.');const restored={...d.settings,contractTemplate:d.contractTemplate||d.settings.contractTemplate||settings.contractTemplate||null};await ronikaApi('admin_settings_save',{settings:restored});await ronikaApi('admin_import',{leads:d.leads});const fresh=await ronikaApi('admin_list');leads=fresh.leads||[];settings=restored;render();$('dbMsg').textContent='تنظیمات و درخواست‌های فایل پشتیبان در بانک مرکزی بازیابی شدند. رکوردهای هم‌شماره دوباره درج نمی‌شوند.';await refreshDbOverview();}catch(e){$('dbMsg').textContent='بازیابی ناموفق بود: '+(e.message||'ساختار فایل معتبر نیست.');}};
 $('exportLeads').onclick=()=>{const rows=[['کد','تاریخ ثبت','نام و نام خانوادگی','کد ملی','تاریخ تولد','نشانی','شماره تماس','توکن','متر','درخواست','کانال','توضیحات','وضعیت درخواست','وضعیت قرارداد'],...leads.map(x=>[x.id,x.createdAt,x.name,x.nationalId,x.birthDate,x.address,x.phone,x.tokens,x.meters,x.request,x.channel,x.details,x.decision,x.contractStatus])];download('ronika-leads.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
 $('clearLeads').onclick=async()=>{if(!ronikaDbConnected){$('dbConfigMsg').textContent='برای پاک‌کردن درخواست‌ها ابتدا به بانک مرکزی متصل شوید.';return;}if(confirm('تمام درخواست‌های ثبت‌شده در پایگاه داده مرکزی پاک شود؟')){try{await ronikaApi('admin_clear');leads=[];render();}catch(error){$('dbConfigMsg').textContent='پاک‌سازی ناموفق بود: '+error.message;}}};
 $('changePin').onclick=()=>{$('pinMsg').textContent='رمز ورود از درگاه مرکزی مدیریت می‌شود؛ این بخش رمز محلی جداگانه ندارد.';};
