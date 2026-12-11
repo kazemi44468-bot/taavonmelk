@@ -955,7 +955,15 @@ $('saveLeadWorkflow').onclick=async()=>{
  lead.adminNote=$('leadAdminNote').value.trim();lead.updatedAt=new Date().toISOString();
  lead.history=Array.isArray(lead.history)?lead.history:[];
  lead.history.push({at:lead.updatedAt,decision:lead.decision,contractStatus:lead.contractStatus,note:lead.adminNote});
- try{await ronikaApi('admin_update',{lead});render();$('leadActionMsg').textContent='وضعیت و اقدام پرونده در پایگاه داده مرکزی ذخیره شد.';}
+ try{
+  await ronikaApi('admin_update',{lead});render();
+  $('leadActionMsg').textContent='وضعیت و اقدام پرونده در پایگاه داده مرکزی ذخیره شد.';
+  if(lead.decision==='تأیید اولیه'&&!lead.contractSnapshot){
+   const type=$('leadContractType').value||'a';
+   await showContract(lead,getTemplate(type),type);
+   if(lead.contractSnapshot)$('leadActionMsg').textContent='پیش‌ثبت‌نام تأیید شد و پیش‌نویس قرارداد '+(type==='b'?'ب':'الف')+' به‌صورت خودکار ایجاد و در بانک مرکزی ذخیره شد.';
+  }
+ }
  catch(error){$('leadActionMsg').textContent='ذخیره در سرور انجام نشد: '+error.message;}
 };
 let contractEditorClauses=[];
