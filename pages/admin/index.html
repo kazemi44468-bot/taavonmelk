@@ -292,7 +292,47 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </div>
 </div>
 <section id="systemView" style="display:none">
-<div class="welcome"><div><span class="eyebrow">زیرساخت و پشتیبان</span><h1>مدیریت زیرساخت و داده</h1><p>پشتیبان‌گیری و بررسی وضعیت اتصال اجزای فعلی</p></div></div>
+<div class="welcome"><div><span class="eyebrow">زیرساخت و پشتیبان</span><h1>مدیریت پایگاه داده مرکزی</h1><p>یک اتصال مشترک برای همه زیرسامانه‌های گروه تعاون ملک ایرانیان</p></div></div>
+<div class="panel" style="margin-bottom:14px"><div class="panel-head"><h2>تنظیم و فعال‌سازی اتصال مرکزی MariaDB</h2><small id="centralDbStatus">در انتظار بررسی</small></div><div class="panel-body">
+<p class="note">مشخصات اتصال فقط پس از آزمون واقعی روی هاست ذخیره می‌شود. رمز در مرورگر یا مخزن GitHub نگهداری نمی‌شود و فایل محرمانه فقط روی سرور قرار می‌گیرد.</p>
+<div class="settings-grid">
+<label>میزبان دیتابیس<input id="centralDbHost" value="localhost" autocomplete="off"></label>
+<label>درگاه<input id="centralDbPort" type="number" min="1" max="65535" value="3306"></label>
+<label>نام کامل دیتابیس<input id="centralDbName" autocomplete="off" placeholder="نام دیتابیس در cPanel"></label>
+<label>نام کاربری دیتابیس<input id="centralDbUser" autocomplete="off" placeholder="نام کاربری دیتابیس"></label>
+<label>رمز عبور دیتابیس<input id="centralDbPassword" type="password" autocomplete="new-password" placeholder="رمز جدید دیتابیس"></label>
+</div>
+<div class="action-row" style="margin-top:12px"><button class="action primary" id="centralDbSave">آزمون و ذخیره اتصال مرکزی</button><button class="action" id="centralDbRefresh">بررسی اتصال و جداول</button></div>
+<div id="centralDbMessage" class="note" role="status" aria-live="polite"></div>
+<div class="note">برای محافظت از راه‌اندازی، پوشه api/db-setup باید در cPanel با Directory Privacy محافظت شود. این حفاظت با حساب مدیریت سایت متفاوت است.</div>
+</div></div>
+<div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="stat"><span>جداول بانک مرکزی</span><strong id="centralDbTableCount">—</strong></div>
+<div class="stat"><span>کل رکوردها</span><strong id="centralDbRows">—</strong></div>
+<div class="stat"><span>حجم تقریبی بانک</span><strong id="centralDbSize">—</strong></div>
+<div class="stat"><span>آخرین بررسی</span><strong id="centralDbChecked" style="font-size:11px">—</strong></div>
+</div>
+<div class="panel" style="margin-bottom:14px"><div class="panel-head"><h2>وضعیت اتصال ماژول‌ها و جداول</h2></div><div class="panel-body">
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>جدول</th><th>تعداد رکورد</th><th>حجم</th><th>آخرین تغییر</th></tr></thead><tbody id="centralDbTableRows"><tr><td colspan="4">ابتدا اتصال دیتابیس را برقرار کنید.</td></tr></tbody></table></div>
+<p class="note" id="centralDbModuleNote">وضعیت اتصال هر ماژول بر اساس وجود جداول و APIهای فعال گزارش می‌شود؛ وجود جدول به‌تنهایی به معنی تکمیل اتصال عملیاتی ماژول نیست.</p>
+</div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="panel"><div class="panel-head"><h2>بانک مستقل اشخاص رونیکا</h2><small id="centralPeopleCount">۰ شخص</small></div><div class="panel-body">
+<form id="centralPersonForm" class="settings-grid">
+<label>نام و نام خانوادگی<input id="centralPersonName" required></label>
+<label>کد ملی<input id="centralPersonNationalId" inputmode="numeric" maxlength="10"></label>
+<label>شماره همراه<input id="centralPersonPhone" inputmode="tel"></label>
+<button class="action primary" type="submit">ثبت شخص در بانک مرکزی</button>
+</form>
+<div id="centralPeopleMessage" class="note"></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>نام</th><th>کد ملی</th><th>همراه</th></tr></thead><tbody id="centralPeopleRows"><tr><td colspan="3">هنوز دریافت نشده است.</td></tr></tbody></table></div>
+</div></div>
+<div class="panel"><div class="panel-head"><h2>بانک مستقل قراردادهای رونیکا</h2><small id="centralContractsCount">۰ قرارداد</small></div><div class="panel-body">
+<p class="note">قراردادهای تولیدشده از پرونده پیش‌ثبت‌نام باید با شناسه شخص، کد رهگیری، نوع الف یا ب و نسخه ثابت متن در این بانک ثبت شوند.</p>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>کد رهگیری</th><th>عنوان</th><th>نوع</th><th>شخص</th><th>وضعیت</th></tr></thead><tbody id="centralContractRows"><tr><td colspan="5">هنوز دریافت نشده است.</td></tr></tbody></table></div>
+<div id="centralContractsMessage" class="note"></div>
+</div></div>
+</div>
 <div class="grid">
 <div class="panel"><div class="panel-head"><h2>پشتیبان‌گیری اطلاعات محلی</h2></div><div class="panel-body">
 <p class="note">پشتیبان شامل پرونده‌ها، اشخاص، تنظیمات غیرمحرمانه، داده‌های رونیکا و بانک الگوهای قراردادی و همچنین بانک‌های محلی بازار، پروژه‌ها، سرمایه‌گذاری، استعلام و دفتر کاربران است. اطلاعات ورود مدیر و رمزهای عبور در فایل پشتیبان قرار نمی‌گیرد.</p>
@@ -430,7 +470,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <section id="adminApp" class="admin-wrap admin-hidden">
 
 <div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> ثبت عمومی پیش‌ثبت‌نام از طریق API روی هاست انجام می‌شود. برای مشاهده و مدیریت مرکزی پرونده‌ها، در بخش پایگاه داده رمز دیتابیس را وارد و اتصال به بانک مرکزی را برقرار کنید؛ نسخه محلی فقط نقش پشتیبان و انتقال داده‌های قدیمی را دارد.</div>
-<div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false">مدل قراردادی</button><button type="button" data-pane="database" role="tab" aria-selected="false">مدیریت پایگاه داده</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
+<div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false">مدل قراردادی</button><button type="button" data-pane="database" role="tab" aria-selected="false" hidden>مدیریت پایگاه داده (مسیر قدیمی)</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
 <div class="admin-stat"><span>تعداد درخواست‌ها</span><b id="statLeads">۰</b></div>
@@ -1295,4 +1335,95 @@ window.addEventListener('central-admin-authenticated',async()=>{try{await seed()
 </script>
 
 <script src="../../assets/js/admin-operations.js?v=20261208-1"></script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const base='../../api/';
+const escCentral=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const faCentral=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0);
+let centralDbReady=false;
+async function centralPost(path,payload){
+ const response=await fetch(new URL(base+path,location.href),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'same-origin',cache:'no-store'});
+ const data=await response.json().catch(()=>null);
+ if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای سرور (HTTP '+response.status+').'));
+ return data;
+}
+async function centralAuthorize(){
+ return centralPost('db-setup/index.php',{action:'authorize'});
+}
+async function centralSetup(){
+ const payload={host:$('centralDbHost').value.trim(),port:Number($('centralDbPort').value||3306),database:$('centralDbName').value.trim(),username:$('centralDbUser').value.trim(),password:$('centralDbPassword').value};
+ if(!payload.host||!payload.database||!payload.username||!payload.password)throw new Error('میزبان، نام دیتابیس، نام کاربری و رمز عبور را کامل کنید.');
+ if(location.protocol!=='https:')throw new Error('پنل باید با HTTPS باز شود.');
+ return centralPost('db-setup/index.php',{action:'configure',...payload});
+}
+function centralBytes(n){n=Number(n)||0;return n>=1048576?faCentral((n/1048576).toFixed(2))+' مگابایت':faCentral(Math.round(n/1024))+' کیلوبایت';}
+async function centralRefresh(){
+ const message=$('centralDbMessage');
+ try{
+  const healthResponse=await fetch(new URL(base+'health.php',location.href),{cache:'no-store',credentials:'same-origin'});
+  const health=await healthResponse.json().catch(()=>null);
+  if(!health?.dbConnected){centralDbReady=false;$('centralDbStatus').textContent=health?.code==='CONFIG_MISSING'?'تنظیمات نصب نشده':'اتصال ناموفق';message.textContent=health?.message||'پاسخ سلامت دیتابیس معتبر نیست.';return;}
+  await centralAuthorize();
+  await centralPost('contracts.php',{action:'init'});
+  const [overview,people,contracts]=await Promise.all([
+   centralPost('central-admin.php',{action:'overview'}),
+   centralPost('contracts.php',{action:'people_list'}),
+   centralPost('contracts.php',{action:'contracts_list'})
+  ]);
+  centralDbReady=true;
+  $('centralDbStatus').textContent='متصل و فعال · '+overview.serverVersion;
+  $('centralDbTableCount').textContent=faCentral(overview.tableCount);
+  $('centralDbRows').textContent=faCentral(overview.totalRows);
+  $('centralDbSize').textContent=centralBytes(overview.totalSizeBytes);
+  $('centralDbChecked').textContent=new Date(overview.checkedAt).toLocaleTimeString('fa-IR');
+  $('centralDbTableRows').innerHTML=(overview.tables||[]).map(t=>'<tr><td>'+escCentral(t.name)+'</td><td>'+faCentral(t.rows)+'</td><td>'+centralBytes(t.sizeBytes)+'</td><td>'+(t.updatedAt?escCentral(new Date(t.updatedAt.replace(' ','T')).toLocaleString('fa-IR')):'—')+'</td></tr>').join('')||'<tr><td colspan="4">جدولی ثبت نشده است.</td></tr>';
+  const peopleRows=people.people||[],contractRows=contracts.contracts||[];
+  $('centralPeopleCount').textContent=faCentral(peopleRows.length)+' شخص';
+  $('centralContractsCount').textContent=faCentral(contractRows.length)+' قرارداد';
+  $('centralPeopleRows').innerHTML=peopleRows.slice(0,100).map(p=>'<tr><td>'+escCentral(p.name)+'</td><td>'+escCentral(p.nationalId||'—')+'</td><td>'+escCentral(p.phone||'—')+'</td></tr>').join('')||'<tr><td colspan="3">شخصی ثبت نشده است.</td></tr>';
+  $('centralContractRows').innerHTML=contractRows.slice(0,100).map(c=>'<tr><td>'+escCentral(c.trackingCode)+'</td><td>'+escCentral(c.title)+'</td><td>قرارداد '+(c.type==='b'?'ب':'الف')+'</td><td>'+escCentral(c.person?.name||'بدون اتصال شخص')+'</td><td>'+escCentral(c.status)+'</td></tr>').join('')||'<tr><td colspan="5">قراردادی ثبت نشده است.</td></tr>';
+  $('centralDbModuleNote').textContent='بانک: '+overview.database+' · کدگذاری: '+overview.charset+' · تعداد پیش‌ثبت‌نام‌های رونیکا و تنظیمات آن‌ها در جداول رونیکا نگهداری می‌شود؛ سایر ماژول‌ها تا زمان اتصال API اختصاصی همچنان نیازمند مهاجرت هستند.';
+  message.textContent='اتصال واقعی دیتابیس تأیید شد؛ جداول بانک اشخاص و قراردادها بررسی و فهرست‌ها دریافت شدند.';
+ }catch(error){
+  centralDbReady=false;
+  $('centralDbStatus').textContent='نیازمند احراز هویت یا خطا';
+  message.textContent=error.message;
+ }
+}
+$('centralDbSave').addEventListener('click',async()=>{
+ const b=$('centralDbSave');b.disabled=true;b.textContent='در حال آزمون و ذخیره امن…';
+ try{
+  const result=await centralSetup();
+  $('centralDbPassword').value='';
+  $('centralDbStatus').textContent='اتصال واقعی تأیید شد';
+  $('centralDbMessage').textContent=result.message||'تنظیمات اتصال امن روی هاست ذخیره شد.';
+  await centralRefresh();
+ }catch(error){$('centralDbMessage').textContent=error.message+' در صورت درخواست مرورگر، احراز هویت Directory Privacy پوشه api/db-setup را انجام دهید.';}
+ finally{b.disabled=false;b.textContent='آزمون و ذخیره اتصال مرکزی';}
+});
+$('centralDbRefresh').addEventListener('click',centralRefresh);
+$('centralPersonForm').addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('centralPeopleMessage');
+ if(!centralDbReady){msg.textContent='ابتدا اتصال مرکزی را برقرار کنید.';return;}
+ try{
+  const person={name:$('centralPersonName').value.trim(),nationalId:$('centralPersonNationalId').value.trim(),phone:$('centralPersonPhone').value.trim()};
+  const result=await centralPost('contracts.php',{action:'person_save',person});
+  msg.textContent=result.message||'شخص ثبت شد.';
+  $('centralPersonForm').reset();await centralRefresh();
+ }catch(error){msg.textContent=error.message;}
+});
+const centralHealth=async()=>{
+ try{
+  const r=await fetch(new URL(base+'health.php',location.href),{cache:'no-store',credentials:'same-origin'});
+  const d=await r.json();
+  if(d.dbConnected){$('centralDbStatus').textContent=centralDbReady?'متصل و فعال':'اتصال برقرار؛ ورود امن مدیریت لازم است';}
+  else {$('centralDbStatus').textContent=d.code==='CONFIG_MISSING'?'تنظیمات نصب نشده':'قطع اتصال';}
+ }catch(e){$('centralDbStatus').textContent='وضعیت نامشخص';}
+};
+$('centralDbRefresh').click();
+setInterval(centralHealth,60000);
+})();
+</script>
 </body></html>
