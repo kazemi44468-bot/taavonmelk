@@ -1075,8 +1075,19 @@ async function showContract(lead,t,type='a'){
   lead.contractSnapshot={type,templateVersion:t.version||0,template:{...t},paymentPlanSnapshot:type==='b'?JSON.parse(JSON.stringify(snapshot)):null,generatedAt:lead.contractUpdatedAt};
   lead.contractHistory=Array.isArray(lead.contractHistory)?lead.contractHistory:[];
   lead.contractHistory.push({at:lead.contractUpdatedAt,type,templateVersion:t.version||0,status:'پیش‌نویس'});
-  try{await ronikaApi('admin_update',{lead});$('leadContractStatus').value='پیش‌نویس';$('leadActionMsg').textContent='پیش‌نویس و تصویر ثابت قالب و برنامه پرداخت در پایگاه داده مرکزی ذخیره شد.';render();}
-  catch(error){$('leadActionMsg').textContent='ذخیره پیش‌نویس در سرور ناموفق بود: '+error.message;}
+  try{
+   if(typeof window.taavonCentralPost!=='function')throw new Error('درگاه بانک مرکزی در دسترس نیست؛ از بخش زیرساخت و پشتیبان اتصال را برقرار کنید.');
+   const personResult=await window.taavonCentralPost('contracts.php',{action:'person_save',person:{id:lead.personId||'',name:lead.name||'',nationalId:lead.nationalId||'',phone:lead.phone||'',data:{leadId:lead.id,birthDate:lead.birthDate||'',address:lead.address||'',tokens:lead.tokens||0}}});
+   lead.personId=personResult.id;
+   const contractResult=await window.taavonCentralPost('contracts.php',{action:'contract_save',contract:{id:lead.contractId||'',type,title:t.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکای دردشت'),status:'پیش‌نویس',personId:lead.personId,leadId:String(lead.id),templateVersion:String(t.version||0),contentHtml:activeContractHtml,snapshot:{leadId:lead.id,personId:lead.personId,lead:{...lead},template:{...t},paymentPlanSnapshot:type==='b'?JSON.parse(JSON.stringify(snapshot)):null,generatedAt:lead.contractUpdatedAt}}});
+   lead.contractId=contractResult.id;lead.contractTrackingCode=contractResult.trackingCode;
+   await ronikaApi('admin_update',{lead});
+   $('leadContractStatus').value='پیش‌نویس';
+   $('leadActionMsg').textContent='پیش‌نویس قرارداد در بانک مستقل قراردادها ذخیره شد؛ کد رهگیری: '+contractResult.trackingCode+' · نسخه '+contractResult.version+'. پرونده شخص و پیش‌ثبت‌نام نیز به آن متصل شدند.';
+   render();
+   if(typeof window.taavonCentralRefresh==='function')window.taavonCentralRefresh();
+  }
+  catch(error){$('leadActionMsg').textContent='ذخیره قرارداد در بانک مستقل ناموفق بود: '+error.message;}
  }
 }
 $('contractTemplateType').value='a';loadContractTemplateEditor();
@@ -1349,6 +1360,7 @@ async function centralPost(path,payload){
  if(!response.ok||!data?.ok)throw new Error(data?.message||('خطای سرور (HTTP '+response.status+').'));
  return data;
 }
+window.taavonCentralPost=centralPost;
 async function centralAuthorize(){
  return centralPost('db-setup/index.php',{action:'authorize'});
 }
@@ -1403,6 +1415,7 @@ $('centralDbSave').addEventListener('click',async()=>{
  }catch(error){$('centralDbMessage').textContent=error.message+' در صورت درخواست مرورگر، احراز هویت Directory Privacy پوشه api/db-setup را انجام دهید.';}
  finally{b.disabled=false;b.textContent='آزمون و ذخیره اتصال مرکزی';}
 });
+window.taavonCentralRefresh=centralRefresh;
 $('centralDbRefresh').addEventListener('click',centralRefresh);
 $('centralPersonForm').addEventListener('submit',async e=>{
  e.preventDefault();const msg=$('centralPeopleMessage');
