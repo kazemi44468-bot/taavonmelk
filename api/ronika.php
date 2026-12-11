@@ -190,6 +190,7 @@ try {
     if ($action === 'admin_update') {
         $lead = $input['lead'] ?? null;
         if (!is_array($lead) || trim((string)($lead['id'] ?? '')) === '') { $db->close(); api_reply(400, ['ok' => false, 'message' => 'پرونده برای به‌روزرسانی معتبر نیست.']); }
+        if (($lead['contractStatus'] ?? '') === 'امضاشده' && empty($lead['contractSnapshot'])) { $db->close(); api_reply(422, ['ok' => false, 'message' => 'ثبت وضعیت امضاشده بدون نسخه ثابت قرارداد مجاز نیست.']); }
         $id = (string)$lead['id'];
         $existingStmt = $db->prepare('SELECT payload FROM ronika_leads WHERE id=? LIMIT 1');
         $existingStmt->bind_param('s', $id);
