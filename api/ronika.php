@@ -191,6 +191,26 @@ try {
         $lead = $input['lead'] ?? null;
         if (!is_array($lead) || trim((string)($lead['id'] ?? '')) === '') { $db->close(); api_reply(400, ['ok' => false, 'message' => 'پرونده برای به‌روزرسانی معتبر نیست.']); }
         $id = (string)$lead['id'];
+        $existingStmt = $db->prepare('SELECT payload FROM ronika_leads WHERE id=? LIMIT 1');
+        $existingStmt->bind_param('s', $id);
+        $existingStmt->execute();
+        $existingRow = $existingStmt->get_result()->fetch_assoc();
+        $existingStmt->close();
+        if ($existingRow) {
+            $existingLead = json_decode((string)$existingRow['payload'], true);
+            if (is_array($existingLead)) {
+                // برنامه پرداخت ثبت‌شده در پیش‌ثبت‌نام، پس از ثبت اولیه قابل بازنویسی نیست.
+                if (array_key_exists('paymentPlanSnapshot', $existingLead)) {
+                    $lead['paymentPlanSnapshot'] = $existingLead['paymentPlanSnapshot'];
+                }
+                // نسخه قرارداد امضاشده در برابر ویرایش یا جایگزینی از طریق API محافظت می‌شود.
+                if (($existingLead['contractStatus'] ?? '') === 'امضاشده') {
+                    foreach (['contractStatus', 'contractType', 'contractHtml', 'contractSnapshot'] as $lockedField) {
+                        if (array_key_exists($lockedField, $existingLead)) $lead[$lockedField] = $existingLead[$lockedField];
+                    }
+                }
+            }
+        }
         $payload = api_json($lead);
         $now = date('Y-m-d H:i:s');
         $stmt = $db->prepare('UPDATE ronika_leads SET payload=?, updated_at=? WHERE id=?');
