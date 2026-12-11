@@ -907,6 +907,7 @@ async function connectRonikaCentral(){
  }catch(error){ronikaDbConnected=false;$('dbConnectionState').textContent='قطع یا ناموفق';message.textContent='اتصال مرکزی برقرار نشد: '+(error.message||'خطای ارتباط با سرور');}
  finally{button.disabled=false;button.textContent='اتصال به بانک مرکزی و دریافت درخواست‌ها';}
 }
+window.taavonConnectRonikaCentral=connectRonikaCentral;
 
 // تا زمان اتصال به بانک مرکزی فقط مقادیر پیش‌فرض نمایشی استفاده می‌شود؛
  // تنظیمات مدیریتی به‌صورت خودکار در مرورگر ذخیره نمی‌شوند.
@@ -1381,6 +1382,7 @@ async function centralRefresh(){
   const health=await healthResponse.json().catch(()=>null);
   if(!health?.dbConnected){centralDbReady=false;$('centralDbStatus').textContent=health?.code==='CONFIG_MISSING'?'تنظیمات نصب نشده':'اتصال ناموفق';message.textContent=health?.message||'پاسخ سلامت دیتابیس معتبر نیست.';return;}
   await centralAuthorize();
+  if(typeof window.taavonConnectRonikaCentral==='function')await window.taavonConnectRonikaCentral();
   await centralPost('contracts.php',{action:'init'});
   const [overview,people,contracts]=await Promise.all([
    centralPost('central-admin.php',{action:'overview'}),
