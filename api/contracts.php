@@ -223,7 +223,7 @@ try {
         try {
             $check=$db->prepare('SELECT status,tracking_code FROM ronika_contracts WHERE id=? FOR UPDATE');
             $check->bind_param('s',$id); $check->execute(); $existing=$check->get_result()->fetch_assoc(); $check->close();
-            if ($existing && $existing['status']==='امضاشده') throw new DomainException('قرارداد امضاشده قابل بازنویسی نیست؛ برای تغییر آن باید اصلاحیه یا الحاقیه مستقل ایجاد شود.');
+            if ($existing && str_starts_with((string)$existing['status'],'امضاشده')) throw new DomainException('قرارداد امضاشده یا نسخه قدیمی علامت‌گذاری‌شده به‌عنوان امضاشده قابل بازنویسی نیست؛ برای تغییر آن باید اصلاحیه یا الحاقیه مستقل ایجاد شود.');
             if ($personId!=='') {
                 $personCheck=$db->prepare('SELECT id FROM ronika_people WHERE id=? LIMIT 1');
                 $personCheck->bind_param('s',$personId); $personCheck->execute(); $personExists=$personCheck->get_result()->fetch_assoc(); $personCheck->close();
