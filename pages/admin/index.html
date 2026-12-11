@@ -1476,7 +1476,7 @@ const centralHealth=async()=>{
   else {$('centralDbStatus').textContent=d.code==='CONFIG_MISSING'?'تنظیمات نصب نشده':'قطع اتصال';}
  }catch(e){$('centralDbStatus').textContent='وضعیت نامشخص';}
 };
-$('centralDbRefresh').click();
+centralHealth();
 setInterval(centralHealth,60000);
 })();
 </script>
