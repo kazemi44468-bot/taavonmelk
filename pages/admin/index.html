@@ -1440,17 +1440,17 @@ async function centralMigrateContracts(){
   let moved=0,skipped=0,failed=0;
   for(const lead of leads){
    if(!lead.contractHtml||!lead.contractSnapshot){continue;}
-   if(lead.contractStatus==='امضاشده'&&!lead.contractId){skipped++;continue;}
+   const legacySigned=lead.contractStatus==='امضاشده';
    try{
     const person=await centralPost('contracts.php',{action:'person_save',person:{id:lead.personId||'',name:lead.name||'نامشخص',nationalId:lead.nationalId||'',phone:lead.phone||'',data:{leadId:lead.id,birthDate:lead.birthDate||'',address:lead.address||'',tokens:lead.tokens||0}}});
     const type=lead.contractType==='b'?'b':'a';
-    const saved=await centralPost('contracts.php',{action:'contract_save',contract:{id:lead.contractId||'',type,title:lead.contractSnapshot.template?.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکا دردشت'),status:'پیش‌نویس',personId:person.id,leadId:String(lead.id),templateVersion:String(lead.contractSnapshot.templateVersion||0),contentHtml:lead.contractHtml,snapshot:{...lead.contractSnapshot,legacyLead:{id:lead.id,contractStatus:lead.contractStatus,contractHistory:lead.contractHistory||[]},legacyStatus:lead.contractStatus||'پیش‌نویس'}}});
+    const saved=await centralPost('contracts.php',{action:'contract_save',contract:{id:lead.contractId||'',type,title:lead.contractSnapshot.template?.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکا دردشت'),status:legacySigned?'امضاشده (نسخه قدیمی؛ نیازمند تطبیق)':'پیش‌نویس',personId:person.id,leadId:String(lead.id),templateVersion:String(lead.contractSnapshot.templateVersion||0),contentHtml:lead.contractHtml,snapshot:{...lead.contractSnapshot,legacyLead:{id:lead.id,contractStatus:lead.contractStatus,contractHistory:lead.contractHistory||[]},legacyStatus:lead.contractStatus||'پیش‌نویس'}}});
     lead.personId=person.id;lead.contractId=saved.id;lead.contractTrackingCode=saved.trackingCode;
     await centralPost('ronika.php',{action:'admin_update',lead});
     moved++;
    }catch(e){failed++;}
   }
-  msg.textContent='مهاجرت قراردادها تمام شد؛ '+faCentral(moved)+' قرارداد منتقل شد، '+faCentral(skipped)+' مورد امضاشده بدون شناسه برای بررسی دستی کنار گذاشته شد و '+faCentral(failed)+' مورد خطا داشت. اطلاعات اصلی پیش‌ثبت‌نام حذف نشد.';
+  msg.textContent='مهاجرت قراردادها تمام شد؛ '+faCentral(moved)+' قرارداد منتقل شد؛ وضعیت امضاشده‌های قدیمی با برچسب «نیازمند تطبیق» حفظ شد و از بازنویسی مستقیم محافظت می‌شود. '+faCentral(failed)+' مورد خطا داشت. اطلاعات اصلی پیش‌ثبت‌نام حذف نشد.';
   await centralRefresh();
  }catch(error){msg.textContent='مهاجرت قراردادها ناموفق بود: '+error.message;}
 }
