@@ -331,6 +331,8 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <p class="note">قراردادهای تولیدشده از پرونده پیش‌ثبت‌نام باید با شناسه شخص، کد رهگیری، نوع الف یا ب و نسخه ثابت متن در این بانک ثبت شوند.</p>
 <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>کد رهگیری</th><th>عنوان</th><th>نوع</th><th>شخص</th><th>وضعیت</th></tr></thead><tbody id="centralContractRows"><tr><td colspan="5">هنوز دریافت نشده است.</td></tr></tbody></table></div>
 <div id="centralContractsMessage" class="note"></div>
+<div class="action-row" style="margin-top:12px"><button class="action" id="centralMigrateRonikaContracts">انتقال پیش‌نویس‌های قبلی به بانک مستقل قراردادها</button><button class="action" id="centralMigrateRonikaLeads">انتقال پیش‌ثبت‌نام‌های قدیمی همین مرورگر</button></div>
+<div id="centralMigrationMessage" class="note"></div>
 </div></div>
 </div>
 <div class="grid">
@@ -1415,6 +1417,45 @@ $('centralDbSave').addEventListener('click',async()=>{
  }catch(error){$('centralDbMessage').textContent=error.message+' در صورت درخواست مرورگر، احراز هویت Directory Privacy پوشه api/db-setup را انجام دهید.';}
  finally{b.disabled=false;b.textContent='آزمون و ذخیره اتصال مرکزی';}
 });
+
+async function centralMigrateLeads(){
+ const msg=$('centralMigrationMessage');
+ try{
+  if(!centralDbReady)throw new Error('ابتدا اتصال مرکزی را برقرار کنید.');
+  const raw=localStorage.getItem('taavonmelk_ronika_leads_v1');
+  const leads=raw?JSON.parse(raw):[];
+  if(!Array.isArray(leads)||!leads.length){msg.textContent='در حافظه همین مرورگر پیش‌ثبت‌نام قدیمی برای انتقال پیدا نشد.';return;}
+  if(!confirm('تعداد '+faCentral(leads.length)+' پیش‌ثبت‌نام قدیمی با شناسه اصلی به بانک مرکزی منتقل شود؟ اطلاعات محلی حذف نخواهد شد.'))return;
+  const result=await centralPost('ronika.php',{action:'admin_import',leads});
+  msg.textContent='انتقال انجام شد؛ '+faCentral(result.imported||0)+' پرونده جدید وارد شد. موارد تکراری بدون بازنویسی رد شدند و نسخه محلی حفظ شد.';
+  await centralRefresh();
+ }catch(error){msg.textContent='انتقال پیش‌ثبت‌نام‌ها ناموفق بود: '+error.message;}
+}
+async function centralMigrateContracts(){
+ const msg=$('centralMigrationMessage');
+ try{
+  if(!centralDbReady)throw new Error('ابتدا اتصال مرکزی را برقرار کنید.');
+  const result=await centralPost('ronika.php',{action:'admin_list'});
+  const leads=Array.isArray(result.leads)?result.leads:[];
+  let moved=0,skipped=0,failed=0;
+  for(const lead of leads){
+   if(!lead.contractHtml||!lead.contractSnapshot){continue;}
+   if(lead.contractStatus==='امضاشده'&&!lead.contractId){skipped++;continue;}
+   try{
+    const person=await centralPost('contracts.php',{action:'person_save',person:{id:lead.personId||'',name:lead.name||'نامشخص',nationalId:lead.nationalId||'',phone:lead.phone||'',data:{leadId:lead.id,birthDate:lead.birthDate||'',address:lead.address||'',tokens:lead.tokens||0}}});
+    const type=lead.contractType==='b'?'b':'a';
+    const saved=await centralPost('contracts.php',{action:'contract_save',contract:{id:lead.contractId||'',type,title:lead.contractSnapshot.template?.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکا دردشت'),status:'پیش‌نویس',personId:person.id,leadId:String(lead.id),templateVersion:String(lead.contractSnapshot.templateVersion||0),contentHtml:lead.contractHtml,snapshot:{...lead.contractSnapshot,legacyLead:{id:lead.id,contractStatus:lead.contractStatus,contractHistory:lead.contractHistory||[]},legacyStatus:lead.contractStatus||'پیش‌نویس'}}});
+    lead.personId=person.id;lead.contractId=saved.id;lead.contractTrackingCode=saved.trackingCode;
+    await centralPost('ronika.php',{action:'admin_update',lead});
+    moved++;
+   }catch(e){failed++;}
+  }
+  msg.textContent='مهاجرت قراردادها تمام شد؛ '+faCentral(moved)+' قرارداد منتقل شد، '+faCentral(skipped)+' مورد امضاشده بدون شناسه برای بررسی دستی کنار گذاشته شد و '+faCentral(failed)+' مورد خطا داشت. اطلاعات اصلی پیش‌ثبت‌نام حذف نشد.';
+  await centralRefresh();
+ }catch(error){msg.textContent='مهاجرت قراردادها ناموفق بود: '+error.message;}
+}
+$('centralMigrateRonikaLeads').addEventListener('click',centralMigrateLeads);
+$('centralMigrateRonikaContracts').addEventListener('click',centralMigrateContracts);
 window.taavonCentralRefresh=centralRefresh;
 $('centralDbRefresh').addEventListener('click',centralRefresh);
 $('centralPersonForm').addEventListener('submit',async e=>{
