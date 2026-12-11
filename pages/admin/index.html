@@ -932,7 +932,7 @@ function openLead(id){
  $('leadContractStatus').value=lead.contractStatus||'تنظیم‌نشده';
  $('leadContractType').value=lead.contractType||'a';
  $('leadAdminNote').value=lead.adminNote||'';
- const fields=[['نام و نام خانوادگی',lead.name],['کد ملی',lead.nationalId||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ تولد',lead.birthDate||'در درخواست‌های قدیمی ثبت نشده'],['شماره تماس',lead.phone],['نشانی',lead.address||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
+ const fields=[['نام و نام خانوادگی',lead.name],['کد ملی',lead.nationalId||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ تولد',lead.birthDate||'در درخواست‌های قدیمی ثبت نشده'],['شماره تماس',lead.phone],['نشانی',lead.address||'در درخواست‌های قدیمی ثبت نشده'],['تاریخ ثبت',new Date(lead.createdAt).toLocaleString('fa-IR')],['تعداد توکن',fmt(lead.tokens)],['متراژ درخواستی',fmt(lead.meters)+' مترمربع'],['نظام پرداخت',lead.paymentPlanSnapshot?.name||lead.paymentPlan||'—'],['مبلغ کل برنامه پرداخت',lead.paymentPlanSnapshot?fmt(lead.paymentPlanSnapshot.totalAmount)+' تومان':'—'],['تعداد اقساط',lead.paymentPlanSnapshot?.installments?.length??'—'],['نوع درخواست',lead.request],['روش ارتباط',lead.channel],['توضیحات متقاضی',lead.details||'—'],['وضعیت درخواست',lead.decision||'بررسی‌نشده'],['وضعیت قرارداد',lead.contractStatus||'تنظیم‌نشده']];
  $('leadPreviewBody').innerHTML='<div class="admin-detail-grid">'+fields.map(x=>'<div class="admin-detail '+(['نشانی','توضیحات متقاضی'].includes(x[0])?'wide':'')+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>';
  $('leadActionMsg').textContent='';
  $('leadModal').classList.remove('admin-hidden');
@@ -946,7 +946,7 @@ document.addEventListener('click',e=>{
 $('saveLeadWorkflow').onclick=async()=>{
  const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;
  if(!ronikaDbConnected){$('leadActionMsg').textContent='برای ثبت تغییرات پرونده، ابتدا در بخش مدیریت پایگاه داده به بانک مرکزی متصل شوید.';return;}
- lead.decision=$('leadDecision').value;lead.contractStatus=$('leadContractStatus').value;
+ const nextContractStatus=$('leadContractStatus').value;if(nextContractStatus==='امضاشده'&&!lead.contractSnapshot){$('leadActionMsg').textContent='برای ثبت وضعیت امضاشده، ابتدا باید پیش‌نویس قرارداد و نسخه ثابت آن در پرونده ذخیره شده باشد.';return;}lead.decision=$('leadDecision').value;lead.contractStatus=nextContractStatus;
  lead.adminNote=$('leadAdminNote').value.trim();lead.updatedAt=new Date().toISOString();
  lead.history=Array.isArray(lead.history)?lead.history:[];
  lead.history.push({at:lead.updatedAt,decision:lead.decision,contractStatus:lead.contractStatus,note:lead.adminNote});
@@ -956,7 +956,6 @@ $('saveLeadWorkflow').onclick=async()=>{
 function getTemplate(type='a'){
  const templates=settings.contractTemplates&&typeof settings.contractTemplates==='object'?settings.contractTemplates:{};
  if(templates[type])return templates[type];
- if(type==='a'&&settings.contractTemplate)return {...settings.contractTemplate,type:'a',version:1};
  return {type,title:type==='b'?'قرارداد ب ـ رونیکا دردشت':'قرارداد الف ـ رونیکا دردشت',seller:'',sellerId:'',representative:'',address:'',dispute:'',terms:'',version:0};
 }
 function loadContractTemplateEditor(){
@@ -992,7 +991,7 @@ async function showContract(lead,t,type='a'){
   $('leadActionMsg').textContent='این قرارداد امضاشده است؛ نسخه ثابت قبلی نمایش داده شد و بازتولید آن مجاز نیست.';return;
  }
  const snapshot=type==='b'?(lead?.paymentPlanSnapshot||null):null;
- if(type==='b'&&(!snapshot||!Array.isArray(snapshot.installments))){
+ if(type==='b'&&lead&&(!snapshot||!Array.isArray(snapshot.installments))){
   $('leadActionMsg').textContent='برای قرارداد ب، تصویر ثابت برنامه پرداخت در پیش‌ثبت‌نام این پرونده موجود نیست؛ صدور پیش‌نویس متوقف شد.';return;
  }
  const seller=t.seller||'........................................',buyer=lead?lead.name:'........................................',phone=lead?lead.phone:'........................................';
@@ -1001,10 +1000,10 @@ async function showContract(lead,t,type='a'){
  const estimatedTotal=tokens*(base+fee),estimatedInitial=Math.round(estimatedTotal*down/100);
  const paymentRows=type==='b'
   ?'<tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ</th></tr><tr><td>پیش‌پرداخت</td><td>طبق پیش‌ثبت‌نام</td><td>'+fmt(snapshot.downPaymentPct)+'٪</td><td>'+fmt(snapshot.downPaymentAmount)+' تومان</td></tr>'+snapshot.installments.map(row=>'<tr><td>قسط '+fmt(row.number)+'</td><td>'+esc(row.date)+'</td><td>'+fmt(row.pct)+'٪</td><td>'+fmt(row.amount)+' تومان</td></tr>').join('')
-  :'<tr><th>شرح</th><th>مبلغ</th></tr><tr><td>مبلغ برآوردی درخواست</td><td>'+fmt(estimatedTotal)+' تومان</td></tr><tr><td>پیش‌پرداخت برآوردی</td><td>'+fmt(estimatedInitial)+' تومان</td></tr>';
+  :type==='b'?'<tr><td colspan="4">در پیش‌نمایش قالب، برنامه پرداخت واقعی پس از انتخاب پرونده پیش‌ثبت‌نام درج می‌شود.</td></tr>':'<tr><th>شرح</th><th>مبلغ</th></tr><tr><td>مبلغ برآوردی درخواست</td><td>'+fmt(estimatedTotal)+' تومان</td></tr><tr><td>پیش‌پرداخت برآوردی</td><td>'+fmt(estimatedInitial)+' تومان</td></tr>';
  const paymentTitle=type==='b'?'برنامه پرداخت ثبت‌شده در پیش‌ثبت‌نام':'برآورد مالی درخواست';
  const terms=String(t.terms||'').split('\n').map(line=>'<p>'+esc(line)+'</p>').join('');
- activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکای دردشت'))+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | کد ملی: '+esc(lead?.nationalId||'................................')+' | تاریخ تولد: '+esc(lead?.birthDate||'................................')+' | شماره تماس: '+esc(phone)+'</p><p>نشانی متقاضی: '+esc(lead?.address||'................................')+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>موضوع و مشخصات درخواست</h3><p>تعداد توکن: '+fmt(tokens)+' | متراژ: '+fmt(lead?.meters||tokens)+' مترمربع</p><h3>'+paymentTitle+'</h3>'+(type==='b'?'<p>نام برنامه: '+esc(snapshot.name||lead.paymentPlan||'—')+' | مبلغ کل ثبت‌شده: '+fmt(snapshot.totalAmount)+' تومان</p><table>'+paymentRows+'</table>':'<p>قیمت جاری هر توکن: '+fmt(base)+' تومان | مبلغ کل برآوردی: '+fmt(estimatedTotal)+' تومان.</p><table>'+paymentRows+'</table>')+'<h3>متن حقوقی و شروط قرارداد</h3>'+terms+'<h3>مرجع حل اختلاف و نشانی ابلاغ</h3><p>'+esc(t.dispute||'')+'</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
+ activeContractHtml='<article class="contract-paper"><h1>'+esc(t.title||('قرارداد '+(type==='b'?'ب':'الف')+' ـ رونیکای دردشت'))+'</h1><p style="text-align:center">پروژه رونیکای دردشت</p><p>کد پرونده: '+esc(lead?.id||'نمونه الگو')+' | تاریخ تهیه: '+new Date().toLocaleDateString('fa-IR')+'</p><h3>مشخصات طرفین</h3><p>عرضه‌کننده / فروشنده: '+esc(seller)+' | شناسه: '+esc(t.sellerId||'................................')+'</p><p>نماینده و سمت: '+esc(t.representative||'................................')+'</p><p>متقاضی / خریدار: '+esc(buyer)+' | کد ملی: '+esc(lead?.nationalId||'................................')+' | تاریخ تولد: '+esc(lead?.birthDate||'................................')+' | شماره تماس: '+esc(phone)+'</p><p>نشانی متقاضی: '+esc(lead?.address||'................................')+'</p><p>نشانی محل تنظیم: '+esc(t.address||'................................')+'</p><h3>موضوع و مشخصات درخواست</h3><p>تعداد توکن: '+fmt(tokens)+' | متراژ: '+fmt(lead?.meters||tokens)+' مترمربع</p><h3>'+paymentTitle+'</h3>'+(type==='b'?'<p>نام برنامه: '+esc(snapshot?.name||lead?.paymentPlan||'—')+' | مبلغ کل ثبت‌شده: '+(snapshot?fmt(snapshot.totalAmount)+' تومان':'پس از انتخاب پرونده ثبت می‌شود')+'</p><table>'+paymentRows+'</table>':'<p>قیمت جاری هر توکن: '+fmt(base)+' تومان | مبلغ کل برآوردی: '+fmt(estimatedTotal)+' تومان.</p><table>'+paymentRows+'</table>')+'<h3>متن حقوقی و شروط قرارداد</h3>'+terms+'<h3>مرجع حل اختلاف و نشانی ابلاغ</h3><p>'+esc(t.dispute||'')+'</p><div class="contract-signatures"><div>امضا و اثر انگشت عرضه‌کننده / فروشنده</div><div>امضا و اثر انگشت متقاضی / خریدار</div></div></article>';
  $('contractPreviewBody').innerHTML=activeContractHtml;$('contractPreviewModal').classList.remove('admin-hidden');
  if(lead){
   if(!ronikaDbConnected){$('leadActionMsg').textContent='برای ثبت پیش‌نویس در پرونده مرکزی، ابتدا به بانک مرکزی متصل شوید.';return;}
