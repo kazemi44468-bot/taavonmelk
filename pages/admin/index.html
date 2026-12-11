@@ -864,6 +864,7 @@ const $=id=>document.querySelector('#module-ronika [id="'+id+'"]'),fmt=n=>new In
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 let settings={...defaults},leads=[];
 let ronikaDbConnected=false;
+window.taavonSetRonikaDbConnected=value=>{ronikaDbConnected=!!value;};
 async function ronikaApi(action,extra={}){
  const endpoint=new URL('../../api/ronika.php',location.href);
  const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),credentials:'same-origin',cache:'no-store'});
@@ -1387,6 +1388,7 @@ async function centralRefresh(){
    centralPost('contracts.php',{action:'contracts_list'})
   ]);
   centralDbReady=true;
+  if(typeof window.taavonSetRonikaDbConnected==='function')window.taavonSetRonikaDbConnected(true);
   $('centralDbStatus').textContent='متصل و فعال · '+overview.serverVersion;
   $('centralDbTableCount').textContent=faCentral(overview.tableCount);
   $('centralDbRows').textContent=faCentral(overview.totalRows);
@@ -1402,6 +1404,7 @@ async function centralRefresh(){
   message.textContent='اتصال واقعی دیتابیس تأیید شد؛ جداول بانک اشخاص و قراردادها بررسی و فهرست‌ها دریافت شدند.';
  }catch(error){
   centralDbReady=false;
+  if(typeof window.taavonSetRonikaDbConnected==='function')window.taavonSetRonikaDbConnected(false);
   $('centralDbStatus').textContent='نیازمند احراز هویت یا خطا';
   message.textContent=error.message;
  }
