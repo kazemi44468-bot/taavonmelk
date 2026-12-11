@@ -43,7 +43,7 @@ $input = json_decode($raw ?: '', true);
 if (!is_array($input)) api_reply(400, ['ok' => false, 'message' => 'ساختار اطلاعات ارسالی معتبر نیست.']);
 $action = (string)($input['action'] ?? '');
 
-$adminActions = ['connection_status', 'admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
+$adminActions = ['connection_status', 'admin_database_overview', 'admin_list', 'admin_update', 'admin_settings_get', 'admin_settings_save', 'admin_clear', 'admin_import'];
 if (in_array($action, $adminActions, true)) {
     session_name('RONIKA_ADMIN_SESSION');
     if (session_status() !== PHP_SESSION_ACTIVE && !session_start()) {
@@ -80,6 +80,36 @@ try {
         payload LONGTEXT NOT NULL,
         updated_at DATETIME NOT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    if ($action === 'admin_database_overview') {
+        $databaseName = (string)($db->query('SELECT DATABASE() AS name')->fetch_assoc()['name'] ?? '');
+        $leadCount = (int)($db->query('SELECT COUNT(*) AS total FROM ronika_leads')->fetch_assoc()['total'] ?? 0);
+        $settingsCount = (int)($db->query('SELECT COUNT(*) AS total FROM ronika_settings')->fetch_assoc()['total'] ?? 0);
+        $tableResult = $db->query("SELECT TABLE_NAME, DATA_LENGTH, INDEX_LENGTH, UPDATE_TIME
+            FROM information_schema.TABLES
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME IN ('ronika_leads', 'ronika_settings')
+            ORDER BY TABLE_NAME");
+        $tables = [];
+        while ($table = $tableResult->fetch_assoc()) {
+            $name = (string)$table['TABLE_NAME'];
+            $tables[] = [
+                'name' => $name,
+                'rows' => $name === 'ronika_leads' ? $leadCount : $settingsCount,
+                'sizeBytes' => (int)$table['DATA_LENGTH'] + (int)$table['INDEX_LENGTH'],
+                'updatedAt' => $table['UPDATE_TIME'] ? (string)$table['UPDATE_TIME'] : null
+            ];
+        }
+        $db->close();
+        api_reply(200, [
+            'ok' => true,
+            'database' => $databaseName,
+            'tables' => $tables,
+            'totalLeads' => $leadCount,
+            'totalSettings' => $settingsCount,
+            'checkedAt' => date('c')
+        ]);
+    }
 
     if ($action === 'connection_status') {
         $info = $db->query('SELECT DATABASE() AS database_name, VERSION() AS server_version')->fetch_assoc();
