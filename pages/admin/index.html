@@ -998,7 +998,7 @@ async function showContract(lead,t,type='a'){
  const tokens=lead?Number(lead.tokens)||0:0;
  const base=Number(settings.basePrice)||defaults.basePrice,fee=Number(settings.fee)||defaults.fee,down=Number(settings.down)||25;
  const estimatedTotal=tokens*(base+fee),estimatedInitial=Math.round(estimatedTotal*down/100);
- const paymentRows=type==='b'
+ const paymentRows=type==='b'&&snapshot
   ?'<tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ</th></tr><tr><td>پیش‌پرداخت</td><td>طبق پیش‌ثبت‌نام</td><td>'+fmt(snapshot.downPaymentPct)+'٪</td><td>'+fmt(snapshot.downPaymentAmount)+' تومان</td></tr>'+snapshot.installments.map(row=>'<tr><td>قسط '+fmt(row.number)+'</td><td>'+esc(row.date)+'</td><td>'+fmt(row.pct)+'٪</td><td>'+fmt(row.amount)+' تومان</td></tr>').join('')
   :type==='b'?'<tr><td colspan="4">در پیش‌نمایش قالب، برنامه پرداخت واقعی پس از انتخاب پرونده پیش‌ثبت‌نام درج می‌شود.</td></tr>':'<tr><th>شرح</th><th>مبلغ</th></tr><tr><td>مبلغ برآوردی درخواست</td><td>'+fmt(estimatedTotal)+' تومان</td></tr><tr><td>پیش‌پرداخت برآوردی</td><td>'+fmt(estimatedInitial)+' تومان</td></tr>';
  const paymentTitle=type==='b'?'برنامه پرداخت ثبت‌شده در پیش‌ثبت‌نام':'برآورد مالی درخواست';
