@@ -143,6 +143,14 @@ try {
         if ($nationalId !== '' && !preg_match('/^\d{10}$/',$nationalId)) { $db->close(); contracts_reply(422,['ok'=>false,'message'=>'کد ملی باید ۱۰ رقم باشد.']); }
         if ($phone !== '' && !preg_match('/^09\d{9}$/',$phone)) { $db->close(); contracts_reply(422,['ok'=>false,'message'=>'شماره همراه معتبر نیست.']); }
         $id = trim((string)($person['id'] ?? ''));
+        if ($nationalId !== '') {
+            $byNational = $db->prepare('SELECT id FROM ronika_people WHERE national_id=? LIMIT 1');
+            $byNational->bind_param('s',$nationalId); $byNational->execute(); $matched = $byNational->get_result()->fetch_assoc(); $byNational->close();
+            if ($matched) {
+                if ($id !== '' && $id !== (string)$matched['id']) { $db->close(); contracts_reply(409,['ok'=>false,'code'=>'PERSON_EXISTS','message'=>'این کد ملی قبلاً به پرونده شخص دیگری اختصاص یافته است.']); }
+                $id = (string)$matched['id'];
+            }
+        }
         if ($id === '') $id = 'P'.strtoupper(bin2hex(random_bytes(8)));
         $payload = contracts_json($person);
         $nationalValue = $nationalId !== '' ? $nationalId : null;
@@ -166,6 +174,15 @@ try {
         ];
         $db->close();
         contracts_reply(200,['ok'=>true,'contracts'=>$contracts]);
+    }
+
+    if ($action === 'contract_versions') {
+        $id = trim((string)($input['id'] ?? ''));
+        $stmt = $db->prepare('SELECT version_no,content_html,snapshot,changed_at FROM ronika_contract_versions WHERE contract_id=? ORDER BY version_no DESC LIMIT 100');
+        $stmt->bind_param('s',$id); $stmt->execute(); $result=$stmt->get_result(); $versions=[];
+        while($row=$result->fetch_assoc()) $versions[]=['version'=>(int)$row['version_no'],'contentHtml'=>$row['content_html'],'snapshot'=>json_decode((string)$row['snapshot'],true),'changedAt'=>$row['changed_at']];
+        $stmt->close(); $db->close();
+        contracts_reply(200,['ok'=>true,'versions'=>$versions]);
     }
 
     if ($action === 'contract_get') {
@@ -198,6 +215,7 @@ try {
         $templateVersion = trim((string)($contract['templateVersion'] ?? ''));
         $snapshot = is_array($contract['snapshot'] ?? null) ? $contract['snapshot'] : [];
         if (!in_array($type,['a','b'],true) || $title==='' || $html==='') { $db->close(); contracts_reply(422,['ok'=>false,'message'=>'نوع، عنوان و متن قرارداد الزامی است.']); }
+        if ($status === 'امضاشده') { $db->close(); contracts_reply(422,['ok'=>false,'message'=>'ثبت وضعیت امضاشده از مسیر ذخیره عادی مجاز نیست؛ گردش کار امضا باید جداگانه تکمیل شود.']); }
         if (strlen($html)>1500000) { $db->close(); contracts_reply(413,['ok'=>false,'message'=>'متن قرارداد بیش از حد مجاز است.']); }
         if ($id==='') $id='C'.strtoupper(bin2hex(random_bytes(8)));
         $tracking = 'RC-'.date('ymd').'-'.strtoupper(bin2hex(random_bytes(4)));
