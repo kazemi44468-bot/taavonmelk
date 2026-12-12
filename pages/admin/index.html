@@ -1013,7 +1013,7 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  function doc(){const f=$('rcEditorFrame');return f.contentDocument||f.contentWindow.document}
  function switchView(name){root.querySelectorAll('[data-rc-view]').forEach(b=>b.classList.toggle('active',b.dataset.rcView===name));root.querySelectorAll('[data-rc-panel]').forEach(p=>p.classList.toggle('active',p.dataset.rcPanel===name));if(name==='archive')loadArchive().catch(e=>msg('rcEditorStatus',e.message));if(name==='versions')loadVersions().catch(e=>msg('rcEditorStatus',e.message));if(name==='referrals')renderEvents()}
  root.querySelectorAll('[data-rc-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.rcView)));
- function putInEditor(html){const d=doc();d.open();d.write(html);d.close();try{d.designMode='on';d.body.contentEditable='true'}catch(e){}}
+ function putInEditor(html){const d=doc();d.open();d.write(html);d.close();try{d.designMode='on';d.body.contentEditable='true';applyBookletSettings()}catch(e){}}
  function applyBookletSettings(){
   const d=doc(),w=d.defaultView;if(!d?.head||!d?.body)throw new Error('دفترچه هنوز بارگذاری نشده است.');
   let style=d.getElementById('rc-booklet-custom-style');if(!style){style=d.createElement('style');style.id='rc-booklet-custom-style';d.head.appendChild(style);}
