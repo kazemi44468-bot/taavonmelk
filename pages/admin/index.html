@@ -963,13 +963,14 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
   return d;
  }
  async function rcCreateContract(){
-  const status=$('rcComposeStatus');status.textContent='در حال آماده‌سازی قرارداد…';
+  const status=$('rcComposeStatus'),button=$('rcBuildContract');status.textContent='در حال آماده‌سازی قرارداد…';button.disabled=true;
   try{
    await authorize();
    if(typeof window.taavonConnectRonikaCentral==='function')await window.taavonConnectRonikaCentral();
    const selectedLeadId=$('rcLeadPicker').value;rcPopulateLeads(selectedLeadId);
    const mode=$('rcSourceMode').value,lead=mode==='lead'?rcGetSelectedLead():null;
    if(mode==='lead'&&!lead)throw new Error('یک پیش‌ثبت‌نام را انتخاب کنید.');
+   if(lead){if(lead.contractId)throw new Error('برای این پیش‌ثبت‌نام قبلاً قرارداد ثبت شده است؛ از بانک و آرشیو قراردادها همان پرونده را باز کنید.');const existingRows=(await post('contracts_list')).contracts||[];const linked=existingRows.find(x=>String(x.leadId||'')===String(lead.id));if(linked)throw new Error('برای این پیش‌ثبت‌نام قرارداد '+linked.trackingCode+' از قبل در آرشیو وجود دارد.');}
    const person=mode==='lead'?{name:lead.name||'',nationalId:lead.nationalId||'',phone:lead.phone||'',birthDate:lead.birthDate||'',address:lead.address||''}:{name:$('rcPersonName').value.trim(),nationalId:rcDigits($('rcPersonNational').value),birthDate:$('rcPersonBirth').value.trim(),phone:rcDigits($('rcPersonPhone').value),address:$('rcPersonAddress').value.trim()};
    if(!person.name||!person.nationalId||!person.birthDate||!person.phone||!person.address)throw new Error('نام، کد ملی، تاریخ تولد، شماره همراه و نشانی کامل طرف قرارداد الزامی است.');
    if(!/^\d{10}$/.test(person.nationalId))throw new Error('کد ملی باید ۱۰ رقم باشد.');
@@ -986,6 +987,7 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
    try{const full=await post('contract_get',{id:saved.id});putInEditor(full.contract.contentHtml);switchView('editor');msg('rcEditorStatus','قرارداد ایجاد شد · کد رهگیری: '+saved.trackingCode+' · برنامه پرداخت به‌صورت ثابت ذخیره شد.');}catch(editorError){msg('rcEditorStatus','قرارداد ثبت شده است؛ بارگذاری دوباره متن از آرشیو انجام دهید. '+editorError.message);}
    await loadArchive().catch(()=>{});
   }catch(error){status.textContent='ایجاد قرارداد انجام نشد: '+error.message}
+  finally{button.disabled=false;}
  }
  async function post(action,extra={}){const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const data=await res.json().catch(()=>null);if(!res.ok||!data?.ok)throw new Error(data?.message||('خطای بانک قراردادها: '+res.status));return data}
  async function authorize(){const res=await fetch('../../api/db-setup/index.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'authorize'})});const data=await res.json().catch(()=>null);if(!res.ok||!data?.ok)throw new Error(data?.message||'ورود امن مدیریت یا اتصال بانک اطلاعاتی برقرار نیست.');return data}
