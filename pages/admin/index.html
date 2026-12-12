@@ -1308,7 +1308,7 @@ async function showContract(lead,t,type='a'){
 }
 $('contractTemplateType').value='a';loadContractTemplateEditor();
 $('createLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;if(typeof window.taavonOpenContractWizard==='function')window.taavonOpenContractWizard(lead.id);else $('leadActionMsg').textContent='مرکز تشکیل قرارداد هنوز بارگذاری نشده است.';};
-$('printLeadContract').onclick=async()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;const type=$('leadContractType').value||'a';await showContract(lead,getTemplate(type),type);if(activeContractHtml)setTimeout(printContract,80);};
+$('printLeadContract').onclick=()=>{};
 $('printContractPreview').onclick=printContract;
 function printContract(){
  const w=window.open('','_blank');if(!w){alert('مرورگر بازشدن پنجره چاپ را مسدود کرده است.');return;}
