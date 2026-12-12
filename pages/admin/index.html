@@ -982,10 +982,9 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
    const saved=await post('contract_save',{contract:{type:'a',title:currentTitle,status:'پیش‌نویس',personId:personResult.id,leadId:lead?String(lead.id):'',templateVersion:currentTemplateVersion,contentHtml:getEditorHtml(),snapshot:{project:'رونیکای دردشت',source:mode,leadId:lead?String(lead.id):null,personId:personResult.id,person,paymentPlanSnapshot:payment,tokenCount:Number($('rcTokenCount').value),createdAt:new Date().toISOString()}}});
    currentId=saved.id;currentTracking=saved.trackingCode;currentEvents=[];currentStatus='پیش‌نویس';currentTitle=currentTitle+' · '+saved.trackingCode;
    let leadSyncWarning='';if(lead){lead.contractId=saved.id;lead.personId=personResult.id;lead.contractTrackingCode=saved.trackingCode;lead.contractStatus='پیش‌نویس';lead.contractSnapshot={source:'contract-center',paymentPlanSnapshot:payment,contractId:saved.id};try{await rcUpdateLead(lead)}catch(e){leadSyncWarning=' قرارداد ثبت شد، اما به‌روزرسانی وضعیت پیش‌ثبت‌نام ناموفق بود: '+e.message;}}
-   putInEditor((await post('contract_get',{id:saved.id})).contract.contentHtml);
-   switchView('editor');msg('rcEditorStatus','قرارداد ایجاد شد · کد رهگیری: '+saved.trackingCode+' · برنامه پرداخت به‌صورت ثابت ذخیره شد.');
    status.textContent='پیش‌نویس کامل قرارداد در بانک مرکزی ثبت شد. کد رهگیری: '+saved.trackingCode+'.'+leadSyncWarning;
-   await loadArchive();
+   try{const full=await post('contract_get',{id:saved.id});putInEditor(full.contract.contentHtml);switchView('editor');msg('rcEditorStatus','قرارداد ایجاد شد · کد رهگیری: '+saved.trackingCode+' · برنامه پرداخت به‌صورت ثابت ذخیره شد.');}catch(editorError){msg('rcEditorStatus','قرارداد ثبت شده است؛ بارگذاری دوباره متن از آرشیو انجام دهید. '+editorError.message);}
+   await loadArchive().catch(()=>{});
   }catch(error){status.textContent='ایجاد قرارداد انجام نشد: '+error.message}
  }
  async function post(action,extra={}){const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const data=await res.json().catch(()=>null);if(!res.ok||!data?.ok)throw new Error(data?.message||('خطای بانک قراردادها: '+res.status));return data}
