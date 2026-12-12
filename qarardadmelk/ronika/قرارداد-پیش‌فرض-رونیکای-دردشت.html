@@ -8,14 +8,14 @@
 @font-face{font-family:Vazirmatn;src:url('../../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:IranNastaliq;src:url('../../assets/fonts/irannastaliq.woff') format('woff')}
 :root{--ink:#1b2430;--soft:#596575;--gold:#b08d57;--gold-pale:#f4ecdc;--teal:#0f4c5c;--teal-pale:#e8f1f3;--line:#d8dee5}
-*{box-sizing:border-box}html,body{margin:0;background:#e8edf2;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:11.5px;line-height:1.75}
+*{box-sizing:border-box}html,body{margin:0;background:#e8edf2;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:11.5px;line-height:1.8} @page{size:A4;margin:0}
 .toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;padding:10px;background:#1b2430}
 .toolbar button{font:700 12px Vazirmatn;padding:8px 18px;border:1px solid var(--gold);border-radius:24px;background:var(--gold);color:#18242a;cursor:pointer}
 .toolbar span{color:#fff;align-self:center;font-size:10px}
-.page{width:210mm;min-height:297mm;height:297mm;margin:18px auto;background:#fff;box-shadow:0 12px 40px #182b3a22;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.page{width:210mm;min-height:297mm;height:auto;margin:18px auto;background:#fff;box-shadow:0 12px 40px #182b3a22;position:relative;overflow:visible;page-break-after:always;break-after:page;border:1px solid #e8e1d4}
 .page:last-child{page-break-after:auto;break-after:auto}
-.inner{height:100%;padding:10mm 13mm 9mm;display:flex;flex-direction:column;position:relative}
-.inner:before{content:"";position:absolute;inset:5mm;border:1px solid #b08d5766;pointer-events:none}
+.inner{min-height:297mm;height:auto;padding:10mm 13mm 9mm;display:flex;flex-direction:column;position:relative;background:linear-gradient(180deg,#fff 0%,#fff 88%,#fdfcf9 100%)}
+.inner:before{content:"";position:absolute;inset:5mm;border:1px solid #b08d5766;pointer-events:none;z-index:0}.inner:after{content:"";position:absolute;top:5mm;right:5mm;left:5mm;height:1.2mm;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45;pointer-events:none}
 .cover .inner{padding:10mm}.cover-frame{height:100%;border:2px solid var(--gold);padding:13mm 12mm 10mm;display:flex;flex-direction:column;background:linear-gradient(180deg,#fffdf8,#fff 55%,#fcfaf5);position:relative}
 .logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 5mm}
 .brand-name{text-align:center;font:26px IranNastaliq,Vazirmatn;color:var(--teal);margin:0 0 2mm}
@@ -35,7 +35,7 @@
 .head .brand{display:flex;align-items:center;gap:7px;color:var(--teal);font-weight:700}.head img{width:35px;height:35px;object-fit:contain}
 .head .doc{text-align:center;font-weight:700;flex:1}.head small{display:block;color:var(--soft);font-weight:400;font-size:9px}
 .head .date{font-size:9px;color:var(--soft);white-space:nowrap}
-.content{font-size:10.7px;text-align:justify;position:relative;z-index:1}
+.content{font-size:10.8px;text-align:justify;position:relative;z-index:1;flex:0 0 auto}.content h2{break-after:avoid-page}.content table{break-inside:avoid}.signatures{break-inside:avoid}
 .content h2{font-size:12px;color:var(--teal);background:linear-gradient(90deg,var(--teal-pale),transparent);border-right:4px solid var(--teal);padding:4px 8px;margin:6px 0 4px}
 .content p{margin:2px 0 4px;line-height:1.8}
 .n{font-weight:700;color:var(--teal)}
@@ -52,12 +52,12 @@ th{background:var(--teal-pale);color:var(--teal)}
 .footer{margin-top:7px;padding-top:5px;border-top:1px dashed #d8c9a9;display:flex;justify-content:space-between;color:var(--soft);font-size:8.5px}
 .page-no{background:var(--teal);color:white;border-radius:10px;padding:1px 9px}
 [contenteditable="true"]:focus{outline:1px dashed #c18b38;background:#fffdf5}
-@media print{html,body{background:#fff}.toolbar{display:none}.page{margin:0;box-shadow:none}.page .inner:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-@media screen and (max-width:850px){.page{width:100%;height:auto;min-height:0;margin:8px auto}.inner{min-height:297mm}.toolbar{position:sticky}.content{font-size:11px}}
+@media print{html,body{background:#fff}.toolbar{display:none}.page{width:210mm;min-height:297mm;margin:0;box-shadow:none;border:0;overflow:visible;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}.inner{min-height:297mm}.page .inner:before,.page .inner:after{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen and (max-width:850px){.page{width:100%;min-height:0;height:auto;margin:8px auto}.inner{min-height:297mm}.toolbar{position:sticky;flex-wrap:wrap}.content{font-size:11px}}
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">چاپ / ذخیره PDF</button><button onclick="document.querySelectorAll('[contenteditable=true]').forEach(x=>x.contentEditable='true')">فعال‌سازی ویرایش متن</button><span>فایل پیش‌فرض قابل تکمیل ـ ویرایش متن و سپس چاپ یا ذخیره PDF</span></div>
+<div class="toolbar"><button onclick="window.print()">چاپ / ذخیره PDF</button><span>دفترچه رسمی قرارداد · متن قابل ویرایش در پنل مدیریت</span></div>
 
 <section class="page cover"><div class="inner"><div class="cover-frame">
 <img class="logo" src="../../assets/images/logo.png" alt="لوگوی گروه تعاون ملک ایرانیان">
