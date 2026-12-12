@@ -472,7 +472,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <section id="adminApp" class="admin-wrap admin-hidden">
 
 <div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> ثبت عمومی پیش‌ثبت‌نام از طریق API روی هاست انجام می‌شود. برای مشاهده و مدیریت مرکزی پرونده‌ها، در بخش پایگاه داده رمز دیتابیس را وارد و اتصال به بانک مرکزی را برقرار کنید؛ نسخه محلی فقط نقش پشتیبان و انتقال داده‌های قدیمی را دارد.</div>
-<div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false">مدل قراردادی</button><button type="button" data-pane="ronikaContractCenter" role="tab" aria-selected="false">قرارداد و ویرایشگر</button><button type="button" data-pane="database" role="tab" aria-selected="false" hidden>مدیریت پایگاه داده (مسیر قدیمی)</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
+<div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false" hidden>مدل قراردادی (مسیر قبلی)</button><button type="button" data-pane="ronikaContractCenter" role="tab" aria-selected="false">مدل قراردادی و تشکیل قرارداد</button><button type="button" data-pane="database" role="tab" aria-selected="false" hidden>مدیریت پایگاه داده (مسیر قدیمی)</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
 <div class="admin-stat"><span>تعداد درخواست‌ها</span><b id="statLeads">۰</b></div>
@@ -570,11 +570,38 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </style>
 <div class="rc-workspace">
 <aside class="rc-side" aria-label="منوی مدیریت قرارداد رونیکا"><h3>مدیریت قرارداد رونیکا</h3>
-<button class="rc-nav active" data-rc-view="editor">ویرایش قرارداد پیش‌فرض</button>
+<button class="rc-nav active" data-rc-view="compose">تشکیل قرارداد</button>
+<button class="rc-nav" data-rc-view="editor">متن و الگوی اصلی قرارداد</button>
 <button class="rc-nav" data-rc-view="archive">بانک و آرشیو قراردادها</button>
 <button class="rc-nav" data-rc-view="referrals">ارجاعات و گردش کار</button>
 <button class="rc-nav" data-rc-view="versions">نسخه‌ها و سوابق</button></aside>
 <div class="rc-main">
+<section class="rc-view active" data-rc-panel="compose">
+<div class="rc-card"><h2>تشکیل قرارداد جدید</h2>
+<p>متقاضی را از پیش‌ثبت‌نام انتخاب کنید یا بدون پیش‌ثبت‌نام، مشخصات طرف قرارداد را مستقیماً ثبت نمایید. اطلاعات و برنامه پرداخت پس از صدور، به‌صورت نسخه ثابت در پرونده قرارداد نگهداری می‌شود.</p>
+<div class="rc-fields">
+<label>مسیر تشکیل قرارداد<select id="rcSourceMode"><option value="lead">از پیش‌ثبت‌نام‌های موجود</option><option value="direct">ثبت مستقیم طرف قرارداد</option></select></label>
+<label id="rcLeadPickerWrap">انتخاب پیش‌ثبت‌نام<select id="rcLeadPicker"><option value="">ابتدا بانک مرکزی را به‌روزرسانی کنید</option></select></label>
+<label>تعداد توکن / سهم<input id="rcTokenCount" type="number" min="1" step="1" placeholder="تعداد توکن یا سهم"></label>
+<label>روش پرداخت<select id="rcPaymentChoice"><option value="registered">برنامه ثبت‌شده در پیش‌ثبت‌نام</option><option value="semiannual">شش‌ماهه (با چک)</option><option value="quarterly">سه‌ماهه</option><option value="monthly">ماهانه</option></select></label>
+<label id="rcMonthlyStartWrap" hidden>شروع اقساط ماهانه<select id="rcMonthlyStart"><option value="۱۴۰۵/۱۱/۰۱">بهمن ۱۴۰۵</option><option value="۱۴۰۵/۱۲/۰۱">اسفند ۱۴۰۵</option></select></label>
+</div>
+<div id="rcLeadSourceSummary" class="rc-item">با انتخاب پیش‌ثبت‌نام، مشخصات و برنامه پرداخت آن نمایش داده می‌شود.</div>
+</div>
+<div class="rc-card" id="rcDirectPersonCard" hidden><h2>مشخصات طرف قرارداد</h2>
+<div class="rc-fields">
+<label>نام و نام خانوادگی<input id="rcPersonName" maxlength="190" autocomplete="name"></label>
+<label>کد ملی<input id="rcPersonNational" inputmode="numeric" maxlength="10"></label>
+<label>تاریخ تولد<input id="rcPersonBirth" placeholder="مثلاً ۱۳۷۰/۰۵/۲۱"></label>
+<label>شماره همراه<input id="rcPersonPhone" inputmode="tel" maxlength="14" autocomplete="tel"></label>
+<label style="grid-column:1/-1">نشانی کامل<textarea id="rcPersonAddress" rows="2"></textarea></label>
+</div>
+</div>
+<div class="rc-card"><h2>برنامه پرداخت قرارداد</h2><div id="rcPaymentPreview" class="rc-item">پس از انتخاب متقاضی و روش پرداخت، جدول اقساط نمایش داده می‌شود.</div>
+<div class="rc-actions"><button type="button" class="rc-btn primary" id="rcBuildContract">ایجاد پیش‌نویس کامل قرارداد</button><button type="button" class="rc-btn" id="rcReloadLeads">به‌روزرسانی پیش‌ثبت‌نام‌ها</button></div>
+<div class="rc-status" id="rcComposeStatus"></div>
+</div>
+</section>
 <section class="rc-view active" data-rc-panel="editor">
 <div class="rc-card"><h2>قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت</h2>
 <p>برای ویرایش، روی متن داخل صفحه کلیک کنید. ذخیره، نسخه جدیدی در بانک مستقل قراردادهای رونیکا ایجاد می‌کند و نسخه‌های قبلی در تاریخچه باقی می‌مانند.</p>
@@ -862,6 +889,99 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  const $=id=>root.querySelector('#'+id),endpoint='../../api/contracts.php',source='../../qarardadmelk/ronika/قرارداد-پیش‌فرض-رونیکای-دردشت.html';
  let currentId='',currentTracking='',currentTitle='قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت',currentType='a',currentStatus='الگوی پیش‌فرض',currentTemplateVersion='ronika-default-v1',currentEvents=[],currentVersions=[];
  function msg(id,text){const el=$(id);if(el)el.textContent=text||''}
+
+ function rcDigits(value){return String(value??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+ function rcFa(value){return String(value??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])}
+ function rcDateParts(value){const m=rcDigits(value).match(/^(\\d{4})[\\/\\-](\\d{1,2})[\\/\\-](\\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null}
+ function rcDateLabel(value){const p=rcDateParts(value);return p?rcFa(p.d+'/'+String(p.m).padStart(2,'0')+'/'+p.y):String(value||'')}
+ function rcAddMonths(value,n){const p=rcDateParts(value);if(!p)return value;const ix=p.y*12+p.m-1+n;return rcFa(Math.floor(ix/12)+'/'+String(ix%12+1).padStart(2,'0')+'/'+String(p.d).padStart(2,'0'))}
+ const rcDefaultPlans={
+  semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
+  quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
+  monthly:{enabled:true,start:'۱۴۰۵/۱۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
+ };
+ function rcMakePayment(key,tokens,startOverride){
+  const cfg=window.taavonRonikaSettings||settings||{},price=Number(cfg.price||cfg.basePrice||339000000),down=Number(cfg.down||25),plans={...rcDefaultPlans,...(cfg.paymentPlans||{})},p=plans[key]||rcDefaultPlans[key];
+  if(!p||p.enabled===false)throw new Error('این مدل پرداخت در تنظیمات فعلی غیرفعال است.');
+  const total=tokens*price;let dates=Array.isArray(p.dates)?p.dates.slice():[];
+  if(key==='monthly'){dates=[];const start=startOverride||p.start||rcDefaultPlans.monthly.start,end=p.end||rcDefaultPlans.monthly.end,a=rcDateParts(start),b=rcDateParts(end);if(a&&b){for(let i=0;i<60;i++){const d=rcAddMonths(start,i),q=rcDateParts(d);dates.push(d);if(q&&(q.y>b.y||(q.y===b.y&&q.m>=b.m)))break}}}
+  if(!dates.length)throw new Error('برای این روش پرداخت، تاریخ اقساط در تنظیمات محاسبه‌گر تعریف نشده است.');
+  const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:rcDefaultPlans.semiannual.pcts):(Array.isArray(p.pcts)&&p.pcts.length===dates.length?p.pcts:Array(dates.length).fill(75/dates.length));
+  let used=0;const installments=dates.map((date,i)=>{const pct=i===dates.length-1?75-pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0):Number(pcts[i]??75/dates.length),amount=i===dates.length-1?Math.round(total*.75)-used:Math.round(total*pct/100);used+=amount;return {number:i+1,date:rcDateLabel(date),pct,amount}});
+  return {name:({semiannual:'شش‌ماهه با چک',quarterly:'سه‌ماهه',monthly:'ماهانه'})[key],planKey:key,unitPrice:price,downPaymentPct:down,downPaymentDueDate:cfg.due||'طبق توافق',totalAmount:total,downPaymentAmount:Math.round(total*down/100),installments,monthlyStart:key==='monthly'?(startOverride||p.start||rcDefaultPlans.monthly.start):null,requiresCheck:key==='semiannual'};
+ }
+ function rcGetSelectedLead(){const id=$('rcLeadPicker')?.value;return Array.isArray(leads)?leads.find(x=>String(x.id)===String(id)):null}
+ function rcPopulateLeads(selectedId=''){
+  const select=$('rcLeadPicker');if(!select)return;const rows=Array.isArray(leads)?leads:[];
+  select.innerHTML='<option value="">انتخاب متقاضی پیش‌ثبت‌نام‌شده</option>'+rows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name||'بدون نام')+' · '+esc(x.nationalId||'بدون کد ملی')+' · '+esc(x.id)+'</option>').join('');
+  if(selectedId)select.value=String(selectedId);
+ }
+ function rcSourceChanged(){
+  const direct=$('rcSourceMode').value==='direct';$('rcLeadPickerWrap').hidden=direct;$('rcDirectPersonCard').hidden=!direct;
+  $('rcPaymentChoice').querySelector('option[value="registered"]').hidden=direct;
+  if(direct&&$('rcPaymentChoice').value==='registered')$('rcPaymentChoice').value='semiannual';
+  if(!direct){const lead=rcGetSelectedLead();if(lead)rcApplyLead(lead)}
+  rcRefreshPaymentPreview();
+ }
+ function rcApplyLead(lead){
+  if(!lead)return;$('rcTokenCount').value=Number(lead.tokens||lead.meters||0)||'';
+  $('rcLeadSourceSummary').textContent='متقاضی: '+(lead.name||'—')+' · کد ملی: '+(lead.nationalId||'—')+' · تماس: '+(lead.phone||'—')+' · تعداد توکن: '+(lead.tokens||0)+' · روش ثبت‌شده: '+(lead.paymentPlanSnapshot?.name||lead.paymentPlan||'ثبت نشده');
+  const has=!!(lead.paymentPlanSnapshot&&Array.isArray(lead.paymentPlanSnapshot.installments));
+  $('rcPaymentChoice').value=has?'registered':(lead.paymentPlan||'semiannual');
+  rcRefreshPaymentPreview();
+ }
+ function rcCurrentPayment(){
+  const mode=$('rcSourceMode').value,lead=mode==='lead'?rcGetSelectedLead():null,choice=$('rcPaymentChoice').value,tokens=Math.max(0,Math.floor(Number($('rcTokenCount').value)||0));
+  if(!tokens)throw new Error('تعداد توکن یا سهم را وارد کنید.');
+  if(choice==='registered'&&lead?.paymentPlanSnapshot)return JSON.parse(JSON.stringify(lead.paymentPlanSnapshot));
+  if(choice==='registered')throw new Error('برای این پیش‌ثبت‌نام برنامه پرداخت ثبت‌شده وجود ندارد؛ یکی از مدل‌های پرداخت را انتخاب کنید.');
+  return rcMakePayment(choice,tokens,$('rcMonthlyStart').value);
+ }
+ function rcRefreshPaymentPreview(){
+  const choice=$('rcPaymentChoice').value;$('rcMonthlyStartWrap').hidden=choice!=='monthly';
+  try{const p=rcCurrentPayment(),rows=[{number:'پیش‌پرداخت',date:p.downPaymentDueDate||'—',pct:p.downPaymentPct??25,amount:p.downPaymentAmount||0},...(p.installments||[])];
+   $('rcPaymentPreview').innerHTML='<b>'+esc(p.name||choice)+'</b> · مبلغ کل: '+esc(fmt(p.totalAmount))+' تومان · پیش‌پرداخت: '+esc(fmt(p.downPaymentAmount))+' تومان · '+(p.requiresCheck?'ارائه چک برای اقساط لازم است':'بدون الزام چک')+'<div style="overflow:auto;margin-top:8px"><table class="rc-table"><thead><tr><th>مرحله</th><th>سررسید</th><th>درصد</th><th>مبلغ (تومان)</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.number==='پیش‌پرداخت'?'پیش‌پرداخت':'قسط '+r.number)+'</td><td>'+esc(r.date)+'</td><td>'+esc(fmt(r.pct))+'٪</td><td>'+esc(fmt(r.amount))+'</td></tr>').join('')+'</tbody></table></div>';
+  }catch(e){$('rcPaymentPreview').textContent=e.message}
+ }
+ function rcSetText(el,value){if(el)el.textContent=value==null?'':String(value)}
+ function rcFillDocument(person,tokens,payment,trackingLabel){
+  const d=doc(),name=person.name||'',national=person.nationalId||'',phone=person.phone||'',birth=person.birthDate||'',address=person.address||'';
+  const cover=d.querySelector('.cover .party:nth-child(2)');if(cover){const ps=cover.querySelectorAll('p');if(ps[0])ps.innerHTML='<b>نام:</b> '+esc(name);if(ps[1])ps.innerHTML='<b>کد ملی:</b> '+esc(national);if(ps[2])ps.innerHTML='<b>نشانی و تماس:</b> '+esc(address)+' · '+esc(phone)}
+  d.querySelectorAll('.head .date').forEach(el=>rcSetText(el,'تاریخ: '+new Date().toLocaleDateString('fa-IR')));
+  const meta=d.querySelector('.cover .meta');if(meta){const divs=meta.querySelectorAll('div');if(divs[1])rcSetText(divs[1].querySelector('b'),trackingLabel||'پس از ثبت تولید می‌شود');if(divs[2])rcSetText(divs[2].querySelector('b'),new Date().toLocaleDateString('fa-IR'))}
+  d.querySelectorAll('.content p').forEach(p=>{if(p.textContent.includes('طرف دوم، شخص حقیقی ثبت‌نام‌کننده'))p.innerHTML='<span class="n">۱-۲.</span> طرف دوم، '+esc(name)+'، فرزند/مشخصات تکمیلی مطابق مدارک هویتی پیوست، دارای کد ملی '+esc(national)+'، تاریخ تولد '+esc(birth)+'، شماره تماس '+esc(phone)+' و نشانی '+esc(address)+' که از این پس «خریدار» یا «متصالح» نامیده می‌شود.'});
+  const h2s=[...d.querySelectorAll('.content h2')],h2=h2s.find(x=>x.textContent.includes('ماده ۲'));if(h2){const table=h2.nextElementSibling?.nextElementSibling;if(table?.tagName==='TABLE'){const rows=table.querySelectorAll('tr');if(rows[1]?.cells[1])rcSetText(rows[1].cells[1],tokens);if(rows[2]?.cells[1])rcSetText(rows[2].cells[1],tokens+' مترمربع');}}
+  const h3=h2s.find(x=>x.textContent.includes('ماده ۳'));if(h3){const p=h3.nextElementSibling,b=p?.querySelectorAll('b');const rial=Number(payment.totalAmount||0)*10;if(b?.[0])rcSetText(b[0],fmt(rial));if(b?.[1])rcSetText(b[1],'مبلغ به حروف توسط مدیر تکمیل شود');}
+  const h4=h2s.find(x=>x.textContent.includes('ماده ۴'));if(h4){const p=h4.nextElementSibling,table=p?.nextElementSibling;if(table?.tagName==='TABLE'){const rows=[{number:'پیش‌پرداخت',date:payment.downPaymentDueDate||'—',pct:payment.downPaymentPct??25,amount:payment.downPaymentAmount||0,detail:'نقدی'},...(payment.installments||[]).map(x=>({...x,detail:payment.requiresCheck?'چک':'طبق توافق'}))];table.innerHTML='<thead><tr><th>مرحله</th><th>تاریخ سررسید</th><th>درصد</th><th>مبلغ (ریال)</th><th>شرح / روش پرداخت</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.number==='پیش‌پرداخت'?'پیش‌پرداخت':'قسط '+r.number)+'</td><td>'+esc(r.date)+'</td><td>'+esc(fmt(r.pct))+'٪</td><td>'+esc(fmt(Number(r.amount)*10))+'</td><td>'+esc(r.detail)+'</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">جمع کل</th><th>'+esc(fmt(Number(payment.totalAmount||0)*10))+'</th><th>۱۰۰٪</th></tr></tfoot>';}
+   const method=h4.parentElement.querySelector('p .n')?.parentElement?.nextElementSibling;const methodP=[...h4.parentElement.querySelectorAll('p')].find(x=>x.textContent.includes('نوع برنامه پرداخت انتخابی'));if(methodP){const span=methodP.querySelector('span[contenteditable]');if(span)rcSetText(span,payment.name||'برنامه پرداخت انتخابی');}
+  }
+  d.querySelectorAll('.content').forEach(el=>{el.innerHTML=el.innerHTML.replaceAll('[نام خریدار]',esc(name)).replaceAll('[نام ثبت‌نام‌کننده]',esc(name)).replaceAll('[از اطلاعات پیش‌ثبت‌نام]',esc(national));});
+  return d;
+ }
+ async function rcCreateContract(){
+  const status=$('rcComposeStatus');status.textContent='در حال آماده‌سازی قرارداد…';
+  try{
+   await authorize();
+   const mode=$('rcSourceMode').value,lead=mode==='lead'?rcGetSelectedLead():null;
+   if(mode==='lead'&&!lead)throw new Error('یک پیش‌ثبت‌نام را انتخاب کنید.');
+   const person=mode==='lead'?{name:lead.name||'',nationalId:lead.nationalId||'',phone:lead.phone||'',birthDate:lead.birthDate||'',address:lead.address||''}:{name:$('rcPersonName').value.trim(),nationalId:rcDigits($('rcPersonNational').value),birthDate:$('rcPersonBirth').value.trim(),phone:rcDigits($('rcPersonPhone').value),address:$('rcPersonAddress').value.trim()};
+   if(!person.name||!person.nationalId||!person.birthDate||!person.phone||!person.address)throw new Error('نام، کد ملی، تاریخ تولد، شماره همراه و نشانی کامل طرف قرارداد الزامی است.');
+   if(!/^\\d{10}$/.test(person.nationalId))throw new Error('کد ملی باید ۱۰ رقم باشد.');
+   if(!/^09\\d{9}$/.test(person.phone))throw new Error('شماره همراه باید با ۰۹ و ۱۱ رقم وارد شود.');
+   const payment=rcCurrentPayment();
+   await loadDefault();
+   currentId='';currentTracking='';currentType='a';currentStatus='پیش‌نویس';currentTitle='قرارداد صلح و واگذاری حقوق و امتیازات ـ '+person.name;currentTemplateVersion='ronika-default-v1';
+   rcFillDocument(person,Number($('rcTokenCount').value),payment,'پس از ثبت تولید می‌شود');
+   const personResult=await post('person_save',{person:{name:person.name,nationalId:person.nationalId,phone:person.phone,data:{birthDate:person.birthDate,address:person.address,source:mode,leadId:lead?String(lead.id):null,tokens:Number($('rcTokenCount').value),paymentPlanSnapshot:payment}}});
+   const saved=await post('contract_save',{contract:{type:'a',title:currentTitle,status:'پیش‌نویس',personId:personResult.id,leadId:lead?String(lead.id):'',templateVersion:currentTemplateVersion,contentHtml:getEditorHtml(),snapshot:{project:'رونیکای دردشت',source:mode,leadId:lead?String(lead.id):null,personId:personResult.id,person,paymentPlanSnapshot:payment,tokenCount:Number($('rcTokenCount').value),createdAt:new Date().toISOString()}}});
+   currentId=saved.id;currentTracking=saved.trackingCode;currentEvents=[];currentStatus='پیش‌نویس';currentTitle=currentTitle+' · '+saved.trackingCode;
+   if(lead){lead.contractId=saved.id;lead.personId=personResult.id;lead.contractTrackingCode=saved.trackingCode;lead.contractStatus='پیش‌نویس';lead.contractSnapshot={source:'contract-center',paymentPlanSnapshot:payment,contractId:saved.id};try{await ronikaApi('admin_update',{lead})}catch(e){status.textContent='قرارداد ثبت شد، اما به‌روزرسانی وضعیت پیش‌ثبت‌نام ناموفق بود: '+e.message;}}
+   putInEditor((await post('contract_get',{id:saved.id})).contract.contentHtml);
+   switchView('editor');msg('rcEditorStatus','قرارداد ایجاد شد · کد رهگیری: '+saved.trackingCode+' · برنامه پرداخت به‌صورت ثابت ذخیره شد.');
+   status.textContent='پیش‌نویس کامل قرارداد در بانک مرکزی ثبت شد. کد رهگیری: '+saved.trackingCode;
+   await loadArchive();
+  }catch(error){status.textContent='ایجاد قرارداد انجام نشد: '+error.message}
+ }
  async function post(action,extra={}){const res=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});const data=await res.json().catch(()=>null);if(!res.ok||!data?.ok)throw new Error(data?.message||('خطای بانک قراردادها: '+res.status));return data}
  async function authorize(){const res=await fetch('../../api/db-setup/index.php',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'authorize'})});const data=await res.json().catch(()=>null);if(!res.ok||!data?.ok)throw new Error(data?.message||'ورود امن مدیریت یا اتصال بانک اطلاعاتی برقرار نیست.');return data}
  function doc(){const f=$('rcEditorFrame');return f.contentDocument||f.contentWindow.document}
@@ -878,6 +998,16 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  async function loadVersions(){if(!currentId){$('rcVersionList').innerHTML='<div class="rc-item">ابتدا قرارداد پیش‌فرض را بارگذاری و یک‌بار ذخیره کنید.</div>';return}await authorize();const data=await post('contract_versions',{id:currentId});currentVersions=data.versions||[];$('rcVersionList').innerHTML=currentVersions.length?currentVersions.map(v=>'<div class="rc-item"><b>نسخه '+v.version+'</b> · '+esc(v.changedAt)+'<div class="rc-actions"><button class="rc-btn" data-rc-version="'+v.version+'">بارگذاری برای بررسی</button></div></div>').join(''):'<div class="rc-item">نسخه‌ای ثبت نشده است.</div>'}
  function renderEvents(){const html=currentEvents.length?currentEvents.slice().reverse().map(e=>'<div class="rc-item"><b>'+esc(e.type)+'</b> · '+esc(e.createdAt)+'<br>'+esc(e.description||'')+'</div>').join(''):'<div class="rc-item">هنوز ارجاع یا رویدادی ثبت نشده است.</div>';if($('rcReferralHistory'))$('rcReferralHistory').innerHTML=html}
  async function submitReferral(){if(!currentId)throw new Error('ابتدا قرارداد را بارگذاری و یک‌بار در بانک مرکزی ذخیره کنید.');const to=$('rcReferralTo').value.trim(),note=$('rcReferralNote').value.trim();if(!to||!note)throw new Error('مقصد ارجاع و شرح اقدام مورد انتظار را وارد کنید.');await authorize();await post('contract_event',{contractId:currentId,type:'ارجاع',description:'ارجاع به '+to+' ـ '+note,metadata:{to,note,trackingCode:currentTracking}});const data=await post('contract_get',{id:currentId});currentEvents=data.contract.events||[];$('rcReferralTo').value='';$('rcReferralNote').value='';msg('rcReferralStatus','ارجاع در تاریخچه قرارداد ثبت شد.');renderEvents()}
+
+ $('rcSourceMode').addEventListener('change',rcSourceChanged);
+ $('rcLeadPicker').addEventListener('change',()=>{const lead=rcGetSelectedLead();if(lead)rcApplyLead(lead);else rcRefreshPaymentPreview()});
+ $('rcTokenCount').addEventListener('input',rcRefreshPaymentPreview);
+ $('rcPaymentChoice').addEventListener('change',rcRefreshPaymentPreview);
+ $('rcMonthlyStart').addEventListener('change',rcRefreshPaymentPreview);
+ $('rcBuildContract').addEventListener('click',rcCreateContract);
+ $('rcReloadLeads').addEventListener('click',async()=>{try{await authorize();const r=await ronikaApi('admin_list');leads=Array.isArray(r.leads)?r.leads:[];rcPopulateLeads($('rcLeadPicker').value);msg('rcComposeStatus','فهرست پیش‌ثبت‌نام‌ها به‌روزرسانی شد.')}catch(e){msg('rcComposeStatus',e.message)}});
+ rcPopulateLeads();rcSourceChanged();
+ window.taavonOpenContractWizard=function(leadId){if(typeof activateRonikaPane==='function')activateRonikaPane('ronikaContractCenter');rcPopulateLeads(leadId);$('rcSourceMode').value='lead';rcSourceChanged();const lead=rcGetSelectedLead();if(lead)rcApplyLead(lead);switchView('compose')};
  $('rcLoadDefault').addEventListener('click',()=>loadDefault().catch(e=>msg('rcEditorStatus',e.message)));
  $('rcSaveDefault').addEventListener('click',()=>saveDefault().catch(e=>msg('rcEditorStatus',e.message)));
  $('rcPrintDefault').addEventListener('click',()=>{try{doc().defaultView.print()}catch(e){msg('rcEditorStatus','ابتدا قرارداد را بارگذاری کنید.')}});
@@ -1077,10 +1207,9 @@ $('saveLeadWorkflow').onclick=async()=>{
  try{
   await ronikaApi('admin_update',{lead});render();
   $('leadActionMsg').textContent='وضعیت و اقدام پرونده در پایگاه داده مرکزی ذخیره شد.';
-  if(lead.decision==='تأیید اولیه'&&!lead.contractSnapshot){
-   const type=$('leadContractType').value||'a';
-   await showContract(lead,getTemplate(type),type);
-   if(lead.contractSnapshot)$('leadActionMsg').textContent='پیش‌ثبت‌نام تأیید شد و پیش‌نویس قرارداد '+(type==='b'?'ب':'الف')+' به‌صورت خودکار ایجاد و در بانک مرکزی ذخیره شد.';
+  if(lead.decision==='تأیید اولیه'&&!lead.contractId){
+   $('leadActionMsg').textContent='پیش‌ثبت‌نام تأیید شد. برای تشکیل قرارداد کامل، از بخش «مدل قراردادی و تشکیل قرارداد» این متقاضی را انتخاب کنید.';
+   if(typeof window.taavonOpenContractWizard==='function')window.taavonOpenContractWizard(lead.id);
   }
  }
  catch(error){$('leadActionMsg').textContent='ذخیره در سرور انجام نشد: '+error.message;}
