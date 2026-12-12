@@ -61,7 +61,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
  <section class="section"><h2>مشخصات قرارداد</h2><div class="fields">
   <div class="field"><label>شماره قرارداد</label><input id="contractNo" placeholder="شماره قرارداد"></div>
   <div class="field"><label>تاریخ تنظیم</label><input id="contractDate" placeholder="۱۴۰۵/.. /.."></div>
-  <div class="field wide"><label>عنوان قرارداد</label><input id="contractTitle" value="قرارداد واگذاری و صلح امتیاز توکن‌های پروژه رونیکای دردشت"></div>
+  <div class="field wide"><label>عنوان قرارداد</label><input id="contractTitle" value="قرارداد صلح و واگذاری حقوق و امتیازات پروژه رونیکای دردشت"></div>
  </div></section>
  <section class="section"><h2>مشخصات مصالح / واگذارکننده</h2><div class="fields">
   <div class="field"><label>نام و نام خانوادگی</label><input id="sellerName" value="دکتر محمدرضا حصاری"></div><div class="field"><label>کد ملی</label><input id="sellerNational" value="۱۰۶۴۱۶۵۴۲۷"></div>
@@ -197,7 +197,7 @@ $('resetBtn').addEventListener('click',()=>{if(!confirm('اطلاعات این �
 async function loadConfig(){
  try{const response=await fetch('api/ronika.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'public_settings'}),credentials:'same-origin',cache:'no-store'});const data=await response.json();if(!response.ok||!data.ok||!data.settings)throw new Error('تنظیمات عمومی محاسبه‌گر در دسترس نیست');cfg={...cfg,...data.settings};if(Number(cfg.price)>0)$('unitPrice').value=cfg.price;if(Number(cfg.down)>0)$('downPct').value=cfg.down;$('downDate').value=cfg.due||defaults.due;plans={...defaultPlans,...(cfg.paymentPlans||{})};$('configStatus').textContent='تنظیمات جاری محاسبه‌گر بارگذاری شد.'}
  catch(e){$('unitPrice').value=cfg.price;$('downPct').value=cfg.down;$('downDate').value=cfg.due;$('configStatus').textContent='اتصال تنظیمات محاسبه‌گر برقرار نشد؛ مقادیر پایه فایل استفاده شده است.'}
- const saved=localStorage.getItem('ronika-contract-draft');if(saved){try{const d=JSON.parse(saved);ids.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});if(d.selected)selected=d.selected;if(d.monthlyStart)monthlyStart=d.monthlyStart;$('monthlyStart').value=monthlyStart}catch(e){}}
+ const saved=localStorage.getItem('ronika-contract-draft');if(saved){try{const d=JSON.parse(saved);ids.forEach(id=>{if(d[id]!==undefined&&(String(d[id]).trim()!==''||!['sellerName','sellerNational','sellerFather','sellerBirth','sellerPostal','sellerPhone','sellerAddress','bankInfo','subjectText'].includes(id)))$(id).value=d[id]});if(d.selected)selected=d.selected;if(d.monthlyStart)monthlyStart=d.monthlyStart;$('monthlyStart').value=monthlyStart}catch(e){}}
  render();
 }
 render();loadConfig();
