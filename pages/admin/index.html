@@ -622,7 +622,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <label class="field">وضعیت قرارداد<select id="leadContractStatus"><option value="تنظیم‌نشده">تنظیم‌نشده</option><option value="پیش‌نویس">پیش‌نویس</option><option value="ارسال برای متقاضی">ارسال برای متقاضی</option><option value="تأیید متقاضی">تأیید متقاضی</option><option value="آماده چاپ و امضا">آماده چاپ و امضا</option><option value="امضاشده">امضاشده</option><option value="لغوشده">لغوشده</option></select></label>
 <label class="field admin-modal-wide">یادداشت و شرح اقدام مدیر<textarea id="leadAdminNote" rows="3" placeholder="نتیجه بررسی، مدارک درخواستی یا اقدام انجام‌شده"></textarea></label>
 </div>
-<div class="admin-modal-footer"><button class="admin-btn" id="saveLeadWorkflow">ثبت اقدام و ذخیره وضعیت</button><button class="admin-btn secondary" id="createLeadContract">ایجاد پیش‌قرارداد</button><button class="admin-btn secondary" id="prepareLeadSms">آماده‌سازی پیامک</button><button class="admin-btn secondary" id="printLeadContract">چاپ پیش‌قرارداد</button></div>
+<div class="admin-modal-footer"><button class="admin-btn" id="saveLeadWorkflow">ثبت اقدام و ذخیره وضعیت</button><button class="admin-btn secondary" id="createLeadContract">تشکیل قرارداد کامل</button><button class="admin-btn secondary" id="prepareLeadSms">آماده‌سازی پیامک</button><button class="admin-btn secondary" id="printLeadContract" hidden>چاپ پیش‌قرارداد</button></div>
 <div id="leadActionMsg" class="admin-foot"></div>
 </div></div>
 <div id="contractPreviewModal" class="admin-modal admin-hidden" role="dialog" aria-modal="true" aria-labelledby="contractPreviewTitle">
@@ -1308,7 +1308,7 @@ async function showContract(lead,t,type='a'){
  }
 }
 $('contractTemplateType').value='a';loadContractTemplateEditor();
-$('createLeadContract').onclick=async()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;const type=$('leadContractType').value||'a';await showContract(lead,getTemplate(type),type);};
+$('createLeadContract').onclick=()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;if(typeof window.taavonOpenContractWizard==='function')window.taavonOpenContractWizard(lead.id);else $('leadActionMsg').textContent='مرکز تشکیل قرارداد هنوز بارگذاری نشده است.';};
 $('printLeadContract').onclick=async()=>{const lead=leads.find(x=>String(x.id)===activeLeadId);if(!lead)return;const type=$('leadContractType').value||'a';await showContract(lead,getTemplate(type),type);if(activeContractHtml)setTimeout(printContract,80);};
 $('printContractPreview').onclick=printContract;
 function printContract(){
