@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8f6">
+<title>دفتر تنظیم قرارداد | گروه تعاون ملک ایرانیان</title>
+<link rel="icon" href="assets/images/logo.png" type="image/png">
+<style>
+@font-face{font-family:Vazirmatn;src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#25483f;--teal:#187b6c;--gold:#b49345;--line:#dce7e1;--muted:#718078;--paper:#fff;--bg:#f2f6f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:contain}.brand strong{display:block;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:8px;font-weight:600;font-size:11px}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.gold{border-color:#d8c69f;color:#80652d;background:#fffdf7}
+.layout{max-width:1480px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:18px;align-items:start}
+.editor{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
+.editor-head{padding:16px 18px;border-bottom:1px solid var(--line);background:#fbfdfb}.editor-head h1{font-size:16px;margin:0 0 5px}.editor-head p{font-size:10px;color:var(--muted);margin:0;line-height:1.9}
+.section{padding:14px 16px;border-bottom:1px solid #edf2ef}.section h2{font-size:12px;margin:0 0 12px;color:#17675d;display:flex;align-items:center;gap:7px}.section h2:before{content:"";width:3px;height:15px;background:var(--gold);border-radius:4px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.wide{grid-column:1/-1}.field label{font-size:10px;color:#63766d;font-weight:600}.field input,.field select,.field textarea{width:100%;border:1px solid #dce7e1;border-radius:7px;background:#fff;padding:9px 10px;color:#263f38;outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#78b5a4;box-shadow:0 0 0 3px #187b6c12}.field textarea{min-height:75px;resize:vertical;line-height:1.9}
+.hint{font-size:9px;color:#7a8982;line-height:1.8;margin:9px 0 0}.plan-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.plan-option{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 5px;text-align:center;color:#587168}.plan-option b{display:block;font-size:11px}.plan-option small{font-size:9px;color:#819088}.plan-option.active{background:#eaf5f0;border-color:#76b5a3;color:#17675d;box-shadow:inset 0 0 0 1px #76b5a3}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.metric{background:#f6faf7;border:1px solid #e4eee8;border-radius:8px;padding:9px}.metric small{display:block;color:#78877f;font-size:9px}.metric b{display:block;font-size:12px;margin-top:4px;color:#24564b}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px}.schedule{width:100%;border-collapse:collapse;min-width:490px;font-size:10px}.schedule th,.schedule td{padding:8px;border-bottom:1px solid #edf2ef;text-align:right;white-space:nowrap}.schedule th{background:#edf5f1;color:#365f53}.schedule tr:last-child td{border-bottom:0}
+.document-wrap{min-width:0}.document-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.document-tools span{font-size:10px;color:var(--muted)}
+.paper{width:210mm;max-width:100%;margin:0 auto 18px;background:#fff;box-shadow:0 5px 25px #173f3510;border:1px solid #e3e8e4;position:relative;padding:17mm 18mm 18mm;min-height:297mm;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:7mm;border:1px solid #d7c69d;pointer-events:none}
+.paper:after{content:"";position:absolute;inset:9mm;border:1px solid #edf0e9;pointer-events:none}
+.paper-inner{position:relative;z-index:1}.doc-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #b49345;padding-bottom:12px;margin-bottom:20px;gap:15px}.doc-brand{display:flex;align-items:center;gap:10px}.doc-brand img{width:48px;height:48px;object-fit:contain}.doc-brand strong{font-size:13px;display:block}.doc-brand small{font-size:9px;color:#7b877f}.doc-meta{text-align:left;font-size:10px;line-height:2;color:#64736c}
+.doc-title{text-align:center;margin:24px 0 18px}.doc-title span{display:inline-block;color:#96763b;border-bottom:1px solid #d9c99f;padding:0 20px 8px;font-size:10px}.doc-title h1{font-size:22px;color:#244b40;margin:8px 0 3px}.doc-title p{font-size:10px;color:#7a867f;margin:0}
+.doc-section{margin:17px 0;break-inside:avoid}.doc-section h2{font-size:12px;color:#24675b;border-right:3px solid #b49345;padding:3px 8px;margin:0 0 9px;background:#f8faf8}.doc-text{font-size:11px;line-height:2.25;text-align:justify;color:#303d37}.doc-line{display:inline-block;min-width:85px;border-bottom:1px dotted #88958e;height:17px;vertical-align:baseline;padding:0 4px;color:#233f36;font-weight:600}.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.doc-item{font-size:10px;line-height:2.1;border-bottom:1px dotted #d6ded8;padding:3px 0}.doc-item b{color:#64736b;font-weight:600;margin-left:4px}.doc-item strong{font-weight:700;color:#253f36}
+.doc-table{width:100%;border-collapse:collapse;font-size:9px;margin-top:9px}.doc-table th,.doc-table td{border:1px solid #dce5df;padding:7px 6px;text-align:center}.doc-table th{background:#edf5f0;color:#315b50}.doc-table tfoot th{background:#f7f8f5}
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px;break-inside:avoid}.signature{border:1px solid #dce5df;min-height:105px;padding:10px;text-align:center}.signature b{display:block;font-size:11px}.signature span{display:block;font-size:9px;color:#78857e;margin-top:7px}.signature em{display:block;font-style:normal;font-size:9px;color:#9aa39e;margin-top:30px}
+.doc-footer{border-top:1px solid #d8c69f;margin-top:24px;padding-top:8px;display:flex;justify-content:space-between;color:#8a938d;font-size:8px}
+[contenteditable=true]{outline:1px dashed transparent;border-radius:3px}[contenteditable=true]:focus{outline-color:#a9c7b9;background:#fbfdfb}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.editor{position:static;max-height:none}.paper{width:100%;min-height:0;padding:35px 28px}.paper:before{inset:10px}.paper:after{inset:14px}}
+@media(max-width:560px){.topbar{padding:10px 12px;align-items:flex-start}.brand img{width:34px;height:34px}.actions .btn{padding:8px;font-size:10px}.layout{padding:0 9px;margin:12px auto}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.paper{padding:28px 20px;}.doc-grid{grid-template-columns:1fr}.doc-head{align-items:flex-start}.doc-meta{font-size:8px}}
+@page{size:A4;margin:0}
+@media print{
+ body{background:#fff!important;color:#111;font-size:11px}.topbar,.editor,.document-tools{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}.document-wrap{width:210mm}.paper{width:210mm;height:297mm;min-height:297mm;max-width:none;margin:0;border:0;box-shadow:none;padding:17mm 18mm 18mm;page-break-after:always;break-after:page;overflow:hidden}.paper:last-child{page-break-after:auto;break-after:auto}.paper:before{inset:7mm}.paper:after{inset:9mm}.doc-text{font-size:10.5px}.doc-section{margin:14px 0}.doc-footer{position:absolute;bottom:15mm;left:18mm;right:18mm}.doc-table{font-size:8.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><img src="assets/images/logo.png" alt="نشان گروه"><div><strong>گروه تعاون ملک ایرانیان</strong><small>دفتر تنظیم و تکمیل قراردادهای رونیکای دردشت</small></div></div>
+ <div class="actions"><button class="btn" type="button" id="saveBtn">ذخیره اطلاعات در این دستگاه</button><button class="btn gold" type="button" id="resetBtn">قرارداد جدید</button><button class="btn primary" type="button" id="printBtn">چاپ / ذخیره PDF</button></div>
+</header>
+<main class="layout">
+<aside class="editor">
+ <div class="editor-head"><h1>تنظیم قرارداد</h1><p>مشخصات طرفین را دستی وارد کنید، تعداد توکن را تعیین کنید و یکی از سه نظام پرداخت محاسبه‌گر را انتخاب کنید. پیش‌نمایش قرارداد هم‌زمان تکمیل می‌شود.</p></div>
+ <section class="section"><h2>مشخصات قرارداد</h2><div class="fields">
+  <div class="field"><label>شماره قرارداد</label><input id="contractNo" placeholder="شماره قرارداد"></div>
+  <div class="field"><label>تاریخ تنظیم</label><input id="contractDate" placeholder="۱۴۰۵/.. /.."></div>
+  <div class="field wide"><label>عنوان قرارداد</label><input id="contractTitle" value="قرارداد واگذاری و صلح امتیاز توکن‌های پروژه رونیکای دردشت"></div>
+ </div></section>
+ <section class="section"><h2>مشخصات مصالح / واگذارکننده</h2><div class="fields">
+  <div class="field"><label>نام و نام خانوادگی</label><input id="sellerName"></div><div class="field"><label>کد ملی</label><input id="sellerNational"></div>
+  <div class="field"><label>نام پدر</label><input id="sellerFather"></div><div class="field"><label>شماره تماس</label><input id="sellerPhone"></div>
+  <div class="field wide"><label>نشانی کامل</label><textarea id="sellerAddress"></textarea></div>
+ </div></section>
+ <section class="section"><h2>مشخصات متصالح / دریافت‌کننده</h2><div class="fields">
+  <div class="field"><label>نام و نام خانوادگی</label><input id="buyerName"></div><div class="field"><label>کد ملی</label><input id="buyerNational"></div>
+  <div class="field"><label>نام پدر</label><input id="buyerFather"></div><div class="field"><label>شماره تماس</label><input id="buyerPhone"></div>
+  <div class="field wide"><label>نشانی کامل</label><textarea id="buyerAddress"></textarea></div>
+ </div></section>
+ <section class="section"><h2>موضوع و مبلغ قرارداد</h2><div class="fields">
+  <div class="field"><label>تعداد توکن / سهم</label><input id="tokens" type="number" min="1" step="1" value="1"></div>
+  <div class="field"><label>قیمت هر توکن (تومان)</label><input id="unitPrice" type="number" min="0" step="1000000"></div>
+  <div class="field"><label>مبلغ کل قرارداد (تومان)</label><input id="totalPrice" type="text" readonly></div>
+  <div class="field"><label>درصد پیش‌پرداخت</label><input id="downPct" type="number" min="0" max="100" step="0.1"></div>
+  <div class="field"><label>تاریخ سررسید پیش‌پرداخت</label><input id="downDate" placeholder="تاریخ شمسی"></div>
+  <div class="field"><label>مبلغ پیش‌پرداخت (تومان)</label><input id="downAmount" type="text" readonly></div>
+ </div><p class="hint">قیمت، درصد پیش‌پرداخت و برنامه اقساط در شروع از تنظیمات جاری محاسبه‌گر رونیکا خوانده می‌شود؛ در صورت نیاز می‌توانید مبلغ و درصد را برای همین قرارداد تغییر دهید.</p></section>
+ <section class="section"><h2>انتخاب نظام پرداخت محاسبه‌گر</h2>
+  <div class="plan-picker"><button class="plan-option active" type="button" data-plan="semiannual"><b>شش‌ماهه</b><small>با چک</small></button><button class="plan-option" type="button" data-plan="quarterly"><b>سه‌ماهه</b><small>اقساط فصلی</small></button><button class="plan-option" type="button" data-plan="monthly"><b>ماهانه</b><small>اقساط ماهانه</small></button></div>
+  <div class="field" id="monthlyStartWrap" style="margin-top:10px;display:none"><label>شروع اقساط ماهانه</label><select id="monthlyStart"><option value="۱۴۰۵/۱۱/۰۱">بهمن ۱۴۰۵</option><option value="۱۴۰۵/۱۲/۰۱">اسفند ۱۴۰۵</option></select></div>
+  <div class="summary"><div class="metric"><small>تعداد اقساط</small><b id="installmentCount">—</b></div><div class="metric"><small>جمع مانده اقساط</small><b id="installmentTotal">—</b></div></div>
+  <div class="table-wrap"><table class="schedule"><thead><tr><th>شماره</th><th>تاریخ سررسید</th><th>درصد</th><th>مبلغ قسط (تومان)</th></tr></thead><tbody id="scheduleRows"></tbody><tfoot><tr><th colspan="3">جمع اقساط</th><th id="scheduleSum">—</th></tr></tfoot></table></div>
+  <p class="hint" id="planNote"></p>
+ </section>
+ <section class="section"><h2>توضیحات و شروط اختصاصی</h2><div class="fields"><div class="field wide"><label>موضوع و شرح اختصاصی قرارداد</label><textarea id="subjectText" placeholder="شرح دقیق موضوع، شماره اختصاصی واریزی، حقوق و امتیازات مورد توافق..."></textarea></div><div class="field wide"><label>شرایط و تعهدات تکمیلی</label><textarea id="termsText" placeholder="شرایط اختصاصی، تعهدات، مهلت‌ها و توافق‌های طرفین..."></textarea></div><div class="field wide"><label>توضیحات مربوط به تضمین / چک‌ها</label><textarea id="securityText" placeholder="شماره چک‌ها، بانک، شعبه، تاریخ و توضیحات؛ در صورت وجود"></textarea></div></div></section>
+ <section class="section"><h2>شهود</h2><div class="fields">
+  <div class="field"><label>شاهد اول</label><input id="witness1"></div><div class="field"><label>کد ملی شاهد اول</label><input id="witness1id"></div>
+  <div class="field"><label>شاهد دوم</label><input id="witness2"></div><div class="field"><label>کد ملی شاهد دوم</label><input id="witness2id"></div>
+ </div></section>
+</aside>
+<div class="document-wrap">
+ <div class="document-tools"><span>پیش‌نمایش برگه‌های قرارداد · صفحه‌بندی A4</span><span id="configStatus">در حال بررسی تنظیمات محاسبه‌گر…</span></div>
+ <article class="paper"><div class="paper-inner">
+  <div class="doc-head"><div class="doc-brand"><img src="assets/images/logo.png" alt=""><div><strong>گروه تعاون ملک ایرانیان</strong><small>پرونده قراردادی پروژه رونیکای دردشت</small></div></div><div class="doc-meta">شماره: <strong data-out="contractNo">—</strong><br>تاریخ: <strong data-out="contractDate">—</strong></div></div>
+  <div class="doc-title"><span>سند توافق و تعهدات طرفین</span><h1 data-out="contractTitle">قرارداد واگذاری و صلح امتیاز توکن‌های پروژه رونیکای دردشت</h1><p>این سند در چارچوب توافقات مندرج در مواد زیر تنظیم می‌شود.</p></div>
+  <section class="doc-section"><h2>ماده ۱ ـ طرفین قرارداد</h2><div class="doc-grid">
+   <div class="doc-item"><b>مصالح / واگذارکننده:</b><strong data-out="sellerName">................................</strong></div><div class="doc-item"><b>کد ملی:</b><strong data-out="sellerNational">....................</strong></div>
+   <div class="doc-item"><b>نام پدر:</b><strong data-out="sellerFather">....................</strong></div><div class="doc-item"><b>شماره تماس:</b><strong data-out="sellerPhone">....................</strong></div><div class="doc-item wide"><b>نشانی:</b><strong data-out="sellerAddress">........................................................................</strong></div>
+   <div class="doc-item"><b>متصالح / دریافت‌کننده:</b><strong data-out="buyerName">................................</strong></div><div class="doc-item"><b>کد ملی:</b><strong data-out="buyerNational">....................</strong></div>
+   <div class="doc-item"><b>نام پدر:</b><strong data-out="buyerFather">....................</strong></div><div class="doc-item"><b>شماره تماس:</b><strong data-out="buyerPhone">....................</strong></div><div class="doc-item wide"><b>نشانی:</b><strong data-out="buyerAddress">........................................................................</strong></div>
+  </div></section>
+  <section class="doc-section"><h2>ماده ۲ ـ موضوع قرارداد</h2><div class="doc-text">موضوع این قرارداد عبارت است از واگذاری و صلح <strong data-out="tokens">۱</strong> توکن / سهم از امتیازات پروژه رونیکای دردشت، با مشخصات و حدود حقوق مورد توافق طرفین. <span data-out="subjectText">شرح تکمیلی موضوع و مشخصات امتیاز در این قسمت درج می‌شود.</span></div></section>
+  <section class="doc-section"><h2>ماده ۳ ـ مبلغ و نحوه پرداخت</h2><div class="doc-text">مبلغ کل مورد توافق برابر <strong data-out="totalPrice">—</strong> تومان است. مبلغ پیش‌پرداخت معادل <strong data-out="downPct">۲۵</strong> درصد، برابر <strong data-out="downAmount">—</strong> تومان بوده و سررسید آن <strong data-out="downDate">—</strong> است. مانده مبلغ طبق نظام پرداخت <strong data-out="planName">شش‌ماهه</strong> و جدول زیر پرداخت می‌شود.</div>
+  <table class="doc-table"><thead><tr><th>شماره قسط</th><th>تاریخ سررسید</th><th>درصد از کل</th><th>مبلغ قسط (تومان)</th></tr></thead><tbody id="docSchedule"></tbody><tfoot><tr><th colspan="3">جمع اقساط</th><th id="docScheduleTotal">—</th></tr></tfoot></table>
+  <div class="doc-text" style="margin-top:8px">در نظام شش‌ماهه، ارائه چک برای هر قسط مطابق توافق طرفین الزامی است. توضیحات و شرایط مربوط به تضمین‌ها: <span data-out="securityText">....................................................</span></div></section>
+  <div class="doc-footer"><span>گروه تعاون ملک ایرانیان · قرارداد پروژه رونیکای دردشت</span><span>صفحه ۱ از ۲</span></div>
+ </div></article>
+ <article class="paper"><div class="paper-inner">
+  <div class="doc-head"><div class="doc-brand"><img src="assets/images/logo.png" alt=""><div><strong>گروه تعاون ملک ایرانیان</strong><small>ادامه قرارداد پروژه رونیکای دردشت</small></div></div><div class="doc-meta">شماره: <strong data-out="contractNo">—</strong><br>تاریخ: <strong data-out="contractDate">—</strong></div></div>
+  <section class="doc-section"><h2>ماده ۴ ـ تعهدات و شروط اختصاصی طرفین</h2><div class="doc-text" data-out="termsText">شرایط و تعهدات اختصاصی مورد توافق طرفین در این قسمت درج می‌شود. طرفین اقرار می‌نمایند مفاد مندرج در این ماده را مطالعه و با علم و اطلاع پذیرفته‌اند.</div></section>
+  <section class="doc-section"><h2>ماده ۵ ـ نسخ، اعتبار و امضا</h2><div class="doc-text">این قرارداد در دو نسخه متحدالمتن تنظیم و امضا شده و هر نسخه دارای اعتبار واحد است. طرفین با امضای ذیل، مفاد قرارداد و پیوست‌های آن از جمله جدول نظام پرداخت انتخاب‌شده را تأیید می‌نمایند. هرگونه اصلاح یا الحاق بعدی باید به تأیید و امضای طرفین برسد.</div></section>
+  <section class="doc-section"><h2>مشخصات شهود</h2><div class="doc-grid"><div class="doc-item"><b>شاهد اول:</b><strong data-out="witness1">........................</strong></div><div class="doc-item"><b>کد ملی:</b><strong data-out="witness1id">....................</strong></div><div class="doc-item"><b>شاهد دوم:</b><strong data-out="witness2">........................</strong></div><div class="doc-item"><b>کد ملی:</b><strong data-out="witness2id">....................</strong></div></div></section>
+  <div class="signature-grid"><div class="signature"><b>امضا و اثر انگشت مصالح / واگذارکننده</b><span data-out="sellerName">نام و نام خانوادگی</span><em>امضا و اثر انگشت</em></div><div class="signature"><b>امضا و اثر انگشت متصالح / دریافت‌کننده</b><span data-out="buyerName">نام و نام خانوادگی</span><em>امضا و اثر انگشت</em></div></div>
+  <div class="signature-grid"><div class="signature"><b>امضا و اثر انگشت شاهد اول</b><span data-out="witness1">نام شاهد</span><em>امضا و اثر انگشت</em></div><div class="signature"><b>امضا و اثر انگشت شاهد دوم</b><span data-out="witness2">نام شاهد</span><em>امضا و اثر انگشت</em></div></div>
+  <div class="doc-footer"><span>گروه تعاون ملک ایرانیان · قرارداد پروژه رونیکای دردشت</span><span>صفحه ۲ از ۲</span></div>
+ </div></article>
+</div>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.round(Number(n)||0)),digits=s=>String(s??'').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+const jalaliText=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const dateParts=s=>{const m=digits(s).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+const dateLabel=s=>{const p=dateParts(s);return p?jalaliText(p.d+'/'+String(p.m).padStart(2,'0')+'/'+p.y):s};
+const addJalaliMonths=(s,n)=>{const p=dateParts(s);if(!p)return s;const idx=p.y*12+(p.m-1)+n;return jalaliText(Math.floor(idx/12)+'/'+String(idx%12+1).padStart(2,'0')+'/'+String(p.d).padStart(2,'0'))};
+const defaults={price:339000000,down:25,due:'۲۹ آذر ۱۴۰۵',paymentPlans:{}};
+const defaultPlans={
+ semiannual:{enabled:true,dates:['۱۴۰۶/۰۴/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:[10,10,10,10,10,10,15],requiresCheck:true},
+ quarterly:{enabled:true,dates:['۱۴۰۶/۰۱/۰۱','۱۴۰۶/۰۴/۰۱','۱۴۰۶/۰۷/۰۱','۱۴۰۶/۱۰/۰۱','۱۴۰۷/۰۱/۰۱','۱۴۰۷/۰۴/۰۱','۱۴۰۷/۰۷/۰۱','۱۴۰۷/۱۰/۰۱','۱۴۰۸/۰۱/۰۱','۱۴۰۸/۰۴/۰۱','۱۴۰۸/۰۷/۰۱','۱۴۰۸/۱۰/۰۱','۱۴۰۹/۰۱/۰۱','۱۴۰۹/۰۴/۰۱'],pcts:Array(14).fill(75/14),requiresCheck:false},
+ monthly:{enabled:true,start:'۱۴۰۵/۱۱/۰۱',end:'۱۴۰۹/۰۴/۰۱',requiresCheck:false}
+};
+let cfg={...defaults},plans={...defaultPlans,...cfg.paymentPlans},selected='semiannual',monthlyStart='۱۴۰۵/۱۱/۰۱';
+const ids=['contractNo','contractDate','contractTitle','sellerName','sellerNational','sellerFather','sellerPhone','sellerAddress','buyerName','buyerNational','buyerFather','buyerPhone','buyerAddress','tokens','unitPrice','downPct','downDate','subjectText','termsText','securityText','witness1','witness1id','witness2','witness2id'];
+function val(id){return $(id).value.trim()}
+function setOut(id,value){document.querySelectorAll('[data-out="'+id+'"]').forEach(el=>el.textContent=value||'—')}
+function buildPlan(key,total){
+ const p=plans[key]||defaultPlans[key];if(p.enabled===false)return [];
+ let dates=Array.isArray(p.dates)?p.dates.slice():[];
+ if(key==='monthly'){dates=[];const start=monthlyStart||p.start||defaultPlans.monthly.start,end=p.end||defaultPlans.monthly.end,a=dateParts(start),b=dateParts(end);if(a&&b){let i=0,guard=0;while(guard++<60){const d=addJalaliMonths(start,i++);dates.push(d);const q=dateParts(d);if(q&&q.y===b.y&&q.m===b.m)break;if(q&&(q.y>b.y||(q.y===b.y&&q.m>b.m)))break}}}
+ const count=dates.length;if(!count)return [];
+ const pcts=key==='semiannual'?(Array.isArray(p.pcts)?p.pcts:defaultPlans.semiannual.pcts):(Array.isArray(p.pcts)&&p.pcts.length===count?p.pcts:Array(count).fill(75/count));
+ let used=0;return dates.map((date,i)=>{const pct=i===count-1?75-pcts.slice(0,-1).reduce((a,v)=>a+Number(v||0),0):Number(pcts[i]??(75/count)),amount=i===count-1?Math.round(total*.75)-used:Math.round(total*(pct/100));used+=amount;return {number:i+1,date:dateLabel(date),pct,amount}})
+}
+function render(){
+ const count=Math.max(1,Math.floor(Number($('tokens').value)||1)),unit=Math.max(0,Number($('unitPrice').value)||0),total=count*unit,downPct=Math.min(100,Math.max(0,Number($('downPct').value)||0)),initial=Math.round(total*downPct/100);
+ $('totalPrice').value=fmt(total);$('downAmount').value=fmt(initial);
+ const rows=buildPlan(selected,total),sum=rows.reduce((a,r)=>a+r.amount,0);
+ $('installmentCount').textContent=fmt(rows.length);$('installmentTotal').textContent=fmt(sum)+' تومان';$('scheduleRows').innerHTML=rows.map(r=>'<tr><td>'+fmt(r.number)+'</td><td>'+r.date+'</td><td>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(r.pct)+'٪</td><td>'+fmt(r.amount)+'</td></tr>').join('')||'<tr><td colspan="4">برای این روش قسطی تعریف نشده است.</td></tr>';$('scheduleSum').textContent=fmt(sum);
+ $('planNote').textContent=selected==='semiannual'?'این طرح مطابق محاسبه‌گر، با ارائه چک برای هر قسط است.':selected==='monthly'?'تاریخ شروع اقساط ماهانه مطابق انتخاب شما و پایان آن مطابق تنظیمات محاسبه‌گر است.':'اقساط سه‌ماهه مطابق تاریخ‌ها و درصدهای تنظیم‌شده در محاسبه‌گر است.';
+ $('monthlyStartWrap').style.display=selected==='monthly'?'flex':'none';
+ document.querySelectorAll('.plan-option').forEach(b=>b.classList.toggle('active',b.dataset.plan===selected));
+ setOut('tokens',fmt(count));setOut('totalPrice',fmt(total));setOut('downPct',new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(downPct));setOut('downAmount',fmt(initial));setOut('downDate',val('downDate'));setOut('planName',({semiannual:'شش‌ماهه',quarterly:'سه‌ماهه',monthly:'ماهانه'})[selected]);
+ const docRows=rows.map(r=>'<tr><td>'+fmt(r.number)+'</td><td>'+r.date+'</td><td>'+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(r.pct)+'٪</td><td>'+fmt(r.amount)+'</td></tr>').join('');
+ $('docSchedule').innerHTML=docRows||'<tr><td colspan="4">—</td></tr>';$('docScheduleTotal').textContent=fmt(sum)+' تومان';
+ ids.filter(id=>!['tokens','unitPrice','downPct','downDate'].includes(id)).forEach(id=>setOut(id,val(id)));
+ setOut('contractDate',val('contractDate'));setOut('contractNo',val('contractNo'));setOut('contractTitle',val('contractTitle'));
+}
+ids.forEach(id=>$(id).addEventListener('input',render));['tokens','unitPrice','downPct'].forEach(id=>$(id).addEventListener('change',render));
+document.querySelectorAll('.plan-option').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.plan;render()}));
+$('monthlyStart').addEventListener('change',()=>{monthlyStart=$('monthlyStart').value;render()});
+$('printBtn').addEventListener('click',()=>window.print());
+$('saveBtn').addEventListener('click',()=>{const data={};ids.forEach(id=>data[id]=$(id).value);data.selected=selected;data.monthlyStart=monthlyStart;localStorage.setItem('ronika-contract-draft',JSON.stringify(data));$('configStatus').textContent='پیش‌نویس در همین دستگاه ذخیره شد.'});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('اطلاعات این قرارداد پاک و فرم برای قرارداد جدید آماده شود؟'))return;ids.forEach(id=>{if(id==='tokens')$(id).value=1;else if(id==='contractTitle')$(id).value='قرارداد واگذاری و صلح امتیاز توکن‌های پروژه رونیکای دردشت';else $(id).value=''});$('unitPrice').value=cfg.price;$('downPct').value=cfg.down;$('downDate').value=cfg.due;selected='semiannual';monthlyStart='۱۴۰۵/۱۱/۰۱';$('monthlyStart').value=monthlyStart;render()});
+async function loadConfig(){
+ try{const response=await fetch('api/ronika.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'public_settings'}),credentials:'same-origin',cache:'no-store'});const data=await response.json();if(!response.ok||!data.ok||!data.settings)throw new Error('تنظیمات عمومی محاسبه‌گر در دسترس نیست');cfg={...cfg,...data.settings};if(Number(cfg.price)>0)$('unitPrice').value=cfg.price;if(Number(cfg.down)>0)$('downPct').value=cfg.down;$('downDate').value=cfg.due||defaults.due;plans={...defaultPlans,...(cfg.paymentPlans||{})};$('configStatus').textContent='تنظیمات جاری محاسبه‌گر بارگذاری شد.'}
+ catch(e){$('unitPrice').value=cfg.price;$('downPct').value=cfg.down;$('downDate').value=cfg.due;$('configStatus').textContent='اتصال تنظیمات محاسبه‌گر برقرار نشد؛ مقادیر پایه فایل استفاده شده است.'}
+ const saved=localStorage.getItem('ronika-contract-draft');if(saved){try{const d=JSON.parse(saved);ids.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});if(d.selected)selected=d.selected;if(d.monthlyStart)monthlyStart=d.monthlyStart;$('monthlyStart').value=monthlyStart}catch(e){}}
+ render();
+}
+render();loadConfig();
+})();
+</script>
+</body></html>
