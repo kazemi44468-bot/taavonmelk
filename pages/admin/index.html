@@ -577,13 +577,13 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </style>
 <div class="rc-workspace">
 <aside class="rc-side" aria-label="منوی مدیریت قرارداد رونیکا"><h3>مدیریت قرارداد رونیکا</h3>
-<button class="rc-nav active" data-rc-view="compose">تشکیل قرارداد</button>
-<button class="rc-nav" data-rc-view="editor">متن و الگوی اصلی قرارداد</button>
+<button class="rc-nav" data-rc-view="compose">تشکیل قرارداد جدید</button>
+<button class="rc-nav active" data-rc-view="editor">دفترچه و الگوی اصلی قرارداد</button>
 <button class="rc-nav" data-rc-view="archive">بانک و آرشیو قراردادها</button>
 <button class="rc-nav" data-rc-view="referrals">ارجاعات و گردش کار</button>
 <button class="rc-nav" data-rc-view="versions">نسخه‌ها و سوابق</button></aside>
 <div class="rc-main">
-<section class="rc-view active" data-rc-panel="compose">
+<section class="rc-view" data-rc-panel="compose">
 <div class="rc-card"><h2>تشکیل قرارداد جدید</h2>
 <p>متقاضی را از پیش‌ثبت‌نام انتخاب کنید یا بدون پیش‌ثبت‌نام، مشخصات طرف قرارداد را مستقیماً ثبت نمایید. اطلاعات و برنامه پرداخت پس از صدور، به‌صورت نسخه ثابت در پرونده قرارداد نگهداری می‌شود.</p>
 <div class="rc-fields">
@@ -609,7 +609,7 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="rc-status" id="rcComposeStatus"></div>
 </div>
 </section>
-<section class="rc-view" data-rc-panel="editor">
+<section class="rc-view active" data-rc-panel="editor">
 <div class="rc-card"><h2>قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت</h2>
 <p>برای ویرایش، روی متن داخل صفحه کلیک کنید. ذخیره، نسخه جدیدی در بانک مستقل قراردادهای رونیکا ایجاد می‌کند و نسخه‌های قبلی در تاریخچه باقی می‌مانند.</p>
 <div class="rc-actions"><button class="rc-btn primary" id="rcLoadDefault">بارگذاری قرارداد پیش‌فرض</button><button class="rc-btn" id="rcSaveDefault">ذخیره تغییرات و ثبت نسخه</button><button class="rc-btn gold" id="rcPrintDefault">چاپ / ذخیره PDF</button><button class="rc-btn" id="rcRefreshArchive">به‌روزرسانی بانک قراردادها</button></div><div class="rc-status" id="rcEditorStatus">برای شروع، قرارداد پیش‌فرض را بارگذاری کنید.</div></div>
@@ -1057,6 +1057,7 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  $('rcSubmitReferral').addEventListener('click',()=>submitReferral().catch(e=>msg('rcReferralStatus',e.message)));
  $('rcLoadVersions').addEventListener('click',()=>loadVersions().catch(e=>$('rcVersionList').textContent=e.message));
  $('rcVersionList').addEventListener('click',e=>{const b=e.target.closest('[data-rc-version]');if(!b)return;const v=currentVersions.find(x=>String(x.version)===b.dataset.rcVersion);if(!v)return;putInEditor(v.contentHtml);msg('rcEditorStatus','نسخه '+v.version+' برای بررسی بارگذاری شد؛ با ذخیره، نسخه جدید ساخته می‌شود.');switchView('editor')});
+ loadDefault().catch(e=>msg('rcEditorStatus','بارگذاری دفترچه با خطا روبه‌رو شد: '+e.message));
 })();
 </script>
 
