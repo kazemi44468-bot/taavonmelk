@@ -981,10 +981,10 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
    const personResult=await post('person_save',{person:{name:person.name,nationalId:person.nationalId,phone:person.phone,data:{birthDate:person.birthDate,address:person.address,source:mode,leadId:lead?String(lead.id):null,tokens:Number($('rcTokenCount').value),paymentPlanSnapshot:payment}}});
    const saved=await post('contract_save',{contract:{type:'a',title:currentTitle,status:'پیش‌نویس',personId:personResult.id,leadId:lead?String(lead.id):'',templateVersion:currentTemplateVersion,contentHtml:getEditorHtml(),snapshot:{project:'رونیکای دردشت',source:mode,leadId:lead?String(lead.id):null,personId:personResult.id,person,paymentPlanSnapshot:payment,tokenCount:Number($('rcTokenCount').value),createdAt:new Date().toISOString()}}});
    currentId=saved.id;currentTracking=saved.trackingCode;currentEvents=[];currentStatus='پیش‌نویس';currentTitle=currentTitle+' · '+saved.trackingCode;
-   if(lead){lead.contractId=saved.id;lead.personId=personResult.id;lead.contractTrackingCode=saved.trackingCode;lead.contractStatus='پیش‌نویس';lead.contractSnapshot={source:'contract-center',paymentPlanSnapshot:payment,contractId:saved.id};try{await rcUpdateLead(lead)}catch(e){status.textContent='قرارداد ثبت شد، اما به‌روزرسانی وضعیت پیش‌ثبت‌نام ناموفق بود: '+e.message;}}
+   let leadSyncWarning='';if(lead){lead.contractId=saved.id;lead.personId=personResult.id;lead.contractTrackingCode=saved.trackingCode;lead.contractStatus='پیش‌نویس';lead.contractSnapshot={source:'contract-center',paymentPlanSnapshot:payment,contractId:saved.id};try{await rcUpdateLead(lead)}catch(e){leadSyncWarning=' قرارداد ثبت شد، اما به‌روزرسانی وضعیت پیش‌ثبت‌نام ناموفق بود: '+e.message;}}
    putInEditor((await post('contract_get',{id:saved.id})).contract.contentHtml);
    switchView('editor');msg('rcEditorStatus','قرارداد ایجاد شد · کد رهگیری: '+saved.trackingCode+' · برنامه پرداخت به‌صورت ثابت ذخیره شد.');
-   status.textContent='پیش‌نویس کامل قرارداد در بانک مرکزی ثبت شد. کد رهگیری: '+saved.trackingCode;
+   status.textContent='پیش‌نویس کامل قرارداد در بانک مرکزی ثبت شد. کد رهگیری: '+saved.trackingCode+'.'+leadSyncWarning;
    await loadArchive();
   }catch(error){status.textContent='ایجاد قرارداد انجام نشد: '+error.message}
  }
@@ -1013,7 +1013,7 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  $('rcBuildContract').addEventListener('click',rcCreateContract);
  $('rcReloadLeads').addEventListener('click',async()=>{try{await authorize();if(typeof window.taavonConnectRonikaCentral==='function')await window.taavonConnectRonikaCentral();rcPopulateLeads($('rcLeadPicker').value);msg('rcComposeStatus','فهرست پیش‌ثبت‌نام‌ها به‌روزرسانی شد.')}catch(e){msg('rcComposeStatus',e.message)}});
  rcPopulateLeads();rcSourceChanged();
- window.taavonOpenContractWizard=function(leadId){if(typeof activateRonikaPane==='function')activateRonikaPane('ronikaContractCenter');rcPopulateLeads(leadId);$('rcSourceMode').value='lead';rcSourceChanged();const lead=rcGetSelectedLead();if(lead)rcApplyLead(lead);switchView('compose')};
+ window.taavonOpenContractWizard=function(leadId){document.querySelector('#module-ronika .admin-tabs [data-pane="ronikaContractCenter"]')?.click();rcPopulateLeads(leadId);$('rcSourceMode').value='lead';rcSourceChanged();const lead=rcGetSelectedLead();if(lead)rcApplyLead(lead);switchView('compose')};
  $('rcLoadDefault').addEventListener('click',()=>loadDefault().catch(e=>msg('rcEditorStatus',e.message)));
  $('rcSaveDefault').addEventListener('click',()=>saveDefault().catch(e=>msg('rcEditorStatus',e.message)));
  $('rcPrintDefault').addEventListener('click',()=>{try{doc().defaultView.print()}catch(e){msg('rcEditorStatus','ابتدا قرارداد را بارگذاری کنید.')}});
