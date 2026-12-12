@@ -471,7 +471,6 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 </div>
 <section id="adminApp" class="admin-wrap admin-hidden">
 
-<div class="admin-alert" style="background:#f1f8f4;border-color:#d8e9df;color:#46665a"><b>وضعیت ذخیره‌سازی:</b> ثبت عمومی پیش‌ثبت‌نام از طریق API روی هاست انجام می‌شود. برای مشاهده و مدیریت مرکزی پرونده‌ها، در بخش پایگاه داده رمز دیتابیس را وارد و اتصال به بانک مرکزی را برقرار کنید؛ نسخه محلی فقط نقش پشتیبان و انتقال داده‌های قدیمی را دارد.</div>
 <div class="admin-tabs" role="tablist" aria-label="بخش‌های مدیریت رونیکا"><button type="button" class="active" data-pane="overview" role="tab" aria-selected="true">داشبورد</button><button type="button" data-pane="settings" role="tab" aria-selected="false">تنظیمات قیمت و پرداخت</button><button type="button" data-pane="leads" role="tab" aria-selected="false">پیش‌ثبت‌نام‌ها</button><button type="button" data-pane="contracts" role="tab" aria-selected="false" hidden>مدل قراردادی (مسیر قبلی)</button><button type="button" data-pane="ronikaContractCenter" role="tab" aria-selected="false">مدل قراردادی و تشکیل قرارداد</button><button type="button" data-pane="database" role="tab" aria-selected="false" hidden>مدیریت پایگاه داده (مسیر قدیمی)</button><button type="button" data-pane="security" role="tab" aria-selected="false">تنظیم رمز محلی</button></div>
 <section class="admin-pane active" id="overview">
 <div class="admin-grid">
@@ -559,6 +558,14 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 #ronikaContractCenter .rc-btn.primary{background:#168477;border-color:#168477;color:#fff}#ronikaContractCenter .rc-btn.gold{background:#f8f1e2;border-color:#eadbb5;color:#745b25}
 #ronikaContractCenter .rc-status{font-size:9px;color:#71827b;min-height:20px;margin-top:7px}
 #ronikaContractCenter .rc-editor-frame{width:100%;height:78vh;min-height:650px;border:1px solid #dce5df;border-radius:8px;background:#fff}
+#ronikaContractCenter .rc-design-panel{background:linear-gradient(135deg,#fff 0%,#fbfaf6 100%);border-color:#e7dfce}
+#ronikaContractCenter .rc-design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ronikaContractCenter .rc-design-grid label{display:grid;gap:5px;font-size:10px;color:#526b61}
+#ronikaContractCenter .rc-design-grid select{width:100%;min-width:0;border:1px solid #e1e4dc;border-radius:7px;background:#fff;padding:8px;font:inherit;color:#294a42}
+#ronikaContractCenter .rc-design-grid .rc-check{display:flex;align-items:center;gap:7px;min-height:34px}
+#ronikaContractCenter .rc-design-grid input{accent-color:#927342}
+@media(max-width:760px){#ronikaContractCenter .rc-design-grid{grid-template-columns:1fr 1fr}}
+
 #ronikaContractCenter .rc-fields{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 #ronikaContractCenter .rc-fields label{display:grid;gap:4px;font-size:10px;color:#526b61}
 #ronikaContractCenter .rc-fields input,#ronikaContractCenter .rc-fields textarea{width:100%;border:1px solid #dfe9e4;border-radius:7px;padding:9px;font:inherit;font-size:10px}
@@ -606,7 +613,19 @@ a,a:link,a:visited,a:hover,a:active{text-decoration:none!important}
 <div class="rc-card"><h2>قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت</h2>
 <p>برای ویرایش، روی متن داخل صفحه کلیک کنید. ذخیره، نسخه جدیدی در بانک مستقل قراردادهای رونیکا ایجاد می‌کند و نسخه‌های قبلی در تاریخچه باقی می‌مانند.</p>
 <div class="rc-actions"><button class="rc-btn primary" id="rcLoadDefault">بارگذاری قرارداد پیش‌فرض</button><button class="rc-btn" id="rcSaveDefault">ذخیره تغییرات و ثبت نسخه</button><button class="rc-btn gold" id="rcPrintDefault">چاپ / ذخیره PDF</button><button class="rc-btn" id="rcRefreshArchive">به‌روزرسانی بانک قراردادها</button></div><div class="rc-status" id="rcEditorStatus">برای شروع، قرارداد پیش‌فرض را بارگذاری کنید.</div></div>
-<iframe class="rc-editor-frame" id="rcEditorFrame" title="ویرایشگر قرارداد پیش‌فرض رونیکا" sandbox="allow-same-origin allow-modals"></iframe>
+<div class="rc-card rc-design-panel">
+<h2>تنظیمات دفترچه قرارداد</h2>
+<div class="rc-design-grid">
+<label>قالب رنگی<select id="rcBookletTheme"><option value="classic">سبز یشمی و طلایی</option><option value="blue">آبی رسمی و نقره‌ای</option><option value="burgundy">زرشکی و طلایی</option></select></label>
+<label>اندازه متن<select id="rcBookletFont"><option value="10.2">جمع‌وجور</option><option value="10.8" selected>استاندارد</option><option value="11.5">درشت و خوانا</option></select></label>
+<label>فاصله حاشیه صفحات<select id="rcBookletMargin"><option value="compact">فشرده</option><option value="normal" selected>استاندارد</option><option value="wide">باز و رسمی</option></select></label>
+<label class="rc-check"><input type="checkbox" id="rcBookletWatermark" checked> نمایش نشان کم‌رنگ لوگو در صفحات</label>
+<label class="rc-check"><input type="checkbox" id="rcBookletLogo" checked> نمایش لوگو در سربرگ صفحات</label>
+</div>
+<div class="rc-actions"><button class="rc-btn primary" id="rcApplyBooklet">اعمال تنظیمات روی دفترچه</button><button class="rc-btn" id="rcResetBooklet">بازنشانی قالب</button></div>
+<div class="rc-status" id="rcDesignStatus">تنظیمات ظاهری روی نسخه قابل ویرایش و فایل چاپی اعمال می‌شود.</div>
+</div>
+<iframe class="rc-editor-frame" id="rcEditorFrame" title="دفترچه قرارداد رونیکای دردشت" sandbox="allow-same-origin allow-modals"></iframe>
 </section>
 <section class="rc-view" data-rc-panel="archive"><div class="rc-card"><h2>بانک و آرشیو قراردادهای رونیکا</h2><p>قراردادهای ثبت‌شده در بانک مستقل MariaDB، همراه با شناسه رهگیری، وضعیت و آخرین به‌روزرسانی.</p><div class="rc-actions"><button class="rc-btn primary" id="rcArchiveReload">بارگذاری فهرست</button></div><div id="rcArchiveList"></div></div></section>
 <section class="rc-view" data-rc-panel="referrals"><div class="rc-card"><h2>ثبت ارجاع و پیگیری</h2><p>ارجاع برای قرارداد انتخاب‌شده به‌صورت رویداد مستقل در تاریخچه ثبت می‌شود و متن قرارداد را تغییر نمی‌دهد.</p><div class="rc-fields"><label>ارجاع به / مسئول یا واحد<input id="rcReferralTo" placeholder="مثلاً مسئول حقوقی / مدیر پروژه"></label><label>شرح ارجاع و اقدام مورد انتظار<textarea id="rcReferralNote" rows="2" placeholder="موضوع بررسی، اصلاح یا تأیید موردنیاز"></textarea></label></div><div class="rc-actions"><button class="rc-btn primary" id="rcSubmitReferral">ثبت ارجاع</button></div><div class="rc-status" id="rcReferralStatus"></div></div><div class="rc-card"><h2>سوابق ارجاع</h2><div id="rcReferralHistory"></div></div></section>
@@ -995,6 +1014,20 @@ function ronikaBlankHtml(title,project,clauses){const rows=(clauses||[]).map(c=>
  function switchView(name){root.querySelectorAll('[data-rc-view]').forEach(b=>b.classList.toggle('active',b.dataset.rcView===name));root.querySelectorAll('[data-rc-panel]').forEach(p=>p.classList.toggle('active',p.dataset.rcPanel===name));if(name==='archive')loadArchive().catch(e=>msg('rcEditorStatus',e.message));if(name==='versions')loadVersions().catch(e=>msg('rcEditorStatus',e.message));if(name==='referrals')renderEvents()}
  root.querySelectorAll('[data-rc-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.rcView)));
  function putInEditor(html){const d=doc();d.open();d.write(html);d.close();try{d.designMode='on';d.body.contentEditable='true'}catch(e){}}
+ function applyBookletSettings(){
+  const d=doc(),w=d.defaultView;if(!d?.head||!d?.body)throw new Error('دفترچه هنوز بارگذاری نشده است.');
+  let style=d.getElementById('rc-booklet-custom-style');if(!style){style=d.createElement('style');style.id='rc-booklet-custom-style';d.head.appendChild(style);}
+  const themes={classic:{teal:'#0f4c5c',pale:'#e8f1f3',gold:'#b08d57',goldPale:'#f4ecdc',line:'#d8dee5'},blue:{teal:'#29465f',pale:'#edf2f7',gold:'#9b9b9b',goldPale:'#f0f1f2',line:'#d7dfe7'},burgundy:{teal:'#713c49',pale:'#f5ecef',gold:'#b18a52',goldPale:'#f6efe3',line:'#e2d8d9'}};
+  const theme=themes[$('rcBookletTheme').value]||themes.classic,font=$('rcBookletFont').value;
+  const margins={compact:'8mm 11mm 8mm',normal:'10mm 13mm 9mm',wide:'13mm 16mm 12mm'};
+  const margin=margins[$('rcBookletMargin').value]||margins.normal;
+  const watermark=$('rcBookletWatermark').checked,logo=$('rcBookletLogo').checked;
+  style.textContent=':root{--teal:'+theme.teal+';--teal-pale:'+theme.pale+';--gold:'+theme.gold+';--gold-pale:'+theme.goldPale+';--line:'+theme.line+'} .page:not(.cover) .inner{padding:'+margin+'!important} .content{font-size:'+font+'px!important} .page:not(.cover):after{content:"";position:absolute;z-index:0;inset:30% 25%;background:url("../../assets/images/logo.png") center/contain no-repeat;opacity:'+(watermark?'.035':'0')+';pointer-events:none} .head .brand img{display:'+(logo?'block':'none')+'!important}';
+  $('rcDesignStatus').textContent='قالب ظاهری اعمال شد؛ برای نگهداری این تنظیمات، نسخه قرارداد را ذخیره کنید.';
+ }
+ $('rcApplyBooklet').addEventListener('click',()=>{try{applyBookletSettings()}catch(e){$('rcDesignStatus').textContent=e.message}});
+ $('rcResetBooklet').addEventListener('click',()=>{$('rcBookletTheme').value='classic';$('rcBookletFont').value='10.8';$('rcBookletMargin').value='normal';$('rcBookletWatermark').checked=true;$('rcBookletLogo').checked=true;try{applyBookletSettings()}catch(e){$('rcDesignStatus').textContent=e.message}});
+
  async function loadDefault(){msg('rcEditorStatus','در حال بارگذاری متن پایه قرارداد…');const response=await fetch(source,{cache:'no-store'});if(!response.ok)throw new Error('فایل الگوی پیش‌فرض در مخزن پیدا نشد.');putInEditor(await response.text());currentId='';currentTracking='';currentTitle='قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت';currentType='a';currentStatus='الگوی پیش‌فرض';currentTemplateVersion='ronika-default-v1';currentEvents=[];try{await authorize();const list=await post('contracts_list');const found=(list.contracts||[]).find(c=>c.title==='قرارداد پیش‌فرض صلح و واگذاری حقوق و امتیازات ـ رونیکای دردشت'&&c.type==='a'&&c.status!=='امضاشده');if(found){const full=await post('contract_get',{id:found.id});currentId=full.contract.id;currentTracking=full.contract.trackingCode;currentTitle=full.contract.title;currentType=full.contract.type;currentStatus=full.contract.status;currentTemplateVersion=full.contract.templateVersion||'ronika-default-v1';currentEvents=full.contract.events||[];putInEditor(full.contract.contentHtml);msg('rcEditorStatus','نسخه ذخیره‌شده بانک مرکزی بارگذاری شد · کد رهگیری: '+currentTracking)}else msg('rcEditorStatus','الگوی اولیه بارگذاری شد؛ پس از ویرایش، آن را در بانک قراردادها ذخیره کنید.')}catch(error){msg('rcEditorStatus','متن پایه بارگذاری شد و قابل ویرایش است؛ برای ذخیره مرکزی ابتدا اتصال امن بانک اطلاعاتی را برقرار کنید. '+error.message)}renderEvents()}
  function getEditorHtml(){const d=doc();if(!d||!d.documentElement)throw new Error('ویرایشگر هنوز بارگذاری نشده است.');const copy=d.documentElement.cloneNode(true);copy.querySelectorAll('.toolbar,script').forEach(x=>x.remove());return '<!doctype html>\n'+copy.outerHTML}
  async function saveDefault(){msg('rcEditorStatus','در حال ذخیره نسخه جدید در بانک قراردادها…');await authorize();const result=await post('contract_save',{contract:{id:currentId,type:currentType,title:currentTitle,status:currentStatus,templateVersion:currentTemplateVersion,contentHtml:getEditorHtml(),snapshot:{kind:currentStatus==='الگوی پیش‌فرض'?'ronika-default-template':'ronika-contract',project:'رونیکای دردشت',sourcePath:'qarardadmelk/ronika/قرارداد-پیش‌فرض-رونیکای-دردشت.html'}}});currentId=result.id;currentTracking=result.trackingCode;msg('rcEditorStatus','ذخیره شد · کد رهگیری: '+result.trackingCode+' · نسخه '+result.version);await loadArchive()}
